@@ -1,0 +1,17 @@
+# Python cache & bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Build artifacts & standalone executable
+build/
+dist/
+*.spec
+
+# Local player save data & generated smoke screenshots
+save_data.json
+tools/smoke_out/
+
+# OS / editor files
+.DS_Store
+Thumbs.db
