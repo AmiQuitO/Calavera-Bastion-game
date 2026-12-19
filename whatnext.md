@@ -1,4 +1,4 @@
-# Oasis Defence — Next Steps, Bugfixes & Expansion Plan
+# Calavera Bastion — Next Steps, Bugfixes & Expansion Plan
 
 ## Part 1: Level, Scenery & Geometry Revamp Architecture (Reference)
 
@@ -82,7 +82,7 @@ Execute these concrete fixes uncovered during the full-codebase audit:
 
 ## Part 3: Researched Ideas & Future Expansion Roadmap (Backlog)
 
-Curated ideas inspired by proven modern Tower Defense designs (*Kingdom Rush*, *BTD6*, *Infinitode 2*, *GemCraft*) and *Día de los Muertos* / Mexican folklore, tailored to **Oasis Defence** (`data_towers.py`, `data_enemies.py`, `settings.py`, `progress.py`, `sim.py`, `render.py`, `scenes.py`).
+Curated ideas inspired by proven modern Tower Defense designs (*Kingdom Rush*, *BTD6*, *Infinitode 2*, *GemCraft*) and *Día de los Muertos* / Mexican folklore, tailored to **Calavera Bastion** (`data_towers.py`, `data_enemies.py`, `settings.py`, `progress.py`, `sim.py`, `render.py`, `scenes.py`).
 
 > **Note:** Keep UI strings inside the game in **English** and avoid Unicode glyphs missing in `Segoe Print` (such as `★` — use `draw_star_poly` vector stars and `blit_text_centered` for tight pills/badges).
 

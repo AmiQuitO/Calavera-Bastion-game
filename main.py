@@ -1,4 +1,4 @@
-"""Entry point & mobile-portrait 9:16 scaler for Oasis Defence - Dia de los Muertos."""
+"""Entry point & mobile-portrait 9:16 scaler for Calavera Bastion - Dia de los Muertos."""
 
 from __future__ import annotations
 

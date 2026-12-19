@@ -1,4 +1,4 @@
-# Oasis Defence — Dia de los Muertos
+# Calavera Bastion — Dia de los Muertos
 
 A hand-drawn **Kingdom Rush**-inspired tactical Tower Defence campaign set during a desert **Dia de los Muertos** celebration, built completely in Python (`pygame-ce` + `numpy`) with **zero external image or audio assets**. Every tower, specialization, spirit, boss, prop, UI icon, and 6/8 Mexican *son jarocho* guitar track is procedurally synthesized at runtime.
 

@@ -1,4 +1,4 @@
-# Oasis Defence — Balance Report
+# Calavera Bastion — Balance Report
 
 | Lvl | Name | Ref Lives (s1/2/3) | Monotype Wins (info) | Random Win % | Target Band | Status |
 |---:|:---|:---|:---|---:|---:|:---:|

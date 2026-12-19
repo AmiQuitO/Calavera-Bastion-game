@@ -1,4 +1,4 @@
-"""Enemies and Bosses definitions for Oasis Defence (Dia de los Muertos)."""
+"""Enemies and Bosses definitions for Calavera Bastion (Dia de los Muertos)."""
 
 from __future__ import annotations
 

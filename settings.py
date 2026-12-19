@@ -1,8 +1,8 @@
-"""Global constants, layout regions, and Dia de los Muertos color palettes for Oasis Defence."""
+"""Global constants, layout regions, and Dia de los Muertos color palettes for Calavera Bastion."""
 
 from __future__ import annotations
 
-TITLE = "Oasis Defence - Dia de los Muertos"
+TITLE = "Calavera Bastion - Dia de los Muertos"
 FPS = 60
 
 # Logical mobile-portrait canvas (9:16)

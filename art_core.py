@@ -1,4 +1,4 @@
-"""Procedural hand-drawn SVG drawing helpers and SpriteBank raster cache for Oasis Defence."""
+"""Procedural hand-drawn SVG drawing helpers and SpriteBank raster cache for Calavera Bastion."""
 
 from __future__ import annotations
 

@@ -276,7 +276,7 @@ def evaluate_level(lv_def: dict, samples: int, seeds: list[int], pool: mp.pool.P
 
 def write_report(results: list[dict], out_path: Path) -> None:
     lines = [
-        "# Oasis Defence — Balance Report",
+        "# Calavera Bastion — Balance Report",
         "",
         "| Lvl | Name | Ref Lives (s1/2/3) | Monotype Wins (info) | Random Win % | Target Band | Status |",
         "|---:|:---|:---|:---|---:|---:|:---:|",
@@ -292,7 +292,7 @@ def write_report(results: list[dict], out_path: Path) -> None:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Balance simulation for Oasis Defence")
+    parser = argparse.ArgumentParser(description="Balance simulation for Calavera Bastion")
     parser.add_argument("--level", type=int, default=0, help="Evaluate single level (1..24), 0 = all")
     parser.add_argument("--samples", type=int, default=20, help="Random plans per level")
     parser.add_argument("--seeds", type=int, nargs="+", default=[1, 2, 3], help="Seeds for reference solutions")
