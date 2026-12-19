@@ -1,4 +1,4 @@
-# Oasis Defence 2.0 — Balance Report
+# Oasis Defence — Balance Report
 
 | Lvl | Name | Ref Lives (s1/2/3) | Monotype Wins (info) | Random Win % | Target Band | Status |
 |---:|:---|:---|:---|---:|---:|:---:|

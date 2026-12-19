@@ -1,4 +1,4 @@
-"""Enemies and Bosses definitions for Oasis Defence 2.0 (Dia de los Muertos)."""
+"""Enemies and Bosses definitions for Oasis Defence (Dia de los Muertos)."""
 
 from __future__ import annotations
 

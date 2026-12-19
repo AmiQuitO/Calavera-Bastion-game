@@ -1,4 +1,4 @@
-# Oasis Defence 2.0 — Documentation
+# Oasis Defence — Documentation
 
 A Kingdom Rush-inspired tower defence in pygame with a Día de los Muertos theme.
 All art is procedural hand-drawn-style SVG (no asset files); all audio is synthesized.

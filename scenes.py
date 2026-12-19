@@ -800,7 +800,7 @@ class TitleScene:
         skull = self.sprites.get("icon_skull", frame, 64, 64)
         canvas.blit(skull, (CANVAS_W // 2 - 32, 162))
 
-        t1 = self.font_title.render("OASIS DEFENCE 2.0", True, INK)
+        t1 = self.font_title.render("OASIS DEFENCE", True, INK)
         t2 = self.font_sub.render("Dia de los Muertos Edition", True, MAGENTA)
         canvas.blit(t1, (CANVAS_W // 2 - t1.get_width() // 2, 232))
         canvas.blit(t2, (CANVAS_W // 2 - t2.get_width() // 2, 280))
