@@ -12,6 +12,7 @@ from data_towers import POWERS, TOWER_ORDER, TOWERS
 from progress import skill_unlock_level, stars_for_lives, unlocks_for
 from settings import (
     BUILD_ANIM_DURATION,
+    CHALLENGE_ORDER,
     DIFFICULTIES,
     EARLY_CALL_CD_REDUCE,
     EARLY_CALL_GOLD_PER_SEC,
@@ -22,6 +23,7 @@ from settings import (
     RALLY_RANGE,
     SELL_REFUND_RATIO,
     WAVE_COUNTDOWN,
+    challenge_config,
 )
 
 
@@ -306,26 +308,82 @@ class ZoneState:
     hit_ids: set[int] = field(default_factory=set)
 
 
+def _build_challenge_waves(raw_waves: list, mode: str) -> list:
+    """Condense level waves into 1 continuous mega-wave or 3 packed waves without dropping bosses."""
+    if not raw_waves:
+        return []
+    if mode == "single":
+        merged = []
+        offset = 0.0
+        for w in raw_waves:
+            wave_end = 0.0
+            for (kind, count, interval, path_idx, delay) in w:
+                eff_iv = max(0.35, float(interval) * 0.85)
+                d = offset + float(delay) * 0.85
+                merged.append((kind, int(count), eff_iv, int(path_idx), d))
+                wave_end = max(wave_end, float(delay) * 0.85 + max(0, int(count) - 1) * eff_iv)
+            offset += min(11.0, max(5.5, wave_end * 0.55 + 2.5))
+        return [merged]
+
+    n = len(raw_waves)
+    if n <= 3:
+        return list(raw_waves)
+    k1 = max(1, n // 3)
+    k2 = max(k1 + 1, (2 * n) // 3)
+    buckets = [raw_waves[:k1], raw_waves[k1:k2], raw_waves[k2:]]
+    out = []
+    for bucket in buckets:
+        merged = []
+        offset = 0.0
+        for w in bucket:
+            wave_end = 0.0
+            for (kind, count, interval, path_idx, delay) in w:
+                eff_iv = max(0.38, float(interval) * 0.9)
+                d = offset + float(delay) * 0.9
+                merged.append((kind, int(count), eff_iv, int(path_idx), d))
+                wave_end = max(wave_end, float(delay) * 0.9 + max(0, int(count) - 1) * eff_iv)
+            offset += min(9.5, max(4.5, wave_end * 0.55 + 2.0))
+        out.append(merged)
+    return out
+
+
 class Battle:
     """Deterministic simulation of a single level."""
 
-    def __init__(self, level_def: dict, level_index: int, seed: int = 1, difficulty: str = "hard") -> None:
+    def __init__(self, level_def: dict, level_index: int, seed: int = 1, difficulty: str = "hard", challenge: str | None = None) -> None:
         self.level_def = level_def
         self.level_index = level_index
         self.seed = seed
         self.rng = random.Random(seed)
         self.unlocks = unlocks_for(level_index)
-        self.difficulty = difficulty if difficulty in DIFFICULTIES else "hard"
-        dcfg = DIFFICULTIES[self.difficulty]
+        self.challenge = challenge if challenge in CHALLENGE_ORDER else None
+        self.challenge_cfg = challenge_config(level_index, self.challenge) if self.challenge else None
+        if self.challenge_cfg is not None:
+            self.difficulty = "hard"
+            dcfg = DIFFICULTIES["hard"]
+            self.banned_towers: set[str] = set(self.challenge_cfg["banned_towers"])
+            self.no_powers = bool(self.challenge_cfg["no_powers"])
+            self.no_sell = bool(self.challenge_cfg["no_sell"])
+            self.max_lives = int(self.challenge_cfg["lives"])
+            gold_mult = float(self.challenge_cfg["gold_mult"])
+            self.waves = _build_challenge_waves(list(level_def["waves"]), str(self.challenge_cfg["waves_mode"]))
+        else:
+            self.difficulty = difficulty if difficulty in DIFFICULTIES else "hard"
+            dcfg = DIFFICULTIES[self.difficulty]
+            self.banned_towers = set()
+            self.no_powers = False
+            self.no_sell = False
+            self.max_lives = MAX_LIVES
+            gold_mult = float(dcfg["gold_mult"])
+            self.waves = list(level_def["waves"])
 
         self.paths = [PolyPath(wp) for wp in level_def["paths"]]
         self.spots: list[tuple[int, int]] = list(level_def["spots"])
         self.hp_mult = float(level_def.get("hp_mult", 1.0)) * float(dcfg["hp_mult"])
         self.enemy_speed_mult = float(dcfg["speed_mult"])
 
-        self.gold = int(round(int(level_def["start_gold"]) * float(dcfg["gold_mult"])))
-        self.lives = MAX_LIVES
-        self.waves = list(level_def["waves"])
+        self.gold = int(round(int(level_def["start_gold"]) * gold_mult))
+        self.lives = self.max_lives
         self.waves_total = len(self.waves)
         self.wave_idx = 0          # 0 means no wave started yet (pre)
         self.state = "pre"         # "pre", "running", "won", "lost"
@@ -511,6 +569,8 @@ class Battle:
             return False, "Spot occupied"
         if ttype not in TOWERS:
             return False, "Unknown tower"
+        if ttype in self.banned_towers:
+            return False, "Banned in this challenge"
         cost = int(TOWERS[ttype]["tiers"][1]["cost"])
         if self.gold < cost:
             return False, f"Need {cost}g"
@@ -640,6 +700,8 @@ class Battle:
         return True
 
     def sell(self, spot_idx: int) -> int:
+        if self.no_sell:
+            return 0
         t = self.towers.pop(spot_idx, None)
         if t is None:
             return 0
@@ -705,6 +767,8 @@ class Battle:
         return True
 
     def can_cast_power(self, name: str, pos: tuple[float, float]) -> tuple[bool, str]:
+        if self.no_powers:
+            return False, "Powers disabled in challenge"
         if name not in POWERS:
             return False, "Unknown power"
         if name == "militia" and not self.unlocks["militia"]:
@@ -2658,4 +2722,6 @@ class Battle:
                 self._emit("win", self.stars())
 
     def stars(self) -> int:
+        if self.challenge is not None:
+            return 1 if self.lives > 0 else 0
         return stars_for_lives(self.lives, self.difficulty)

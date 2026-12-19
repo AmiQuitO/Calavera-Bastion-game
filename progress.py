@@ -8,7 +8,7 @@ from pathlib import Path
 
 from data_enemies import BOSSES, ENEMIES
 from data_towers import TOWERS
-from settings import DIFFICULTIES, DIFFICULTY_RANK
+from settings import CHALLENGE_ORDER, DIFFICULTIES, DIFFICULTY_RANK, MAX_CAMPAIGN_STARS
 
 if getattr(sys, "frozen", False):
     SAVE_PATH = Path(sys.executable).resolve().parent / "save_data.json"
@@ -90,9 +90,9 @@ def new_unlock_notes_for(level_index: int) -> list[str]:
 
 
 def infer_difficulty_for_stars(stars: int) -> str | None:
-    if stars >= 5:
+    if stars >= 3:
         return "hard"
-    if stars == 4:
+    if stars == 2:
         return "medium"
     if stars >= 1:
         return "easy"
@@ -102,6 +102,7 @@ def infer_difficulty_for_stars(stars: int) -> str | None:
 def default_progress() -> dict:
     return {
         "stars": {},
+        "challenges": {},
         "best_diff": {},
         "unlocked": 1,
         "sound": True,
@@ -112,6 +113,13 @@ def default_progress() -> dict:
         "seen_enemies": [],
         "seen_bosses": [],
     }
+
+
+def total_stars_in(progress: dict) -> int:
+    camp = sum(max(0, min(MAX_CAMPAIGN_STARS, int(v))) for v in progress.get("stars", {}).values())
+    ch_map = progress.get("challenges", {})
+    chal = sum(len({c for c in v if c in CHALLENGE_ORDER}) for v in ch_map.values() if isinstance(v, list))
+    return camp + chal
 
 
 def _clamp_vol(val: object, fallback: float) -> float:
@@ -128,22 +136,42 @@ def load_progress() -> dict:
         return default
     try:
         raw = json.loads(SAVE_PATH.read_text(encoding="utf-8"))
-        stars = raw.get("stars", {})
-        if not isinstance(stars, dict):
-            stars = {}
-        clean_stars = {str(k): max(0, min(5, int(v))) for k, v in stars.items()}
+        raw_stars = raw.get("stars", {})
+        if not isinstance(raw_stars, dict):
+            raw_stars = {}
         raw_bd = raw.get("best_diff", {})
         clean_bd: dict[str, str] = {}
         if isinstance(raw_bd, dict):
             for k, v in raw_bd.items():
                 if v in DIFFICULTY_RANK:
                     clean_bd[str(k)] = str(v)
-        # Infer difficulty for legacy saves that only stored star counts
-        for k, s in clean_stars.items():
-            if k not in clean_bd:
-                inf = infer_difficulty_for_stars(s)
-                if inf is not None:
-                    clean_bd[k] = inf
+        is_legacy_star_scale = "challenges" not in raw
+        clean_stars: dict[str, int] = {}
+        for k, v in raw_stars.items():
+            sk = str(k)
+            iv = max(0, int(v))
+            if sk not in clean_bd:
+                if iv >= 5:
+                    clean_bd[sk] = "hard"
+                elif iv == 4:
+                    clean_bd[sk] = "medium"
+                elif iv >= 1:
+                    clean_bd[sk] = "easy"
+            if is_legacy_star_scale:
+                bd = clean_bd.get(sk)
+                max_for_bd = 3 if bd == "hard" else (2 if bd == "medium" else 1)
+                clean_stars[sk] = min(max_for_bd, iv)
+            else:
+                clean_stars[sk] = min(MAX_CAMPAIGN_STARS, iv)
+
+        raw_ch = raw.get("challenges", {})
+        clean_ch: dict[str, list[str]] = {}
+        if isinstance(raw_ch, dict):
+            for k, v in raw_ch.items():
+                if isinstance(v, list):
+                    valid = sorted({str(c) for c in v if str(c) in CHALLENGE_ORDER})
+                    if valid:
+                        clean_ch[str(k)] = valid
         last_diff = str(raw.get("last_diff", "medium"))
         if last_diff not in DIFFICULTIES:
             last_diff = "medium"
@@ -168,6 +196,7 @@ def load_progress() -> dict:
 
         return {
             "stars": clean_stars,
+            "challenges": clean_ch,
             "best_diff": clean_bd,
             "unlocked": unlocked,
             "sound": sound_on,
@@ -193,26 +222,12 @@ def stars_for_lives(lives: int, difficulty: str = "hard") -> int:
     if lives <= 0:
         return 0
     if difficulty == "easy":
-        if lives >= 18:
-            return 3
-        if lives >= 6:
-            return 2
         return 1
     if difficulty == "medium":
-        if lives >= 18:
-            return 4
-        if lives >= 12:
-            return 3
-        if lives >= 6:
-            return 2
-        return 1
-    # hard (max 5 stars)
+        return 2 if lives >= 12 else 1
+    # hard (max 3 campaign stars)
     if lives >= 18:
-        return 5
-    if lives >= 13:
-        return 4
-    if lives >= 8:
         return 3
-    if lives >= 4:
+    if lives >= 8:
         return 2
     return 1

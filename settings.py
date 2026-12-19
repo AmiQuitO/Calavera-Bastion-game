@@ -127,45 +127,141 @@ BIOME_PALETTES = {
 
 FONT_FAMILIES = "segoeprint,comicsansms,arial"
 
-# Difficulty modes (current balance is "hard" = 5 stars max)
+# Difficulty modes (Campaign = Stars 1..3; Challenges = Stars 4..5, unlocked after beating Hard)
 DIFFICULTY_ORDER = ("easy", "medium", "hard")
 DIFFICULTY_RANK = {"easy": 1, "medium": 2, "hard": 3}
 DIFFICULTIES = {
     "easy": {
         "label": "EASY",
-        "max_stars": 3,
+        "max_stars": 1,
         "hp_mult": 0.68,
         "speed_mult": 0.90,
         "gold_mult": 1.25,
         "color": TEAL,
         "badge_bg": (192, 238, 224),
         "ring_color": TEAL,
-        "desc": "HP 68%  ·  +25% Gold  ·  Max 3 Stars",
+        "desc": "HP 68%  ·  +25% Gold  ·  Max 1 Star",
     },
     "medium": {
         "label": "MEDIUM",
-        "max_stars": 4,
+        "max_stars": 2,
         "hp_mult": 0.84,
         "speed_mult": 0.95,
         "gold_mult": 1.10,
         "color": MARIGOLD,
         "badge_bg": (254, 232, 178),
         "ring_color": MARIGOLD,
-        "desc": "HP 84%  ·  +10% Gold  ·  Max 4 Stars",
+        "desc": "HP 84%  ·  +10% Gold  ·  Max 2 Stars",
     },
     "hard": {
         "label": "HARD",
-        "max_stars": 5,
+        "max_stars": 3,
         "hp_mult": 1.00,
         "speed_mult": 1.00,
         "gold_mult": 1.00,
         "color": MAGENTA,
         "badge_bg": (255, 206, 226),
         "ring_color": MAGENTA,
-        "desc": "HP 100%  ·  Standard Gold  ·  Max 5 Stars",
+        "desc": "HP 100%  ·  Max 3 Stars  ·  Unlocks Challenges",
     },
 }
+CHALLENGE_ORDER = ("heroic", "iron")
+CHALLENGE_COLORS = {"heroic": TURQUOISE, "iron": MAGENTA}
+MAX_CAMPAIGN_STARS = 3
 MAX_TOTAL_STARS = 24 * 5
+
+_TOWER_SHORT = {
+    "archer": "Archers",
+    "barracks": "Cantina",
+    "mage": "Shrine",
+    "artillery": "Fireworks",
+}
+
+_HEROIC_TWISTS = (
+    ("Solo Manos", (), True, False, "condensed", 1.15),
+    ("Camino Maldito", (), False, True, "condensed", 1.15),
+    ("Sin Magia", ("mage",), False, False, "condensed", 1.15),
+    ("Sin Polvora", ("artillery",), False, False, "condensed", 1.15),
+    ("Fiesta de Oro", (), False, True, "single", 1.60),
+)
+
+_IRON_SPECS: dict[int, tuple[str, tuple[str, ...], bool, bool]] = {
+    # Biome 1 (Marigold Desert)
+    1: ("La Ultima Vela", ("artillery",), False, False),
+    2: ("Sin Magia", ("mage",), False, False),
+    3: ("La Ultima Vela", ("barracks",), False, False),
+    4: ("Solo Arcos", ("mage", "artillery"), False, False),
+    5: ("La Ultima Vela", ("barracks", "artillery"), False, False),
+    6: ("Sin Magia", ("mage",), True, False),
+    # Biome 2 (Panteon Night)
+    7: ("La Ultima Vela", ("barracks",), False, False),
+    8: ("La Ultima Vela", ("archer",), False, False),
+    9: ("Sin Polvora", ("artillery",), False, False),
+    10: ("Solo Manos", ("barracks", "artillery"), True, False),
+    11: ("Camino Maldito", ("archer", "barracks"), False, True),
+    12: ("Sin Polvora", ("artillery",), False, False),
+    # Biome 3 (Aztec Temples)
+    13: ("Solo Manos", ("mage",), True, False),
+    14: ("Camino Maldito", ("barracks",), False, True),
+    15: ("Solo Manos", ("archer",), True, False),
+    16: ("Camino Maldito", ("artillery",), False, True),
+    17: ("La Ultima Vela", ("barracks", "artillery"), False, False),
+    18: ("Camino Maldito", ("archer",), False, True),
+    # Biome 4 (Ciudad de los Muertos)
+    19: ("Camino Maldito", ("mage", "barracks"), False, True),
+    20: ("Solo Manos", ("archer", "artillery"), True, False),
+    21: ("Camino Maldito", ("mage", "artillery"), False, True),
+    22: ("Solo Manos", ("barracks",), True, False),
+    23: ("Camino Maldito", ("archer", "barracks"), False, True),
+    24: ("Fiesta Final", ("barracks",), True, False),
+}
+
+
+def _build_challenge_summary(waves_mode: str, banned: tuple[str, ...], no_powers: bool, no_sell: bool, gold_mult: float) -> str:
+    parts = ["1 Life", "1 Wave" if waves_mode == "single" else "3 Waves"]
+    if banned:
+        parts.append("No " + "/".join(_TOWER_SHORT[t] for t in banned))
+    if no_powers:
+        parts.append("No Powers")
+    if no_sell:
+        parts.append("No Sell")
+    if gold_mult >= 1.5:
+        parts.append(f"+{int(round((gold_mult - 1.0) * 100))}% Gold")
+    return "  |  ".join(parts)
+
+
+def challenge_config(level_index: int, mode: str) -> dict:
+    lv = max(1, min(24, int(level_index)))
+    if mode == "heroic":
+        name, banned, no_pow, no_sell, wmode, gmult = _HEROIC_TWISTS[(lv - 1) % len(_HEROIC_TWISTS)]
+        return {
+            "key": "heroic",
+            "label": "HEROIC",
+            "name": name,
+            "color": TURQUOISE,
+            "lives": 1,
+            "waves_mode": wmode,
+            "gold_mult": gmult,
+            "banned_towers": banned,
+            "no_powers": no_pow,
+            "no_sell": no_sell,
+            "summary": _build_challenge_summary(wmode, banned, no_pow, no_sell, gmult),
+        }
+    name, banned, no_pow, no_sell = _IRON_SPECS[lv]
+    gmult = 1.25
+    return {
+        "key": "iron",
+        "label": "IRON",
+        "name": name,
+        "color": MAGENTA,
+        "lives": 1,
+        "waves_mode": "single",
+        "gold_mult": gmult,
+        "banned_towers": banned,
+        "no_powers": no_pow,
+        "no_sell": no_sell,
+        "summary": _build_challenge_summary("single", banned, no_pow, no_sell, gmult),
+    }
 
 # Radial menu clamping bounds (canvas pixels)
 RADIAL_MIN_X = 60

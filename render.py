@@ -1087,7 +1087,7 @@ class BattleRenderer:
     def wave_call_button_entries(self, battle: Battle) -> list[tuple[int, float, float]]:
         """Compute (path_idx, x, y) for every unique active spawn entrance in the upcoming wave."""
         paths = battle.level_def["paths"]
-        waves = battle.level_def["waves"]
+        waves = battle.waves
         if 0 <= battle.wave_idx < len(waves):
             path_indices = sorted({int(grp[3]) % len(paths) for grp in waves[battle.wave_idx]})
         else:

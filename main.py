@@ -11,9 +11,9 @@ from art_core import SpriteBank
 from art_enemies import ENEMY_ART_FNS
 from art_towers import TOWER_ART_FNS
 from art_world import WORLD_ART_FNS
-from progress import default_progress, load_progress, save_progress
+from progress import default_progress, load_progress, save_progress, total_stars_in
 from scenes import BattleScene, CodexScene, MapScene, TitleScene
-from settings import CANVAS_H, CANVAS_W, DIFFICULTIES, DIFFICULTY_RANK, FPS, TITLE
+from settings import CANVAS_H, CANVAS_W, CHALLENGE_ORDER, DIFFICULTIES, DIFFICULTY_RANK, FPS, MAX_CAMPAIGN_STARS, TITLE
 from sound import SoundBank
 
 
@@ -101,20 +101,38 @@ class SceneManager:
         if bd in DIFFICULTY_RANK:
             return bd
         stars = int(self.progress.get("stars", {}).get(key, 0))
-        if stars >= 5:
+        if stars >= 3:
             return "hard"
-        if stars == 4:
+        if stars == 2:
             return "medium"
         if stars >= 1:
             return "easy"
         return None
 
-    def record_win(self, level_index: int, stars: int, difficulty: str = "hard") -> None:
+    def challenges_unlocked_for(self, level_index: int) -> bool:
+        return self.best_difficulty_for(level_index) == "hard"
+
+    def cleared_challenges_for(self, level_index: int) -> set[str]:
+        raw = self.progress.get("challenges", {}).get(str(level_index), [])
+        return {str(c) for c in raw if str(c) in CHALLENGE_ORDER}
+
+    def total_stars(self) -> int:
+        return total_stars_in(self.progress)
+
+    def record_win(self, level_index: int, stars: int, difficulty: str = "hard", challenge: str | None = None) -> None:
         key = str(level_index)
+        if challenge in CHALLENGE_ORDER:
+            ch_map = self.progress.setdefault("challenges", {})
+            cur = set(ch_map.get(key, []))
+            cur.add(str(challenge))
+            ch_map[key] = sorted(cur)
+            save_progress(self.progress)
+            return
         diff = difficulty if difficulty in DIFFICULTIES else "hard"
+        capped = max(0, min(MAX_CAMPAIGN_STARS, int(stars)))
         prev = int(self.progress["stars"].get(key, 0))
-        if stars > prev:
-            self.progress["stars"][key] = stars
+        if capped > prev:
+            self.progress["stars"][key] = capped
         bd_map = self.progress.setdefault("best_diff", {})
         prev_diff = bd_map.get(key)
         if DIFFICULTY_RANK[diff] > DIFFICULTY_RANK.get(prev_diff, 0):
@@ -135,14 +153,18 @@ class SceneManager:
         self.sound.update_music(False, biome=0)
         self.scene = CodexScene(self, return_to=return_to)
 
-    def start_level(self, level_index: int, difficulty: str | None = None) -> None:
+    def start_level(self, level_index: int, difficulty: str | None = None, challenge: str | None = None) -> None:
+        if challenge in CHALLENGE_ORDER:
+            self.scene = BattleScene(self, level_index, difficulty="hard", challenge=challenge)
+            self.sound.update_music(False, biome=int(self.scene.level_def["biome"]))
+            return
         diff = difficulty if difficulty in DIFFICULTIES else str(self.progress.get("last_diff", "medium"))
         if diff not in DIFFICULTIES:
             diff = "medium"
         if self.progress.get("last_diff") != diff:
             self.progress["last_diff"] = diff
             save_progress(self.progress)
-        self.scene = BattleScene(self, level_index, difficulty=diff)
+        self.scene = BattleScene(self, level_index, difficulty=diff, challenge=None)
         self.sound.update_music(False, biome=int(self.scene.level_def["biome"]))
 
     def map_pos(self, pos: tuple[int, int]) -> tuple[float, float]:

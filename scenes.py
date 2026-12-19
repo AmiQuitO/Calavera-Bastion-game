@@ -20,6 +20,8 @@ from settings import (
     BOTTOM_Y,
     CANVAS_H,
     CANVAS_W,
+    CHALLENGE_COLORS,
+    CHALLENGE_ORDER,
     DANGER,
     DIFFICULTIES,
     DIFFICULTY_ORDER,
@@ -31,6 +33,7 @@ from settings import (
     INK_SOFT,
     MAGENTA,
     MARIGOLD,
+    MAX_CAMPAIGN_STARS,
     MAX_LIVES,
     MAX_TOTAL_STARS,
     PURPLE,
@@ -46,6 +49,7 @@ from settings import (
     TILE,
     TURQUOISE,
     YELLOW,
+    challenge_config,
 )
 from sim import Battle
 from ui_util import blit_text_centered, draw_pill, draw_text_center, draw_wrapped, fit_font, get_font, layout_radial, render_fit, wrap_text
@@ -732,7 +736,7 @@ class TitleScene:
             self.mgr.go_map()
             return
         unlocked = max(1, min(24, int(self.mgr.progress.get("unlocked", 1))))
-        total_stars = sum(self.mgr.progress.get("stars", {}).values())
+        total_stars = self.mgr.total_stars()
         if (unlocked > 1 or total_stars > 0) and self.quick_rect.collidepoint(x, y):
             self.mgr.sound.play("guitar")
             self.mgr.start_level(unlocked)
@@ -807,7 +811,7 @@ class TitleScene:
         draw_text_center(canvas, "24 Maps  -  4 Biomes  -  12 Specs  -  4 Bosses", INK_SOFT, CANVAS_W // 2, 324, card.w - 28, 14, 11)
 
         unlocked = max(1, min(24, int(self.mgr.progress.get("unlocked", 1))))
-        total_stars = sum(self.mgr.progress.get("stars", {}).values())
+        total_stars = self.mgr.total_stars()
         pill_r = pygame.Rect(CANVAS_W // 2 - 175, 598, 350, 28)
         pygame.draw.rect(canvas, (34, 24, 38), pill_r, border_radius=12)
         pygame.draw.rect(canvas, MARIGOLD, pill_r, 2, border_radius=12)
@@ -876,6 +880,7 @@ class MapScene:
         self.selected_lv: Optional[int] = None
         last_diff = str(self.mgr.progress.get("last_diff", "medium"))
         self.selected_diff: str = last_diff if last_diff in DIFFICULTIES else "medium"
+        self.selected_challenge: Optional[str] = None
         unlocked = max(1, min(24, int(self.mgr.progress["unlocked"])))
         uy = self.FLAG_COORDS[unlocked - 1][1]
         self.scroll_y = max(0.0, min(float(self.MAX_SCROLL), float(uy - CANVAS_H // 2)))
@@ -884,13 +889,19 @@ class MapScene:
         self.settings_rect = pygame.Rect(436, 12, 36, 34)
         self.sound_rect = pygame.Rect(480, 10, 38, 38)
         self.settings = SettingsOverlay(manager)
-        self.card_rect = pygame.Rect(46, 268, CANVAS_W - 92, 388)
-        self.play_btn_rect = pygame.Rect(CANVAS_W // 2 - 96, self.card_rect.bottom - 62, 192, 46)
+        self.card_rect = pygame.Rect(44, 224, CANVAS_W - 88, 468)
+        self.play_btn_rect = pygame.Rect(CANVAS_W // 2 - 96, self.card_rect.bottom - 60, 192, 46)
         btn_w, gap = 128, 12
         x0 = CANVAS_W // 2 - (btn_w * 3 + gap * 2) // 2
         self.diff_btns = {
-            dk: pygame.Rect(x0 + i * (btn_w + gap), self.card_rect.y + 218, btn_w, 46)
+            dk: pygame.Rect(x0 + i * (btn_w + gap), self.card_rect.y + 216, btn_w, 46)
             for i, dk in enumerate(DIFFICULTY_ORDER)
+        }
+        cb_w, cb_gap = 198, 12
+        cx0 = CANVAS_W // 2 - (cb_w * 2 + cb_gap) // 2
+        self.challenge_btns = {
+            ck: pygame.Rect(cx0 + i * (cb_w + cb_gap), self.card_rect.y + 286, cb_w, 48)
+            for i, ck in enumerate(CHALLENGE_ORDER)
         }
         self.biome_tabs = [
             pygame.Rect(14 + i * 130, CANVAS_H - 46, 122, 32)
@@ -1042,6 +1053,7 @@ class MapScene:
 
     def _on_progress_reset(self) -> None:
         self.selected_lv = None
+        self.selected_challenge = None
         self.selected_diff = str(self.mgr.progress.get("last_diff", "medium"))
         self.scroll_y = 0.0
 
@@ -1061,22 +1073,33 @@ class MapScene:
         if self.settings.handle_tap(x, y, on_reset=self._on_progress_reset):
             return
         if self.selected_lv is not None:
+            chal_unlocked = self.mgr.challenges_unlocked_for(self.selected_lv)
             for dk, drect in self.diff_btns.items():
                 if drect.collidepoint(x, y):
                     self.selected_diff = dk
+                    self.selected_challenge = None
                     self.mgr.progress["last_diff"] = dk
                     save_progress(self.mgr.progress)
                     self.mgr.sound.play("coin")
                     return
+            for ck, crect in self.challenge_btns.items():
+                if crect.collidepoint(x, y):
+                    if chal_unlocked:
+                        self.selected_challenge = ck
+                        self.mgr.sound.play("coin")
+                    return
             if self.play_btn_rect.collidepoint(x, y):
                 lv = self.selected_lv
                 diff = self.selected_diff
+                chal = self.selected_challenge if chal_unlocked else None
                 self.selected_lv = None
+                self.selected_challenge = None
                 self.mgr.sound.play("guitar")
-                self.mgr.start_level(lv, difficulty=diff)
+                self.mgr.start_level(lv, difficulty=diff, challenge=chal)
                 return
             if not self.card_rect.collidepoint(x, y):
                 self.selected_lv = None
+                self.selected_challenge = None
                 return
             return
 
@@ -1109,6 +1132,7 @@ class MapScene:
             if math.hypot(x - fx, wy - fy) <= 28:
                 if idx <= unlocked:
                     self.selected_lv = idx
+                    self.selected_challenge = None
                     ld = str(self.mgr.progress.get("last_diff", "medium"))
                     self.selected_diff = ld if ld in DIFFICULTIES else "medium"
                     self.mgr.sound.play("coin")
@@ -1146,7 +1170,7 @@ class MapScene:
 
         unlocked = int(self.mgr.progress["unlocked"])
         stars_map = self.mgr.progress["stars"]
-        total_stars = sum(stars_map.values())
+        total_stars = self.mgr.total_stars()
         frame = int(self.t * 4.0) % 2
 
         # Draw 24 Flags + Stars
@@ -1197,10 +1221,16 @@ class MapScene:
             num_s = self.font_sm.render(str(idx), True, INK if lv["biome"] == 1 or is_unlocked else SUGAR_WHITE)
             blit_text_centered(canvas, num_s, fx, fy + 11)
 
+            cleared_ch = self.mgr.cleared_challenges_for(idx)
             for si in range(5):
                 sx = fx - 20 + si * 10
                 sy = fy + 29
-                col = GOLD_COL if si < earned else (112, 98, 86)
+                if si < 3:
+                    col = GOLD_COL if si < earned else (112, 98, 86)
+                elif si == 3:
+                    col = TURQUOISE if "heroic" in cleared_ch else (74, 96, 100)
+                else:
+                    col = MAGENTA if "iron" in cleared_ch else (102, 72, 92)
                 draw_star_poly(canvas, col, sx, sy, 5.0, 2.3, border=INK)
 
         # Parchment border frame
@@ -1264,38 +1294,56 @@ class MapScene:
 
             lv = LEVELS[self.selected_lv - 1]
             earned = int(stars_map.get(str(self.selected_lv), 0))
+            cleared_ch = self.mgr.cleared_challenges_for(self.selected_lv)
+            chal_unlocked = self.mgr.challenges_unlocked_for(self.selected_lv)
             best_diff = self.mgr.best_difficulty_for(self.selected_lv)
+            active_ch = self.selected_challenge if chal_unlocked else None
+            ch_cfg = challenge_config(self.selected_lv, active_ch) if active_ch else None
             dcfg = DIFFICULTIES[self.selected_diff]
+            border_col = ch_cfg["color"] if ch_cfg else dcfg["color"]
             pygame.draw.rect(canvas, SUGAR_WHITE, self.card_rect, border_radius=18)
-            pygame.draw.rect(canvas, dcfg["color"], self.card_rect, 4, border_radius=18)
+            pygame.draw.rect(canvas, border_col, self.card_rect, 4, border_radius=18)
             pygame.draw.rect(canvas, INK, self.card_rect, 2, border_radius=18)
 
             draw_text_center(canvas, f"Level {lv['id']}: {lv['name']}", INK, CANVAS_W // 2, self.card_rect.y + 32, self.card_rect.w - 28, 20, 14)
 
             bname = BIOME_PALETTES[lv["biome"]]["name"]
-            draw_text_center(canvas, f"{bname}  -  {len(lv['waves'])} Waves", MAGENTA if "boss" in lv else INK_SOFT, CANVAS_W // 2, self.card_rect.y + 64, self.card_rect.w - 28, 15, 11)
+            draw_text_center(canvas, f"{bname}  -  {len(lv['waves'])} Waves", MAGENTA if "boss" in lv else INK_SOFT, CANVAS_W // 2, self.card_rect.y + 62, self.card_rect.w - 28, 14, 11)
 
             if "boss" in lv:
-                draw_text_center(canvas, f"BOSS: {BOSSES[lv['boss']]['name']}", DANGER, CANVAS_W // 2, self.card_rect.y + 92, self.card_rect.w - 28, 13, 10)
+                draw_text_center(canvas, f"BOSS: {BOSSES[lv['boss']]['name']}", DANGER, CANVAS_W // 2, self.card_rect.y + 88, self.card_rect.w - 28, 13, 10)
 
             for si in range(5):
                 sx = CANVAS_W // 2 - 64 + si * 32
-                sy = self.card_rect.y + 132
-                draw_star_poly(canvas, GOLD_COL if si < earned else (188, 174, 152), sx, sy, 13.5, 6.2, border=INK)
+                sy = self.card_rect.y + 128
+                if si < 3:
+                    scol = GOLD_COL if si < earned else (188, 174, 152)
+                elif si == 3:
+                    scol = TURQUOISE if "heroic" in cleared_ch else (170, 186, 188)
+                else:
+                    scol = MAGENTA if "iron" in cleared_ch else (196, 170, 184)
+                draw_star_poly(canvas, scol, sx, sy, 13.5, 6.2, border=INK)
 
+            total_lv = earned + len(cleared_ch)
             if best_diff is not None:
-                best_txt = f"Best: {DIFFICULTIES[best_diff]['label']} ({earned}/5 Stars)"
+                best_txt = f"Best: {DIFFICULTIES[best_diff]['label']}  |  {total_lv}/5 Stars ({earned}/3 + {len(cleared_ch)}/2)"
             else:
-                best_txt = "Select Difficulty:"
-            draw_text_center(canvas, best_txt, INK_SOFT, CANVAS_W // 2, self.card_rect.y + 174, self.card_rect.w - 28, 12, 10)
+                best_txt = "Campaign (Stars 1-3)  |  Challenges (Stars 4-5)"
+            draw_text_center(canvas, best_txt, INK_SOFT, CANVAS_W // 2, self.card_rect.y + 168, self.card_rect.w - 28, 12, 9)
 
-            start_g = int(round(int(lv["start_gold"]) * float(dcfg["gold_mult"])))
-            draw_text_center(canvas, f"Start Gold: {start_g}g  |  Paths: {len(lv['paths'])}", INK, CANVAS_W // 2, self.card_rect.y + 196, self.card_rect.w - 28, 12, 10)
+            if ch_cfg:
+                start_g = int(round(int(lv["start_gold"]) * float(ch_cfg["gold_mult"])))
+                meta_txt = f"Start Gold: {start_g}g  |  1 Life  |  {1 if ch_cfg['waves_mode'] == 'single' else 3} Wave(s)"
+            else:
+                start_g = int(round(int(lv["start_gold"]) * float(dcfg["gold_mult"])))
+                meta_txt = f"Start Gold: {start_g}g  |  Paths: {len(lv['paths'])}"
+            draw_text_center(canvas, meta_txt, INK, CANVAS_W // 2, self.card_rect.y + 192, self.card_rect.w - 28, 12, 10)
 
+            # Campaign difficulty buttons (Stars 1..3)
             for dk in DIFFICULTY_ORDER:
                 dc = DIFFICULTIES[dk]
                 dr = self.diff_btns[dk]
-                active = (dk == self.selected_diff)
+                active = (active_ch is None and dk == self.selected_diff)
                 fill = dc["color"] if active else (228, 218, 202)
                 fg = SUGAR_WHITE if (active and dk != "medium") else INK
                 pygame.draw.rect(canvas, fill, dr, border_radius=10)
@@ -1310,25 +1358,70 @@ class MapScene:
                 for si in range(ms):
                     draw_star_poly(canvas, GOLD_COL, sx0 + si * sgap, dr.y + 32, 5.2, 2.4, border=INK)
 
-            draw_text_center(canvas, dcfg["desc"], INK_SOFT, CANVAS_W // 2, self.card_rect.y + 286, self.card_rect.w - 28, 12, 10)
+            # Challenge buttons (Stars 4 & 5 — unlocked by beating Hard!)
+            draw_text_center(
+                canvas,
+                "Challenges (beat HARD to unlock):" if not chal_unlocked else "Challenges (Stars 4 & 5):",
+                INK_SOFT if not chal_unlocked else PURPLE,
+                CANVAS_W // 2,
+                self.card_rect.y + 273,
+                self.card_rect.w - 28,
+                11,
+                9,
+            )
+            for ck in CHALLENGE_ORDER:
+                cc = challenge_config(self.selected_lv, ck)
+                cr = self.challenge_btns[ck]
+                cleared = ck in cleared_ch
+                active = (active_ch == ck)
+                if not chal_unlocked:
+                    fill = (210, 202, 194)
+                    fg = INK_SOFT
+                elif active:
+                    fill = cc["color"]
+                    fg = INK if ck == "heroic" else SUGAR_WHITE
+                else:
+                    fill = (232, 224, 214)
+                    fg = INK
+                pygame.draw.rect(canvas, fill, cr, border_radius=10)
+                pygame.draw.rect(canvas, GOLD_COL if active else (cc["color"] if cleared else INK), cr, 3 if (active or cleared) else 2, border_radius=10)
+                if not chal_unlocked:
+                    canvas.blit(self.sprites.get("icon_lock", 0, 20, 20), (cr.x + 12, cr.centery - 10))
+                    cs = self.font_sm.render(cc["label"], True, fg)
+                    blit_text_centered(canvas, cs, cr.centerx + 10, cr.centery)
+                else:
+                    star_col = cc["color"] if (cleared and not active) else GOLD_COL
+                    draw_star_poly(canvas, star_col, cr.x + 20, cr.centery, 7.5, 3.4, border=INK)
+                    cs = self.font_sm.render(cc["label"], True, fg)
+                    blit_text_centered(canvas, cs, cr.centerx + 8, cr.y + 16)
+                    ns = get_font(10).render(cc["name"], True, fg)
+                    blit_text_centered(canvas, ns, cr.centerx + 8, cr.y + 34)
 
-            pygame.draw.rect(canvas, TEAL, self.play_btn_rect, border_radius=12)
+            if ch_cfg:
+                draw_text_center(canvas, f"{ch_cfg['label']}: {ch_cfg['name']}", ch_cfg["color"] if ch_cfg["key"] == "iron" else TEAL, CANVAS_W // 2, self.card_rect.y + 356, self.card_rect.w - 30, 13, 10)
+                draw_text_center(canvas, ch_cfg["summary"], INK_SOFT, CANVAS_W // 2, self.card_rect.y + 378, self.card_rect.w - 30, 12, 9)
+            else:
+                draw_text_center(canvas, dcfg["desc"], INK_SOFT, CANVAS_W // 2, self.card_rect.y + 366, self.card_rect.w - 30, 12, 10)
+
+            pygame.draw.rect(canvas, ch_cfg["color"] if (ch_cfg and active_ch == "iron") else TEAL, self.play_btn_rect, border_radius=12)
             pygame.draw.rect(canvas, INK, self.play_btn_rect, 3, border_radius=12)
-            pt = self.font_h.render("BATTLE!", True, SUGAR_WHITE)
+            pt_txt = f"START {ch_cfg['label']}" if ch_cfg else "BATTLE!"
+            pt = self.font_h.render(pt_txt, True, SUGAR_WHITE)
             blit_text_centered(canvas, pt, self.play_btn_rect.centerx, self.play_btn_rect.centery)
 
         self.settings.draw(canvas)
 
 
 class BattleScene:
-    def __init__(self, manager, level_index: int, difficulty: str = "medium") -> None:
+    def __init__(self, manager, level_index: int, difficulty: str = "medium", challenge: str | None = None) -> None:
         self.mgr = manager
         self.sprites: SpriteBank = manager.sprites
         self.level_index = level_index
-        self.difficulty = difficulty if difficulty in DIFFICULTIES else "medium"
+        self.challenge = challenge if challenge in CHALLENGE_ORDER else None
+        self.difficulty = "hard" if self.challenge else (difficulty if difficulty in DIFFICULTIES else "medium")
         self.next_diff = self.difficulty
         self.level_def = LEVELS[level_index - 1]
-        self.battle = Battle(self.level_def, level_index, seed=level_index * 101 + 7, difficulty=self.difficulty)
+        self.battle = Battle(self.level_def, level_index, seed=level_index * 101 + 7, difficulty=self.difficulty, challenge=self.challenge)
         self.renderer = BattleRenderer(self.sprites)
         self.renderer.reset_for_level(self.battle)
 
@@ -1342,7 +1435,7 @@ class BattleScene:
         self.paused = False
         self.intro_open = True
         self.victory_timer = 0.0
-        self._prev_lives = MAX_LIVES
+        self._prev_lives = self.battle.max_lives
         self._tense_timer = 0.0
         self._last_seen_e = 0
         self._last_seen_b = 0
@@ -1450,17 +1543,18 @@ class BattleScene:
                 tdef = TOWERS[ttype]
                 t1 = tdef["tiers"][1]
                 cost = int(t1["cost"])
+                banned = ttype in self.battle.banned_towers
                 opts.append(RadialOption(
                     action="build",
                     param=ttype,
                     cx=cx + dx,
                     cy=cy + dy,
                     icon_key=f"icon_tw_{ttype}",
-                    cost_text=f"{cost}g",
-                    affordable=self.battle.gold >= cost,
-                    locked=False,
-                    title=f"{tdef['name']} ({cost}g)",
-                    desc=f"{tdef['role']}. {t1['desc']}",
+                    cost_text="BAN" if banned else f"{cost}g",
+                    affordable=(not banned and self.battle.gold >= cost),
+                    locked=banned,
+                    title=f"{tdef['name']} [Banned]" if banned else f"{tdef['name']} ({cost}g)",
+                    desc="Banned in this challenge." if banned else f"{tdef['role']}. {t1['desc']}",
                     preview_range=float(t1["range"]),
                 ))
             self.panel_title = "Build Calavera Tower"
@@ -1537,17 +1631,18 @@ class BattleScene:
 
             # Sell button (bottom)
             refund = int(round(t.total_spent * SELL_REFUND_RATIO))
+            no_sell = self.battle.no_sell
             opts.append(RadialOption(
                 action="sell",
                 param=None,
                 cx=cx,
                 cy=cy + RADIAL_RADIUS,
                 icon_key="icon_sell",
-                cost_text=f"+{refund}g",
-                affordable=True,
-                locked=False,
-                title=f"Sell Tower (+{refund}g)",
-                desc="Dismantle this tower and recover 60% of total gold spent.",
+                cost_text="LOCK" if no_sell else f"+{refund}g",
+                affordable=not no_sell,
+                locked=no_sell,
+                title="Selling Disabled" if no_sell else f"Sell Tower (+{refund}g)",
+                desc="Cannot sell towers in this challenge." if no_sell else "Dismantle this tower and recover 60% of total gold spent.",
                 preview_range=t.range(),
             ))
 
@@ -1599,6 +1694,10 @@ class BattleScene:
         self.rally_spot = None
         self.wave_preview_open = False
         self.wave_preview_path = None
+        if self.battle.no_powers:
+            self.panel_title = f"{POWERS[pkey]['name']} [Disabled]"
+            self.panel_desc = "Powers are disabled in this challenge."
+            return
         if pkey == "meteor" and not self.battle.unlocks["meteor"]:
             self.panel_title = "Marigold Meteor [Locked]"
             self.panel_desc = "Unlocks at Level 2."
@@ -1646,7 +1745,7 @@ class BattleScene:
         if key == pygame.K_r:
             if not self.intro_open and self.battle.state != "won":
                 self._sync_seen()
-                self.mgr.start_level(self.level_index, difficulty=self.difficulty)
+                self.mgr.start_level(self.level_index, difficulty=self.difficulty, challenge=self.challenge)
             return
         if self.intro_open or self.paused or self.battle.state in ("won", "lost"):
             return
@@ -1687,7 +1786,7 @@ class BattleScene:
         if self.battle.state == "lost":
             if self.lose_retry.collidepoint(x, y):
                 self._sync_seen()
-                self.mgr.start_level(self.level_index, difficulty=self.difficulty)
+                self.mgr.start_level(self.level_index, difficulty=self.difficulty, challenge=self.challenge)
             elif self.lose_map.collidepoint(x, y):
                 self._sync_seen()
                 self.mgr.go_map()
@@ -1698,7 +1797,7 @@ class BattleScene:
                 self.paused = False
             elif self.pause_btns["restart"].collidepoint(x, y):
                 self._sync_seen()
-                self.mgr.start_level(self.level_index, difficulty=self.difficulty)
+                self.mgr.start_level(self.level_index, difficulty=self.difficulty, challenge=self.challenge)
             elif self.pause_btns["auto"].collidepoint(x, y):
                 self.mgr.toggle_auto_wave()
                 self.mgr.sound.play("coin")
@@ -1924,10 +2023,14 @@ class BattleScene:
                 self.panel_title = opt.title
                 self.panel_desc = opt.desc
         elif opt.action == "sell":
-            refund = self.battle.sell(spot)
-            self._close_radial()
-            self.panel_title = "Tower Sold"
-            self.panel_desc = f"Recovered +{refund}g."
+            if self.battle.no_sell:
+                self.panel_title = "Selling Disabled"
+                self.panel_desc = "Cannot sell towers in this challenge."
+            else:
+                refund = self.battle.sell(spot)
+                self._close_radial()
+                self.panel_title = "Tower Sold"
+                self.panel_desc = f"Recovered +{refund}g."
         elif opt.action == "rally":
             self._close_radial()
             self.rally_spot = spot
@@ -1945,7 +2048,7 @@ class BattleScene:
             if self.battle.state == "won":
                 self.victory_timer += dt
                 if self.victory_timer == dt:  # first frame of win
-                    self.mgr.record_win(self.level_index, self.battle.stars(), self.battle.difficulty)
+                    self.mgr.record_win(self.level_index, self.battle.stars(), self.battle.difficulty, challenge=self.challenge)
             self.renderer.update_fx(dt)
             return
 
@@ -1987,7 +2090,7 @@ class BattleScene:
         if self.battle.state == "won":
             self.victory_timer = 0.01
             self._sync_seen()
-            self.mgr.record_win(self.level_index, self.battle.stars(), self.battle.difficulty)
+            self.mgr.record_win(self.level_index, self.battle.stars(), self.battle.difficulty, challenge=self.challenge)
 
     def draw(self, canvas: pygame.Surface) -> None:
         range_spot = self.radial_spot
@@ -2130,7 +2233,7 @@ class BattleScene:
 
         # 2 Power Buttons
         for pkey, rect in (("militia", self.btn_militia), ("meteor", self.btn_meteor)):
-            unlocked = self.battle.unlocks[pkey]
+            unlocked = self.battle.unlocks[pkey] and not self.battle.no_powers
             cd = self.battle.power_cds[pkey]
             armed = (self.armed_power == pkey)
             bg = YELLOW if armed else (TEAL if pkey == "militia" else MARIGOLD)
@@ -2141,8 +2244,8 @@ class BattleScene:
 
             if not unlocked:
                 canvas.blit(self.sprites.get("icon_lock", 0, 32, 32), (rect.centerx - 16, rect.y + 18))
-                lt = self.font_xs.render("Lvl 2", True, SUGAR_WHITE)
-                canvas.blit(lt, (rect.centerx - lt.get_width() // 2, rect.bottom - 20))
+                lt = self.font_xs.render("BAN" if self.battle.no_powers else "Lvl 2", True, SUGAR_WHITE)
+                blit_text_centered(canvas, lt, rect.centerx, rect.bottom - 14)
             else:
                 canvas.blit(self.sprites.get(f"icon_{pkey}", frame, 38, 38), (rect.centerx - 19, rect.y + 12))
                 if cd > 0.0:
@@ -2248,10 +2351,21 @@ class BattleScene:
         pygame.draw.rect(canvas, INK, card, 2, border_radius=18)
 
         draw_text_center(canvas, f"Level {self.level_index}: {self.level_def['name']}", INK, CANVAS_W // 2, card.y + 34, card.w - 32, 22, 14)
-        dcfg = DIFFICULTIES[self.difficulty]
-        draw_text_center(canvas, f"{BIOME_PALETTES[self.level_def['biome']]['name']}  -  {len(self.level_def['waves'])} Waves  -  {dcfg['label']} ({dcfg['max_stars']} Stars)", dcfg["color"] if self.difficulty != "medium" else MARIGOLD, CANVAS_W // 2, card.y + 66, card.w - 32, 14, 10)
+        ch_cfg = self.battle.challenge_cfg
+        if ch_cfg is not None:
+            draw_text_center(canvas, f"{ch_cfg['label']}: {ch_cfg['name']}  -  Star {4 if ch_cfg['key'] == 'heroic' else 5}", ch_cfg["color"] if ch_cfg["key"] == "iron" else TEAL, CANVAS_W // 2, card.y + 66, card.w - 32, 14, 10)
+        else:
+            dcfg = DIFFICULTIES[self.difficulty]
+            draw_text_center(canvas, f"{BIOME_PALETTES[self.level_def['biome']]['name']}  -  {len(self.level_def['waves'])} Waves  -  {dcfg['label']} ({dcfg['max_stars']} Stars)", dcfg["color"] if self.difficulty != "medium" else MARIGOLD, CANVAS_W // 2, card.y + 66, card.w - 32, 14, 10)
 
-        y = card.y + 94
+        y = card.y + 92
+        if ch_cfg is not None:
+            banner = pygame.Rect(card.x + 22, y, card.w - 44, 48)
+            pygame.draw.rect(canvas, (238, 228, 244) if ch_cfg["key"] == "iron" else (218, 244, 242), banner, border_radius=10)
+            pygame.draw.rect(canvas, ch_cfg["color"], banner, 2, border_radius=10)
+            draw_text_center(canvas, "CHALLENGE RULES:", ch_cfg["color"] if ch_cfg["key"] == "iron" else TEAL, banner.centerx, banner.y + 15, banner.w - 16, 12, 10)
+            draw_text_center(canvas, ch_cfg["summary"], INK, banner.centerx, banner.y + 34, banner.w - 16, 11, 9)
+            y += 60
         if self.intro_unlocks:
             uh = self.font_md.render("NEW UNLOCKS:", True, TEAL)
             canvas.blit(uh, (card.x + 24, y))
@@ -2325,27 +2439,39 @@ class BattleScene:
         dim.fill((24, 18, 12, 180))
         canvas.blit(dim, (0, 0))
         box = self.win_box
+        ch_cfg = self.battle.challenge_cfg
+        border_col = ch_cfg["color"] if ch_cfg else GOLD_COL
         pygame.draw.rect(canvas, SUGAR_WHITE, box, border_radius=20)
-        pygame.draw.rect(canvas, GOLD_COL, box, 4, border_radius=20)
+        pygame.draw.rect(canvas, border_col, box, 4, border_radius=20)
         pygame.draw.rect(canvas, INK, box, 2, border_radius=20)
 
-        h = self.font_big.render("VICTORY!", True, MARIGOLD)
-        blit_text_centered(canvas, h, CANVAS_W // 2, box.y + 42)
+        if ch_cfg is not None:
+            h = self.font_big.render(f"{ch_cfg['label']} CLEARED!", True, ch_cfg["color"] if ch_cfg["key"] == "iron" else TEAL)
+            blit_text_centered(canvas, h, CANVAS_W // 2, box.y + 42)
+            draw_star_poly(canvas, ch_cfg["color"], CANVAS_W // 2, box.y + 112, 28, 13, border=INK)
+            lt = self.font_hud.render(f"{ch_cfg['name']}  |  Star {4 if ch_cfg['key'] == 'heroic' else 5} Earned!", True, INK)
+            blit_text_centered(canvas, lt, CANVAS_W // 2, box.y + 174)
+        else:
+            h = self.font_big.render("VICTORY!", True, MARIGOLD)
+            blit_text_centered(canvas, h, CANVAS_W // 2, box.y + 42)
 
-        dcfg = DIFFICULTIES[self.battle.difficulty]
-        max_stars = int(dcfg["max_stars"])
-        stars = self.battle.stars()
-        spacing = 58 if max_stars <= 4 else 52
-        sx0 = CANVAS_W // 2 - (spacing * (max_stars - 1)) // 2
-        for si in range(max_stars):
-            appear = self.victory_timer > si * 0.20
-            sx = sx0 + si * spacing
-            sy = box.y + 114
-            col = GOLD_COL if (si < stars and appear) else (188, 174, 154)
-            draw_star_poly(canvas, col, sx, sy, 21 if max_stars == 5 else 24, 9.5 if max_stars == 5 else 11, border=INK)
+            dcfg = DIFFICULTIES[self.battle.difficulty]
+            max_stars = int(dcfg["max_stars"])
+            stars = self.battle.stars()
+            spacing = 64
+            sx0 = CANVAS_W // 2 - (spacing * (max_stars - 1)) // 2
+            for si in range(max_stars):
+                appear = self.victory_timer > si * 0.20
+                sx = sx0 + si * spacing
+                sy = box.y + 114
+                col = GOLD_COL if (si < stars and appear) else (188, 174, 154)
+                draw_star_poly(canvas, col, sx, sy, 24, 11, border=INK)
 
-        lt = self.font_hud.render(f"{dcfg['label']}  ·  Lives: {self.battle.lives}/20  ·  {stars}/{max_stars} Stars", True, INK)
-        blit_text_centered(canvas, lt, CANVAS_W // 2, box.y + 174)
+            if self.battle.difficulty == "hard":
+                lt_txt = f"HARD  |  Lives: {self.battle.lives}/20  |  {stars}/3 Stars  (Challenges Unlocked!)"
+            else:
+                lt_txt = f"{dcfg['label']}  |  Lives: {self.battle.lives}/20  |  {stars}/{max_stars} Stars"
+            draw_text_center(canvas, lt_txt, INK, CANVAS_W // 2, box.y + 174, box.w - 30, 14, 10)
 
         next_lbl = "Next Level Difficulty:" if self.level_index < 24 else "Replay Difficulty:"
         draw_text_center(canvas, next_lbl, INK_SOFT, CANVAS_W // 2, box.y + 216, box.w - 32, 12, 10)
