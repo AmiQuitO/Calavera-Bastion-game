@@ -242,8 +242,8 @@ TOWERS = {
         "hits_air": True,
         "hits_ground": True,
         "tiers": {
-            1: {"cost": 100, "range": 2.8, "dmg": (9, 17), "cd": 1.50, "desc": "Clean stone altar with a tall vigil candle launching golden spirit flame orbs."},
-            2: {"cost": 160, "range": 3.0, "dmg": (18, 32), "cd": 1.60, "desc": "Two-tier altar with a hovering skull and three vigil candles firing spirit fire."},
+            1: {"cost": 100, "range": 2.8, "dmg": (9, 17), "cd": 1.50, "desc": "Stone altar with a spirit skull launching golden soul flame orbs."},
+            2: {"cost": 160, "range": 3.0, "dmg": (18, 32), "cd": 1.60, "desc": "Stepped altar with a hovering skull and three vigil candles firing spirit fire."},
             3: {"cost": 240, "range": 3.2, "dmg": (30, 52), "cd": 1.60, "desc": "Stone archway shrine launching blazing spirit skulls that pierce armor."},
         },
         "specs": {

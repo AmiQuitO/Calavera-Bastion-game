@@ -256,11 +256,20 @@ def svg_archer_musketeers(seed: int = 0) -> str:
     # Rear canopy posts behind sniper
     for px, py in ((19, 36), (45, 36)):
         parts.append(sketch_line(px, py, px, py - 15, rng, stroke=_WOOD_D, stroke_w=1.9, wobble=0.18))
-    # Skeleton sniper aiming long dark rifle clearly out to the right
-    parts.append(_op_skeleton(30, 34, rng, body_col="#5C4430", hat="bandana", hat_col=_RUST_RED, weapon="rifle", scale=0.94))
+    # Skeleton sniper aiming a long, prominently visible sniper rifle far past the right parapet
+    parts.append(_op_skeleton(29, 34, rng, body_col="#5C4430", hat="bandana", hat_col=_RUST_RED, weapon="", scale=0.94))
     # Front crenellation merlons flush with top parapet
     for mx, my in ((18.5, 36.5), (25, 39.5), (32, 41.5), (39, 39.5), (45.5, 36.5)):
         parts.append(sketch_shape(wobbly_rect_pts(mx - 2.5, my - 4.8, 5.0, 5.2, rng, 0.18), rng, fill="#DFD3BF", stroke=_INK_WARM, stroke_w=1.3, double_ink=False))
+    # Prominent long sniper rifle resting across parapet & extending cleanly out past the tower edge
+    parts.append(sketch_line(28.5, 35.2, 40.5, 34.4, rng, stroke=_INK_WARM, stroke_w=4.4, wobble=0.1))
+    parts.append(sketch_line(28.5, 35.2, 40.5, 34.4, rng, stroke="#7D4F2B", stroke_w=2.4, wobble=0.1))
+    parts.append(sketch_line(37.5, 34.0, 61.5, 33.4, rng, stroke=_INK_WARM, stroke_w=3.6, wobble=0.1))
+    parts.append(sketch_line(37.5, 34.0, 61.5, 33.4, rng, stroke="#4A4D56", stroke_w=1.8, wobble=0.1))
+    parts.append(sketch_line(39.0, 33.4, 60.0, 32.9, rng, stroke="#B5BDC7", stroke_w=0.8, wobble=0.06))
+    # Brass scope & muzzle tip
+    parts.append(sketch_shape(wobbly_rect_pts(37.5, 30.8, 7.2, 2.2, rng, 0.1), rng, fill="#353842", stroke=_INK_WARM, stroke_w=1.0, double_ink=False))
+    parts.append(sketch_line(59.8, 32.0, 59.8, 35.0, rng, stroke=_GOLD, stroke_w=1.8, wobble=0.06))
     # Crisp white tent canopy seated directly on posts + marigold finial
     canopy = wobbly_poly_pts([(16, 22), (32, 12), (48, 22), (32, 26)], rng, 2, 0.3)
     parts.append(sketch_shape(canopy, rng, fill="#F5EFE2", stroke=_INK_WARM, stroke_w=1.7))
@@ -430,23 +439,57 @@ def svg_barracks_t(tier: int, seed: int = 0) -> str:
 
 
 def svg_barracks_charro(seed: int = 0) -> str:
-    """R3C2: Lasso Corral — centered adobe ranch enclosure with awning, coiled ropes & cactus."""
+    """R3C2: Lasso Corral — rebuilt isometric desert ranch corral with 3D adobe walls, wooden gate, shaded awning, saguaro & coiled lassos."""
     rng = random.Random(2102 + seed % 2)
     parts = [_iso_pad(rng)]
-    back_l = wobbly_poly_pts([(13, 59), (32, 51), (32, 60), (13, 67)], rng, 2, 0.3)
-    back_r = wobbly_poly_pts([(32, 51), (51, 59), (51, 67), (32, 60)], rng, 2, 0.3)
-    parts.append(sketch_shape(back_l, rng, fill=_ADOBE_L, stroke=_INK_WARM, stroke_w=1.7, double_ink=False))
-    parts.append(sketch_shape(back_r, rng, fill=_ADOBE_R, stroke=_INK_WARM, stroke_w=1.7, double_ink=False))
-    parts.append(sketch_shape(wobbly_rect_pts(44, 44, 4.5, 13, rng, 0.22), rng, fill="#4E9456", stroke=_INK_WARM, stroke_w=1.3, double_ink=False))
-    parts.append(sketch_line(48.5, 50, 51.5, 48, rng, stroke="#4E9456", stroke_w=2.4, wobble=0.15))
-    for px, py in ((16, 59), (32, 52), (26, 65), (40, 59)):
-        parts.append(sketch_line(px, py, px, py - 19, rng, stroke=_WOOD_D, stroke_w=2.0, wobble=0.22))
-    awning = wobbly_poly_pts([(14, 40), (33, 31), (43, 39), (25, 47)], rng, 2, 0.4)
-    parts.append(sketch_shape(awning, rng, fill="#B5653B", stroke=_INK_WARM, stroke_w=1.8))
-    parts.append(sketch_line(14, 65, 31, 72, rng, stroke=_ADOBE_TOP, stroke_w=3.2, wobble=0.25))
-    parts.append(sketch_line(35, 72, 50, 65, rng, stroke=_WOOD_L, stroke_w=2.6, wobble=0.25))
-    parts.append(f'<ellipse cx="22" cy="68" rx="4.2" ry="4.8" fill="none" stroke="{_GOLD}" stroke-width="2.0"/>')
-    parts.append(f'<ellipse cx="34" cy="59" rx="4.5" ry="2.5" fill="none" stroke="{_GOLD}" stroke-width="1.8"/>')
+    # Sandy dirt corral yard interior
+    yard = wobbly_poly_pts([(12, 65), (32, 57), (52, 65), (32, 73)], rng, 2, 0.25)
+    parts.append(sketch_shape(yard, rng, fill="#DEC397", stroke=_INK_WARM, stroke_w=1.2, double_ink=False))
+    # 3D Back-left adobe corral wall (inner face + thick adobe top rim)
+    bl_face = wobbly_poly_pts([(12, 64), (32, 56), (32, 46.5), (12, 54.5)], rng, 2, 0.25)
+    bl_top = wobbly_poly_pts([(10.5, 53.5), (32, 45), (34, 46.2), (12.5, 54.8)], rng, 2, 0.2)
+    parts.append(sketch_shape(bl_face, rng, fill=_ADOBE_R, stroke=_INK_WARM, stroke_w=1.5, double_ink=False))
+    parts.append(sketch_shape(bl_top, rng, fill=_ADOBE_TOP, stroke=_INK_WARM, stroke_w=1.4, double_ink=False))
+    # 3D Back-right adobe corral wall
+    br_face = wobbly_poly_pts([(32, 56), (51, 63.5), (51, 54.5), (32, 46.5)], rng, 2, 0.25)
+    br_top = wobbly_poly_pts([(30, 46.2), (32, 45), (52.5, 53.5), (50.5, 54.8)], rng, 2, 0.2)
+    parts.append(sketch_shape(br_face, rng, fill=_ADOBE_L, stroke=_INK_WARM, stroke_w=1.5, double_ink=False))
+    parts.append(sketch_shape(br_top, rng, fill=_ADOBE_TOP, stroke=_INK_WARM, stroke_w=1.4, double_ink=False))
+    # Classic saguaro cactus with two arms & crimson blossom at right ranch corner
+    parts.append(sketch_shape(wobbly_rect_pts(45.5, 39, 4.6, 17, rng, 0.2), rng, fill="#488E50", stroke=_INK_WARM, stroke_w=1.4, double_ink=False))
+    parts.append(sketch_line(45.5, 48, 42.2, 47, rng, stroke="#488E50", stroke_w=3.2, wobble=0.1))
+    parts.append(sketch_line(42.2, 47, 42.2, 42.5, rng, stroke="#488E50", stroke_w=3.2, wobble=0.1))
+    parts.append(sketch_line(45.5, 48, 42.2, 47, rng, stroke=_INK_WARM, stroke_w=1.0, wobble=0.1))
+    parts.append(sketch_line(50.1, 46, 53.2, 45, rng, stroke="#488E50", stroke_w=3.2, wobble=0.1))
+    parts.append(sketch_line(53.2, 45, 53.2, 41, rng, stroke="#488E50", stroke_w=3.2, wobble=0.1))
+    parts.append(f'<circle cx="47.8" cy="38.5" r="1.8" fill="{_RUST_RED}" stroke="{_INK_WARM}" stroke-width="0.8"/>')
+    # Ranch saddle barrel & vaquero wrangler inside the corral
+    barrel = wobbly_ellipse_pts(35.5, 58.5, 4.2, 3.0, rng, 10, 0.18)
+    parts.append(sketch_shape(barrel, rng, fill="#966138", stroke=_INK_WARM, stroke_w=1.3, double_ink=False))
+    parts.append(_op_skeleton(25.5, 60.5, rng, body_col="#7D4A2B", hat="sombrero", hat_col="#DFB864", scale=0.80))
+    # Sturdy timber ranch shade awning over the left half of the corral (4 clean isometric posts)
+    for px, py in ((14.5, 54.5), (30.5, 47.5), (24.5, 62), (39.5, 55.5)):
+        parts.append(sketch_line(px, py, px, py - 15.5, rng, stroke=_WOOD_D, stroke_w=2.1, wobble=0.16))
+    awning = wobbly_poly_pts([(12.5, 39.5), (31, 31.5), (42.5, 39.5), (24, 47.5)], rng, 2, 0.3)
+    parts.append(sketch_shape(awning, rng, fill="#BA6236", stroke=_INK_WARM, stroke_w=1.8))
+    parts.append(sketch_line(19, 36.8, 30.5, 44.5, rng, stroke="#8F4320", stroke_w=1.3, wobble=0.15))
+    parts.append(sketch_line(25.5, 34, 37, 41.8, rng, stroke="#8F4320", stroke_w=1.3, wobble=0.15))
+    # 3D Front-left adobe corral wall (closing the yard cleanly)
+    fl_face = wobbly_poly_pts([(12, 65.5), (31, 73.5), (31, 65.5), (12, 57.5)], rng, 2, 0.22)
+    fl_top = wobbly_poly_pts([(12, 57.5), (14, 56.5), (33, 64.5), (31, 65.5)], rng, 2, 0.18)
+    parts.append(sketch_shape(fl_face, rng, fill=_ADOBE_L, stroke=_INK_WARM, stroke_w=1.6, double_ink=False))
+    parts.append(sketch_shape(fl_top, rng, fill=_ADOBE_TOP, stroke=_INK_WARM, stroke_w=1.4, double_ink=False))
+    # Two bold coiled golden lassos hanging on the front-left wall (dark ink halo + bright rope!)
+    for lx, ly in ((18.5, 66), (25.5, 69)):
+        parts.append(f'<ellipse cx="{lx}" cy="{ly}" rx="3.5" ry="4.1" fill="none" stroke="{_INK_WARM}" stroke-width="3.6"/>')
+        parts.append(f'<ellipse cx="{lx}" cy="{ly}" rx="3.5" ry="4.1" fill="none" stroke="{_GOLD_BRIGHT}" stroke-width="1.8"/>')
+    # Front-right wooden corral gate (twin gateposts + two horizontal timber fence rails)
+    for gx, gy in ((33.5, 73.5), (50.5, 65.5)):
+        parts.append(sketch_line(gx, gy, gx, gy - 11.5, rng, stroke=_WOOD_D, stroke_w=2.8, wobble=0.15))
+    parts.append(sketch_line(33.5, 69.5, 50.5, 61.5, rng, stroke=_INK_WARM, stroke_w=3.6, wobble=0.14))
+    parts.append(sketch_line(33.5, 69.5, 50.5, 61.5, rng, stroke=_WOOD_L, stroke_w=2.0, wobble=0.14))
+    parts.append(sketch_line(33.5, 64.8, 50.5, 56.8, rng, stroke=_INK_WARM, stroke_w=3.6, wobble=0.14))
+    parts.append(sketch_line(33.5, 64.8, 50.5, 56.8, rng, stroke=_WOOD_L, stroke_w=2.0, wobble=0.14))
     return wrap_svg("\n".join(parts), 64, 80)
 
 
@@ -482,24 +525,45 @@ def svg_barracks_luchador(seed: int = 0) -> str:
 
 
 def svg_barracks_xolo(seed: int = 0) -> str:
-    """R4C3: Tidewarden Dock — centered cenote pool, wooden plank pier, rope bollards & shell."""
+    """R4C3: Tidewarden Dock — pure wooden pier centered over turquoise cenote water (no stone block)."""
     f = seed % 2
     rng = random.Random(2103 + f)
     parts = [_iso_pad(rng, top_col="#C6D4D6", side_col="#879BA1", ink=_INK_SEA)]
-    pool = wobbly_poly_pts([(11, 67), (32, 60), (53, 67), (32, 74)], rng, 2, 0.35)
-    parts.append(sketch_shape(pool, rng, fill="#58C4D4", stroke=_INK_SEA, stroke_w=1.4, double_ink=False))
-    parts.append(_iso_box(23, 63, 10.5, 4.6, 13, rng, "#C2CBCF", "#A6B4BA", "#7C8E96", ink=_INK_SEA, stroke_w=1.6))
-    shell = wobbly_ellipse_pts(20, 48, 5.2, 4.2, rng, 10, 0.3)
-    parts.append(sketch_shape(shell, rng, fill="#E8DFCE", stroke=_INK_SEA, stroke_w=1.3, double_ink=False))
-    deck = wobbly_poly_pts([(22, 62), (36, 56), (50, 63), (36, 70)], rng, 2, 0.28)
-    parts.append(sketch_shape(deck, rng, fill="#9C6B43", stroke=_INK_SEA, stroke_w=1.7, double_ink=False))
-    for i in range(3):
-        t = (i + 1) / 4.0
-        parts.append(sketch_line(22 + 14 * t, 62 - 6 * t, 36 + 14 * t, 70 - 7 * t, rng, stroke=_WOOD_D, stroke_w=1.2, wobble=0.12))
-    for px, py in ((27, 65), (36, 70), (49, 63), (39, 57)):
-        parts.append(sketch_line(px, py + 4, px, py - 9, rng, stroke=_WOOD_D, stroke_w=2.8, wobble=0.18))
-    parts.append(sketch_line(36, 62, 49, 56, rng, stroke="#D9C398", stroke_w=1.6, wobble=0.35))
-    parts.append(sketch_line(27, 58, 39, 51, rng, stroke="#D9C398", stroke_w=1.6, wobble=0.35))
+    # Shimmering turquoise cenote water pool across the pad
+    pool = wobbly_poly_pts([(10, 67), (32, 59.2), (54, 67), (32, 74.5)], rng, 2, 0.3)
+    parts.append(sketch_shape(pool, rng, fill="#4EC2D4", stroke=_INK_SEA, stroke_w=1.4, double_ink=False))
+    parts.append(sketch_line(17, 67.5, 25, 67.5, rng, stroke="#A6EEF7", stroke_w=1.1, wobble=0.18))
+    parts.append(sketch_line(39, 68.5, 47, 68.5, rng, stroke="#A6EEF7", stroke_w=1.1, wobble=0.18))
+    # Rear pilings standing in water
+    for px, py in ((32, 55.5), (17, 62), (47, 62)):
+        parts.append(sketch_line(px, py + 7, px, py - 10, rng, stroke=_INK_SEA, stroke_w=4.4, wobble=0.12))
+        parts.append(sketch_line(px, py + 7, px, py - 10, rng, stroke="#694529", stroke_w=2.4, wobble=0.12))
+    # 3D centered wooden pier deck (front thickness beams + plank top)
+    edge_l = wobbly_poly_pts([(14, 61.5), (32, 69), (32, 72.5), (14, 65)], rng, 2, 0.2)
+    edge_r = wobbly_poly_pts([(32, 69), (50, 61.5), (50, 65), (32, 72.5)], rng, 2, 0.2)
+    parts.append(sketch_shape(edge_l, rng, fill="#7D5230", stroke=_INK_SEA, stroke_w=1.4, double_ink=False))
+    parts.append(sketch_shape(edge_r, rng, fill="#633F24", stroke=_INK_SEA, stroke_w=1.4, double_ink=False))
+    deck = wobbly_poly_pts([(14, 61.5), (32, 54), (50, 61.5), (32, 69)], rng, 2, 0.25)
+    parts.append(sketch_shape(deck, rng, fill="#A67347", stroke=_INK_SEA, stroke_w=1.7, double_ink=False))
+    # Crisp wooden plank lines across the pier
+    for i in range(1, 5):
+        t = i / 5.0
+        parts.append(sketch_line(14 + 18 * t, 61.5 - 7.5 * t, 32 + 18 * t, 69 - 7.5 * t, rng, stroke="#6E482A", stroke_w=1.2, wobble=0.1))
+    # Small coiled rope on pier deck
+    parts.append(f'<ellipse cx="26" cy="61.5" rx="4.0" ry="2.2" fill="none" stroke="{_INK_SEA}" stroke-width="3.0"/>')
+    parts.append(f'<ellipse cx="26" cy="61.5" rx="4.0" ry="2.2" fill="none" stroke="#E0C692" stroke-width="1.5"/>')
+    # Front-center & side bollards + sagging hemp dock ropes
+    for px, py in ((17, 62.5), (32, 69.5), (47, 62.5)):
+        parts.append(sketch_line(px, py + 4.5, px, py - 10.5, rng, stroke=_INK_SEA, stroke_w=4.4, wobble=0.14))
+        parts.append(sketch_line(px, py + 4.5, px, py - 10.5, rng, stroke="#855834", stroke_w=2.4, wobble=0.14))
+        parts.append(f'<ellipse cx="{px}" cy="{py + 5.0}" rx="3.4" ry="1.2" fill="none" stroke="#B5F2FA" stroke-width="1.0"/>')
+    parts.append(sketch_line(17, 54.5, 32, 48, rng, stroke="#DFC592", stroke_w=1.7, wobble=0.35))
+    parts.append(sketch_line(32, 48, 47, 54.5, rng, stroke="#DFC592", stroke_w=1.7, wobble=0.35))
+    parts.append(sketch_line(17, 55.5, 32, 62.5, rng, stroke="#DFC592", stroke_w=1.6, wobble=0.35))
+    # Hanging brass dock lantern on back-center piling
+    sway = 0.8 if f else -0.6
+    parts.append(sketch_line(32, 46, 32 + sway, 51, rng, stroke=_INK_SEA, stroke_w=1.1, wobble=0.08))
+    parts.append(sketch_shape(wobbly_rect_pts(30 + sway, 50.5, 4.0, 4.8, rng, 0.14), rng, fill=_GOLD_BRIGHT, stroke=_INK_SEA, stroke_w=1.1, double_ink=False))
     return wrap_svg("\n".join(parts), 64, 80)
 
 
@@ -507,40 +571,58 @@ def svg_barracks_xolo(seed: int = 0) -> str:
 # 3. INCENSE SHRINE (T1, T2, T3 + Helio Spire, Spirit Prism, Soul Guillotine)
 # ===========================================================================
 
+def _wax_candle(cx: float, base_y: float, h: float, rng: random.Random, ink: str = _INK_STONE, glow_r: float = 1.0) -> str:
+    """Natural-looking wax vigil candle with melted top, dark wick & teardrop flame."""
+    top_y = base_y - h
+    parts = []
+    # Cream wax cylinder with subtle shadow & melted rim
+    body = wobbly_rect_pts(cx - 1.5, top_y, 3.0, h, rng, 0.12)
+    parts.append(sketch_shape(body, rng, fill="#FAF0DA", stroke=ink, stroke_w=0.95, double_ink=False))
+    parts.append(f'<ellipse cx="{cx:.1f}" cy="{top_y:.1f}" rx="1.5" ry="0.65" fill="#EDE0C2" stroke="{ink}" stroke-width="0.7"/>')
+    # Tiny dark wick connecting wax cleanly to flame
+    parts.append(sketch_line(cx, top_y, cx, top_y - 1.4, rng, stroke=ink, stroke_w=0.9, wobble=0.05))
+    # Soft warm flame halo + crisp teardrop outer & inner flame
+    fy = top_y - 3.0
+    parts.append(f'<circle cx="{cx:.1f}" cy="{fy:.1f}" r="{3.1 * glow_r:.1f}" fill="{_GOLD_BRIGHT}" fill-opacity="0.26"/>')
+    flame_out = [(cx, top_y - 5.4), (cx + 1.65, top_y - 2.6), (cx, top_y - 1.2), (cx - 1.65, top_y - 2.6)]
+    flame_in = [(cx, top_y - 4.1), (cx + 0.85, top_y - 2.5), (cx, top_y - 1.7), (cx - 0.85, top_y - 2.5)]
+    parts.append(sketch_shape(flame_out, rng, fill=_MARIGOLD, stroke=ink, stroke_w=0.65, double_ink=False))
+    parts.append(sketch_shape(flame_in, rng, fill="#FFF2A6", stroke=None, stroke_w=0, double_ink=False))
+    return "\n".join(parts)
+
+
 def svg_mage_t(tier: int, seed: int = 0) -> str:
     f = seed % 2
     rng = random.Random(3000 + tier * 43 + f)
     parts = [_iso_pad(rng, top_col=_STONE_TOP, side_col=_STONE_SIDE, ink=_INK_STONE)]
     glow_r = 1.15 if f else 0.95
     if tier == 1:
-        # T1: Clean centered stone altar, single vigil candle & acolyte (clear steps with no clutter)
-        parts.append(_iso_box(32, 67, 14.5, 6.0, 10, rng, "#D4CEC6", "#B6AEA4", "#8E877E", ink=_INK_STONE))
-        parts.append(sketch_shape(wobbly_rect_pts(29.3, 43, 5.5, 13, rng, 0.22), rng, fill=_BONE, stroke=_INK_STONE, stroke_w=1.4, double_ink=False))
-        parts.append(f'<circle cx="32.0" cy="39" r="{5.5 * glow_r:.1f}" fill="{_GOLD_BRIGHT}" fill-opacity="0.35"/>')
-        flame = wobbly_poly_pts([(32.0, 33), (34.8, 40), (32.0, 43), (29.2, 40)], rng, 1, 0.18)
-        parts.append(sketch_shape(flame, rng, fill=_MARIGOLD, stroke=_INK_STONE, stroke_w=1.2, double_ink=False))
+        # T1: Clean stone altar with floating/resting spirit skull (no candle) & hooded acolyte
+        parts.append(_iso_box(32, 67, 14.5, 6.0, 9.5, rng, "#D4CEC6", "#B6AEA4", "#8E877E", ink=_INK_STONE))
+        parts.append(f'<ellipse cx="32" cy="56.5" rx="6.0" ry="2.2" fill="{_GOLD_BRIGHT}" fill-opacity="0.22"/>')
+        parts.append(f'<circle cx="32" cy="46.5" r="{6.8 * glow_r:.1f}" fill="{_GOLD_BRIGHT}" fill-opacity="0.28"/>')
+        parts.append(sketch_calavera_skull(32, 46.5, 0.58, rng, _BONE, _MARIGOLD, stroke=_INK_STONE, glow_eyes=_GOLD_BRIGHT))
         parts.append(_op_skeleton(17.5, 63, rng, body_col="#7A5A8C", hat="hood", weapon="staff", ink=_INK_STONE, scale=0.76))
     elif tier == 2:
-        # T2: Centered 2-tier stepped stone altar with floating skull at T3's exact spot (32, 43) & 3 candles on steps (< T3's 4)
-        parts.append(_iso_box(32, 67, 17.5, 7.0, 7.0, rng, "#CEC7BE", "#ADA69C", "#878077", ink=_INK_STONE))
-        parts.append(_iso_box(32, 60, 12.5, 5.0, 6.5, rng, "#DBD4CB", "#B8B1A7", "#918A81", ink=_INK_STONE))
-        # Floating glowing spirit skull in the exact same position as Shrine T3 (32, 43)
-        parts.append(f'<circle cx="32" cy="43" r="{8.0 * glow_r:.1f}" fill="{_GOLD_BRIGHT}" fill-opacity="0.30"/>')
-        parts.append(sketch_calavera_skull(32, 43, 0.64, rng, _BONE, _MARIGOLD, stroke=_INK_STONE, glow_eyes=_GOLD_BRIGHT))
-        # 3 lit vigil candles seated symmetrically on the altar step ledge (fewer than T3's 4 candles)
-        for cx, cy in ((25.5, 64.5), (32.0, 67.0), (38.5, 64.5)):
-            parts.append(sketch_shape(wobbly_rect_pts(cx - 1.5, cy - 7.0, 3.0, 7.0, rng, 0.14), rng, fill=_BONE, stroke=_INK_STONE, stroke_w=1.0, double_ink=False))
-            parts.append(f'<circle cx="{cx}" cy="{cy - 8.3}" r="2.0" fill="{_GOLD_BRIGHT}"/>')
-        parts.append(_op_skeleton(16.5, 63, rng, body_col=_PURPLE, hat="hood", weapon="staff", ink=_INK_STONE, scale=0.76))
+        # T2: Lowered 2-tier stone steps so skull floats cleanly & independently in mid-air at T3's height (32, 41) + 3 real wax candles
+        parts.append(_iso_box(32, 67.5, 17.5, 6.8, 4.5, rng, "#CEC7BE", "#ADA69C", "#878077", ink=_INK_STONE))
+        parts.append(_iso_box(32, 63.0, 12.2, 4.8, 4.0, rng, "#DBD4CB", "#B8B1A7", "#918A81", ink=_INK_STONE))
+        # Subtle levitation shadow/glow on upper step proving clear open air under the skull
+        parts.append(f'<ellipse cx="32" cy="58.2" rx="5.8" ry="2.1" fill="{_GOLD_BRIGHT}" fill-opacity="0.28"/>')
+        parts.append(f'<circle cx="32" cy="41.0" r="{8.2 * glow_r:.1f}" fill="{_GOLD_BRIGHT}" fill-opacity="0.32"/>')
+        parts.append(sketch_calavera_skull(32, 41.0, 0.65, rng, _BONE, _MARIGOLD, stroke=_INK_STONE, glow_eyes=_GOLD_BRIGHT))
+        # 3 natural teardrop-flame candles on the lowered steps (fewer than T3's 4 candles)
+        for cx, cy, ch in ((24.0, 66.0, 5.5), (32.0, 68.5, 6.2), (40.0, 66.0, 5.5)):
+            parts.append(_wax_candle(cx, cy, ch, rng, _INK_STONE, glow_r))
+        parts.append(_op_skeleton(16.0, 63, rng, body_col=_PURPLE, hat="hood", weapon="staff", ink=_INK_STONE, scale=0.76))
     else:
-        # R2C3: Centered stone archway shrine, floating skull, candles & priest grounded on pad
+        # T3: Stone archway shrine, floating golden skull aligned with T2 at (32, 41), 4 natural wax candles & priest
         arch = wobbly_poly_pts([(17, 68), (17, 33), (24, 21), (40, 21), (47, 33), (47, 68), (41, 68), (41, 35), (36, 27), (28, 27), (23, 35), (23, 68)], rng, 2, 0.35)
         parts.append(sketch_shape(arch, rng, fill="#B5AFA6", stroke=_INK_STONE, stroke_w=1.8))
-        parts.append(f'<circle cx="32" cy="43" r="{9.5 * glow_r:.1f}" fill="{_GOLD_BRIGHT}" fill-opacity="0.34"/>')
-        parts.append(sketch_calavera_skull(32, 43, 0.72, rng, _GOLD_BRIGHT, _MARIGOLD, stroke=_INK_STONE, glow_eyes=_BONE))
-        for cx, cy in ((25, 67), (30.5, 69), (36, 69), (41.5, 67)):
-            parts.append(sketch_shape(wobbly_rect_pts(cx - 1.6, cy - 8, 3.2, 8, rng, 0.15), rng, fill=_BONE, stroke=_INK_STONE, stroke_w=1.0, double_ink=False))
-            parts.append(f'<circle cx="{cx}" cy="{cy - 9.5}" r="2.2" fill="{_GOLD_BRIGHT}"/>')
+        parts.append(f'<circle cx="32" cy="41.0" r="{9.5 * glow_r:.1f}" fill="{_GOLD_BRIGHT}" fill-opacity="0.34"/>')
+        parts.append(sketch_calavera_skull(32, 41.0, 0.72, rng, _GOLD_BRIGHT, _MARIGOLD, stroke=_INK_STONE, glow_eyes=_BONE))
+        for cx, cy, ch in ((24.5, 67.5, 6.2), (29.5, 69.5, 7.2), (34.5, 69.5, 6.8), (39.5, 67.5, 6.0)):
+            parts.append(_wax_candle(cx, cy, ch, rng, _INK_STONE, glow_r))
         parts.append(_op_skeleton(15.5, 63, rng, body_col=_PURPLE, hat="hood", weapon="staff", ink=_INK_STONE, scale=0.76))
     return wrap_svg("\n".join(parts), 64, 80)
 
@@ -690,22 +772,35 @@ def svg_artillery_campana(seed: int = 0) -> str:
 
 
 def svg_artillery_pinata(seed: int = 0) -> str:
-    """R4C4: Steam Mortar — centered copper boiler mortar, cyan gauge, steam puff & grounded engineer."""
+    """R4C4: Steam Mortar — larger right-facing copper boiler mortar seated directly on pad (no step), cyan gauge, rear steam pipe & grounded engineer."""
     f = seed % 2
     rng = random.Random(4102 + f)
     parts = [_iso_pad(rng, top_col="#C6D0D4", side_col="#87969C", ink=_INK_SEA)]
-    parts.append(_iso_box(32, 67, 17, 6.8, 8, rng, "#859399", "#69777D", "#4D5A60", ink=_INK_SEA, stroke_w=1.6))
-    boiler = wobbly_ellipse_pts(30.5, 48.5, 13.5, 11.5, rng, 16, 0.35)
-    parts.append(sketch_shape(boiler, rng, fill="#C98448", stroke=_INK_SEA, stroke_w=1.9))
-    mouth = wobbly_poly_pts([(14.5, 38.5), (24.5, 31.5), (30.5, 39.5), (20.5, 46.5)], rng, 1, 0.22)
-    parts.append(sketch_shape(mouth, rng, fill="#A66834", stroke=_INK_SEA, stroke_w=1.8, double_ink=False))
-    parts.append(f'<ellipse cx="19.5" cy="35" rx="5.5" ry="3.2" transform="rotate(-36 19.5 35)" fill="#243038" stroke="{_INK_SEA}" stroke-width="1.5"/>')
-    parts.append(f'<circle cx="33.5" cy="51.5" r="4.8" fill="#5CE1E6" stroke="{_GOLD}" stroke-width="1.8"/>')
-    parts.append(sketch_line(33.5, 51.5, 36.0, 49.0, rng, stroke=_INK_SEA, stroke_w=1.2, wobble=0.1))
-    parts.append(sketch_shape(wobbly_rect_pts(41.5, 33.5, 5, 13, rng, 0.18), rng, fill=_GOLD, stroke=_INK_SEA, stroke_w=1.4, double_ink=False))
-    puff = wobbly_ellipse_pts(46.5 + (1.4 if f else -1.0), 25.5, 5.5, 3.6, rng, 10, 0.35)
+    # Rear brass steam pipe + animated puff on the left side
+    parts.append(sketch_shape(wobbly_rect_pts(18.5, 31, 5.5, 16, rng, 0.18), rng, fill=_GOLD, stroke=_INK_SEA, stroke_w=1.5, double_ink=False))
+    parts.append(sketch_shape(wobbly_rect_pts(17.5, 29.5, 7.5, 2.8, rng, 0.12), rng, fill="#B88728", stroke=_INK_SEA, stroke_w=1.2, double_ink=False))
+    puff = wobbly_ellipse_pts(18.5 + (-1.4 if f else 1.2), 23.0, 6.2, 4.0, rng, 10, 0.35)
     parts.append(sketch_shape(puff, rng, fill="#E8F6F8", stroke="#8BAAB5", stroke_w=1.2, double_ink=False))
-    parts.append(_op_skeleton(47, 61.5, rng, body_col="#4E5D66", hat="goggles", ink=_INK_SEA, scale=0.82))
+    # Heavy cast-iron cradle feet seated directly on the isometric pad (no stone step!)
+    cradle = wobbly_poly_pts([(21, 66), (45, 66), (48, 70), (19, 70)], rng, 2, 0.22)
+    parts.append(sketch_shape(cradle, rng, fill="#4E5B63", stroke=_INK_SEA, stroke_w=1.6, double_ink=False))
+    # Enlarged copper boiler body centered cleanly on pad
+    boiler = wobbly_ellipse_pts(33.5, 53.5, 15.8, 14.0, rng, 16, 0.35)
+    parts.append(sketch_shape(boiler, rng, fill="#CE8749", stroke=_INK_SEA, stroke_w=2.0))
+    # Riveted copper belly band
+    parts.append(sketch_line(19, 54, 48, 54, rng, stroke="#9E602E", stroke_w=2.4, wobble=0.2))
+    # Wide copper mortar barrel facing UP-RIGHT
+    mouth = wobbly_poly_pts([(37, 41), (48.5, 32), (55.5, 41), (43.5, 50)], rng, 1, 0.24)
+    parts.append(sketch_shape(mouth, rng, fill="#AD6A34", stroke=_INK_SEA, stroke_w=1.9, double_ink=False))
+    parts.append(f'<ellipse cx="52.0" cy="36.5" rx="6.2" ry="3.6" transform="rotate(38 52.0 36.5)" fill="#222E36" stroke="{_GOLD}" stroke-width="1.8"/>')
+    parts.append(f'<ellipse cx="52.0" cy="36.5" rx="6.8" ry="4.2" transform="rotate(38 52.0 36.5)" fill="none" stroke="{_INK_SEA}" stroke-width="1.2"/>')
+    # Large glowing cyan pressure gauge + needle on front of boiler
+    parts.append(f'<circle cx="32.5" cy="56.5" r="5.6" fill="#5CE1E6" stroke="{_GOLD}" stroke-width="2.0"/>')
+    parts.append(f'<circle cx="32.5" cy="56.5" r="6.3" fill="none" stroke="{_INK_SEA}" stroke-width="1.1"/>')
+    parts.append(sketch_line(32.5, 56.5, 35.8, 53.5, rng, stroke=_INK_SEA, stroke_w=1.4, wobble=0.08))
+    parts.append(f'<circle cx="32.5" cy="56.5" r="1.2" fill="{_INK_SEA}"/>')
+    # Grounded skeleton steam engineer with goggles on the left corner of the pad
+    parts.append(_op_skeleton(16.5, 62.5, rng, body_col="#4E5D66", hat="goggles", ink=_INK_SEA, scale=0.84))
     return wrap_svg("\n".join(parts), 64, 80)
 
 

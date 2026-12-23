@@ -58,3 +58,11 @@ Przebudowa wizualna i spójna progresja trzech bazowych linii wież oraz jednost
   - *T3 (Comandante / Dorado)*: ciemny mundur oficerski, dwa skrzyżowane pasy nabojowe (X), czarne sombrero ze złotym obszyciem, stalowa tarcza z czaszką i zakrzywiona szabla kawaleryjska.
 - **Archer T1–T3 — spójna terakotowa rodzina rosnąca wysokością (`art_towers.py`):** wszystkie trzy poziomy dzielą styl terakotowej baszty *adobe* i rosną wyraźnie przy każdym ulepszeniu (`h=16` z drewnianą poręczą i 1 łucznikiem → `h=24` z płóciennym baldachimem i 2 łucznikami → `h=32` z blankami, girlandą nagietków i sztandarem).
 - **Shrine T1–T2 (`art_towers.py`):** usunięcie nagietków ze schodków w T1 dla czystego ołtarza; w T2 dodanie lewitującej czaszki w identycznym punkcie co T3 `(32, 43)` oraz 3 świeczek na schodkach (mniej niż 4 w T3).
+
+### "Rework Lasso Corral, Steam Mortar, Sniper rifle, Tidewarden pier, and Shrine T1-T3 skulls & candles"
+Dalsze dopracowanie szczegółów i przebudowa wybranych wież izometrycznych (`art_towers.py`, `data_towers.py`):
+- **Steam Mortar:** odwrócenie moździerza w prawą stronę (zgodnie z działami), usunięcie kamiennego stopnia i bezpośrednie osadzenie większego miedzianego kotła na żeliwnej podstawie na cokole, z dużym manometrem, kominem parowym po lewej i inżynierem w goglach.
+- **Sniper Watch:** dodanie długiej, wyraźnie wystającej poza prawą krawędź wieży lufy karabinu snajperskiego z drewnianym łożem, lunetą i mosiężnym wykończeniem.
+- **Lasso Corral (pełny rework od zera):** nowa trójwymiarowa pustynna zagroda ranczerska z grubymi murkami adobe, drewnianą bramą z żerdzi, zadaszoną wiatą na 4 słupkach, ranczerem wewnątrz, kaktusem saguaro i dwoma wyraźnymi zwiniętymi złotymi lassami.
+- **Tidewarden Dock:** usunięcie kamiennego bloku i muszli — wyśrodkowany, pełny drewniany pomost na palach nad turkusową wodą cenoty z linami cumowniczymi i wiszącą latarnią.
+- **Shrine T1–T3:** zamiana świeczki w T1 na duchową czaszkę nad ołtarzem; obniżenie dwustopniowych schodków w T2, aby czaszka wyraźnie i niezależnie lewitowała w powietrzu na tej samej wysokości co w T3; zastąpienie starych świeczek nowym helperem `_wax_candle` z naturalnym knotem i płomykiem w kształcie łezki (3 świeczki w T2, 4 w T3).
