@@ -597,24 +597,33 @@ def svg_mage_t(tier: int, seed: int = 0) -> str:
     parts = [_iso_pad(rng, top_col=_STONE_TOP, side_col=_STONE_SIDE, ink=_INK_STONE)]
     glow_r = 1.15 if f else 0.95
     if tier == 1:
-        # T1: Clean stone altar with floating/resting spirit skull (no candle) & hooded acolyte
-        parts.append(_iso_box(32, 67, 14.5, 6.0, 9.5, rng, "#D4CEC6", "#B6AEA4", "#8E877E", ink=_INK_STONE))
-        parts.append(f'<ellipse cx="32" cy="56.5" rx="6.0" ry="2.2" fill="{_GOLD_BRIGHT}" fill-opacity="0.22"/>')
-        parts.append(f'<circle cx="32" cy="46.5" r="{6.8 * glow_r:.1f}" fill="{_GOLD_BRIGHT}" fill-opacity="0.28"/>')
-        parts.append(sketch_calavera_skull(32, 46.5, 0.58, rng, _BONE, _MARIGOLD, stroke=_INK_STONE, glow_eyes=_GOLD_BRIGHT))
-        parts.append(_op_skeleton(17.5, 63, rng, body_col="#7A5A8C", hat="hood", weapon="staff", ink=_INK_STONE, scale=0.76))
+        # T1: Low stone step with floating spirit skull at the EXACT same position as T2 & T3 (32, 41) + hooded acolyte
+        parts.append(_iso_box(32, 67.5, 14.8, 6.0, 4.5, rng, "#D4CEC6", "#B6AEA4", "#8E877E", ink=_INK_STONE))
+        parts.append(f'<ellipse cx="32" cy="62.2" rx="5.6" ry="2.0" fill="{_GOLD_BRIGHT}" fill-opacity="0.24"/>')
+        parts.append(f'<circle cx="32" cy="41.0" r="{6.8 * glow_r:.1f}" fill="{_GOLD_BRIGHT}" fill-opacity="0.28"/>')
+        parts.append(sketch_calavera_skull(32, 41.0, 0.58, rng, _BONE, _MARIGOLD, stroke=_INK_STONE, glow_eyes=_GOLD_BRIGHT))
+        parts.append(_op_skeleton(17.0, 63, rng, body_col="#7A5A8C", hat="hood", weapon="staff", ink=_INK_STONE, scale=0.76))
     elif tier == 2:
-        # T2: Lowered 2-tier stone steps so skull floats cleanly & independently in mid-air at T3's height (32, 41) + 3 real wax candles
+        # T2: Lowered 2-tier steps + side stone pillars curving inward as nascent T3 arch + floating skull at (32, 41) + 3 wax candles
         parts.append(_iso_box(32, 67.5, 17.5, 6.8, 4.5, rng, "#CEC7BE", "#ADA69C", "#878077", ink=_INK_STONE))
         parts.append(_iso_box(32, 63.0, 12.2, 4.8, 4.0, rng, "#DBD4CB", "#B8B1A7", "#918A81", ink=_INK_STONE))
-        # Subtle levitation shadow/glow on upper step proving clear open air under the skull
+        # Left & right partial stone arch pillars matching T3's column positions & curving slightly inward at the top
+        pillar_l = wobbly_poly_pts([(17, 67), (17, 42.5), (20.8, 36.5), (25.2, 38.8), (23, 43.5), (23, 67)], rng, 2, 0.25)
+        pillar_r = wobbly_poly_pts([(47, 67), (47, 42.5), (43.2, 36.5), (38.8, 38.8), (41, 43.5), (41, 67)], rng, 2, 0.25)
+        parts.append(sketch_shape(pillar_l, rng, fill="#B8B2A9", stroke=_INK_STONE, stroke_w=1.6))
+        parts.append(sketch_shape(pillar_r, rng, fill="#B8B2A9", stroke=_INK_STONE, stroke_w=1.6))
+        # Subtle stone block seams on the growing pillars
+        for sy in (56, 47):
+            parts.append(sketch_line(17.5, sy, 22.5, sy, rng, stroke=_INK_STONE, stroke_w=0.9, wobble=0.08))
+            parts.append(sketch_line(41.5, sy, 46.5, sy, rng, stroke=_INK_STONE, stroke_w=0.9, wobble=0.08))
+        # Subtle levitation glow on upper step proving clear open air under the skull
         parts.append(f'<ellipse cx="32" cy="58.2" rx="5.8" ry="2.1" fill="{_GOLD_BRIGHT}" fill-opacity="0.28"/>')
         parts.append(f'<circle cx="32" cy="41.0" r="{8.2 * glow_r:.1f}" fill="{_GOLD_BRIGHT}" fill-opacity="0.32"/>')
         parts.append(sketch_calavera_skull(32, 41.0, 0.65, rng, _BONE, _MARIGOLD, stroke=_INK_STONE, glow_eyes=_GOLD_BRIGHT))
-        # 3 natural teardrop-flame candles on the lowered steps (fewer than T3's 4 candles)
-        for cx, cy, ch in ((24.0, 66.0, 5.5), (32.0, 68.5, 6.2), (40.0, 66.0, 5.5)):
+        # 3 natural teardrop-flame candles neatly spaced between the side pillars (fewer than T3's 4 candles)
+        for cx, cy, ch in ((25.8, 66.5, 5.6), (32.0, 68.5, 6.2), (38.2, 66.5, 5.6)):
             parts.append(_wax_candle(cx, cy, ch, rng, _INK_STONE, glow_r))
-        parts.append(_op_skeleton(16.0, 63, rng, body_col=_PURPLE, hat="hood", weapon="staff", ink=_INK_STONE, scale=0.76))
+        parts.append(_op_skeleton(15.5, 63, rng, body_col=_PURPLE, hat="hood", weapon="staff", ink=_INK_STONE, scale=0.76))
     else:
         # T3: Stone archway shrine, floating golden skull aligned with T2 at (32, 41), 4 natural wax candles & priest
         arch = wobbly_poly_pts([(17, 68), (17, 33), (24, 21), (40, 21), (47, 33), (47, 68), (41, 68), (41, 35), (36, 27), (28, 27), (23, 35), (23, 68)], rng, 2, 0.35)

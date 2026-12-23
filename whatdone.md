@@ -66,3 +66,8 @@ Dalsze dopracowanie szczegółów i przebudowa wybranych wież izometrycznych (`
 - **Lasso Corral (pełny rework od zera):** nowa trójwymiarowa pustynna zagroda ranczerska z grubymi murkami adobe, drewnianą bramą z żerdzi, zadaszoną wiatą na 4 słupkach, ranczerem wewnątrz, kaktusem saguaro i dwoma wyraźnymi zwiniętymi złotymi lassami.
 - **Tidewarden Dock:** usunięcie kamiennego bloku i muszli — wyśrodkowany, pełny drewniany pomost na palach nad turkusową wodą cenoty z linami cumowniczymi i wiszącą latarnią.
 - **Shrine T1–T3:** zamiana świeczki w T1 na duchową czaszkę nad ołtarzem; obniżenie dwustopniowych schodków w T2, aby czaszka wyraźnie i niezależnie lewitowała w powietrzu na tej samej wysokości co w T3; zastąpienie starych świeczek nowym helperem `_wax_candle` z naturalnym knotem i płomykiem w kształcie łezki (3 świeczki w T2, 4 w T3).
+
+### "Align Shrine T1 skull & low step with T2-T3 and add nascent arch pillars on Shrine T2"
+Domknięcie spójnej ewolucji architektonicznej **Shrine T1 → T2 → T3** (`art_towers.py`):
+- **Shrine T1:** obniżenie kamiennego stopnia do wysokości dolnego stopnia T2 (`h=4.5`) i wyrównanie lewitującej czaszki dokładnie do punktu `(32, 41)` wspólnego dla T1, T2 i T3.
+- **Shrine T2:** dodanie po obu bokach schodków dwóch kamiennych filarów z lekko zagiętymi do środka zwieńczeniami, stojących w osi kolumn łuku z T3 — wyraźnie zapowiadających zamknięcie pełnego kamiennego łuku na 3. poziomie.
