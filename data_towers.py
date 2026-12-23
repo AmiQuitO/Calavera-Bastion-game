@@ -12,9 +12,9 @@ TOWERS = {
         "hits_air": True,
         "hits_ground": True,
         "tiers": {
-            1: {"cost": 70, "range": 3.0, "dmg": (4, 7), "cd": 0.80, "desc": "Wooden stilt platform with a calavera archer firing bone-tipped arrows."},
-            2: {"cost": 110, "range": 3.2, "dmg": (8, 13), "cd": 0.70, "desc": "Adobe lookout with sun canopy and twin skeleton archers."},
-            3: {"cost": 160, "range": 3.5, "dmg": (12, 18), "cd": 0.60, "desc": "Crenellated adobe bastion draped in marigolds with twin marksmen."},
+            1: {"cost": 70, "range": 3.0, "dmg": (4, 7), "cd": 0.80, "desc": "Low terracotta adobe watchtower with a skeleton archer firing bone arrows."},
+            2: {"cost": 110, "range": 3.2, "dmg": (8, 13), "cd": 0.70, "desc": "Taller terracotta adobe tower with cloth canopy and twin skeleton archers."},
+            3: {"cost": 160, "range": 3.5, "dmg": (12, 18), "cd": 0.60, "desc": "Tall crenellated terracotta bastion with marigold garland, banner & elite archers."},
         },
         "specs": {
             "musketeers": {
@@ -126,9 +126,9 @@ TOWERS = {
         "hits_air": False,
         "hits_ground": True,
         "tiers": {
-            1: {"cost": 70, "range": 2.6, "hp": 60, "dmg": (2, 4), "armor": 0.0, "count": 3, "respawn": 10.0, "cd": 1.0, "desc": "Wooden palisade fielding 3 poncho calacas with wooden clubs."},
-            2: {"cost": 110, "range": 2.6, "hp": 110, "dmg": (4, 6), "armor": 0.15, "count": 3, "respawn": 10.0, "cd": 1.0, "desc": "Thatched adobe hut deploying straw-hat fighters with spiked clubs."},
-            3: {"cost": 160, "range": 2.6, "hp": 165, "dmg": (7, 11), "armor": 0.30, "count": 3, "respawn": 10.0, "cd": 1.0, "desc": "Fortified gatehouse training armored shield-and-spear guards (30% armor)."},
+            1: {"cost": 70, "range": 2.6, "hp": 60, "dmg": (2, 4), "armor": 0.0, "count": 3, "respawn": 10.0, "cd": 1.0, "desc": "Adobe house fielding 3 campesino rebels with red kerchiefs and wooden clubs."},
+            2: {"cost": 110, "range": 2.6, "hp": 110, "dmg": (4, 6), "armor": 0.15, "count": 3, "respawn": 10.0, "cd": 1.0, "desc": "Rebel outpost deploying sombrero Zapatistas with bandoliers and machetes."},
+            3: {"cost": 160, "range": 2.6, "hp": 165, "dmg": (7, 11), "armor": 0.30, "count": 3, "respawn": 10.0, "cd": 1.0, "desc": "Revolutionary cuartel training Comandantes with cavalry sabers & steel shields (30% armor)."},
         },
         "specs": {
             "luchador": {
@@ -242,8 +242,8 @@ TOWERS = {
         "hits_air": True,
         "hits_ground": True,
         "tiers": {
-            1: {"cost": 100, "range": 2.8, "dmg": (9, 17), "cd": 1.50, "desc": "Stone pedestal with vigil candle launching golden spirit flame orbs."},
-            2: {"cost": 160, "range": 3.0, "dmg": (18, 32), "cd": 1.60, "desc": "Two-tier altar with smoking copal bowl firing swirling spirit fire."},
+            1: {"cost": 100, "range": 2.8, "dmg": (9, 17), "cd": 1.50, "desc": "Clean stone altar with a tall vigil candle launching golden spirit flame orbs."},
+            2: {"cost": 160, "range": 3.0, "dmg": (18, 32), "cd": 1.60, "desc": "Two-tier altar with a hovering skull and three vigil candles firing spirit fire."},
             3: {"cost": 240, "range": 3.2, "dmg": (30, 52), "cd": 1.60, "desc": "Stone archway shrine launching blazing spirit skulls that pierce armor."},
         },
         "specs": {

@@ -873,77 +873,107 @@ def svg_boss_charro_negro_foot(seed: int = 0) -> str:
 # ===========================================================================
 
 def svg_soldier_cantina_1(seed: int = 0) -> str:
-    """R1C4: Pilgrim T1 — skeleton in rust-red poncho wielding wooden club."""
+    """Guard T1: Campesino — Mexican peasant rebel in white manta clothes, red kerchief & wooden club."""
     f = seed % 2
     rng = random.Random(2801 + f)
     bob = -0.7 if f else 0.7
     parts = [_ground_shadow(24, 42, 10, 3.3, rng)]
-    # Skeletal legs
-    parts.append(sketch_line(20, 31, 19, 41, rng, stroke=SUGAR_WHITE_HEX, stroke_w=3.2, wobble=0.2))
-    parts.append(sketch_line(28, 31, 29, 41, rng, stroke=SUGAR_WHITE_HEX, stroke_w=3.2, wobble=0.2))
-    parts.append(sketch_line(20, 31, 19, 41, rng, stroke=INK_HEX, stroke_w=1.4, wobble=0.2))
-    parts.append(sketch_line(28, 31, 29, 41, rng, stroke=INK_HEX, stroke_w=1.4, wobble=0.2))
-    # Rust-red poncho
-    poncho = wobbly_poly_pts([(15, 33 + bob), (24, 36 + bob), (33, 33 + bob), (30, 21 + bob), (18, 21 + bob)], rng, 2, 0.4)
-    parts.append(sketch_shape(poncho, rng, fill="#C85A32", stroke=INK_HEX, stroke_w=1.9))
-    parts.append(sketch_line(17, 30 + bob, 31, 30 + bob, rng, stroke="#E8B872", stroke_w=1.8, wobble=0.2))
-    # Wooden club held on right
-    club = wobbly_poly_pts([(33, 28 + bob), (40, 15 + bob), (43, 18 + bob), (35, 30 + bob)], rng, 2, 0.35)
+    # White cotton peasant trousers (manta) with crisp ink outline & sandals
+    parts.append(sketch_shape(wobbly_rect_pts(18, 31, 4.8, 9.5, rng, 0.25), rng, fill="#EDE4D1", stroke=INK_HEX, stroke_w=1.6, double_ink=False))
+    parts.append(sketch_shape(wobbly_rect_pts(25.2, 31, 4.8, 9.5, rng, 0.25), rng, fill="#EDE4D1", stroke=INK_HEX, stroke_w=1.6, double_ink=False))
+    # Peasant shirt + crimson sash & revolutionary neckerchief (panuelo)
+    shirt = wobbly_poly_pts([(16, 32 + bob), (32, 32 + bob), (30, 20 + bob), (18, 20 + bob)], rng, 2, 0.35)
+    parts.append(sketch_shape(shirt, rng, fill="#F5EFE2", stroke=INK_HEX, stroke_w=1.8))
+    parts.append(sketch_line(17, 30.5 + bob, 31, 30.5 + bob, rng, stroke="#C93B2B", stroke_w=2.6, wobble=0.2))
+    # Red kerchief knotted around neck with trailing tail
+    scarf = wobbly_poly_pts([(18, 20 + bob), (30, 20 + bob), (24, 26 + bob)], rng, 1, 0.22)
+    parts.append(sketch_shape(scarf, rng, fill="#C93B2B", stroke=INK_HEX, stroke_w=1.3, double_ink=False))
+    parts.append(sketch_line(19, 21 + bob, 14, 26 + bob, rng, stroke="#C93B2B", stroke_w=2.3, wobble=0.2))
+    # Wooden rebel club with red grip wrap (right hand, no spear)
+    club = wobbly_poly_pts([(32, 28 + bob), (39.5, 14 + bob), (43.5, 17 + bob), (34.5, 30.5 + bob)], rng, 2, 0.35)
     parts.append(sketch_shape(club, rng, fill="#8C5832", stroke=INK_HEX, stroke_w=1.8, double_ink=False))
+    parts.append(sketch_line(33, 27 + bob, 35.5, 29 + bob, rng, stroke="#C93B2B", stroke_w=2.2, wobble=0.12))
     # Clean calaca skull
-    parts.append(sketch_calavera_skull(24, 14.5 + bob, 0.80, rng, SUGAR_WHITE_HEX, "#C85A32"))
+    parts.append(sketch_calavera_skull(24, 14 + bob, 0.78, rng, SUGAR_WHITE_HEX, "#C93B2B"))
     return wrap_svg("\n".join(parts), 48, 48)
 
 
 def svg_soldier_cantina_2(seed: int = 0) -> str:
-    """R1C5: Pilgrim T2 — skeleton in straw hat & striped poncho wielding spiked wooden club."""
+    """Guard T2: Zapatista — wide sombrero, striped serape poncho, diagonal bandolier & curved steel machete."""
     f = seed % 2
     rng = random.Random(2812 + f)
     bob = -0.7 if f else 0.7
     parts = [_ground_shadow(24, 42, 11, 3.5, rng)]
-    parts.append(sketch_shape(wobbly_rect_pts(18, 32, 4.5, 9, rng, 0.25), rng, fill="#6E4730", stroke=INK_HEX, stroke_w=1.5, double_ink=False))
-    parts.append(sketch_shape(wobbly_rect_pts(25.5, 32, 4.5, 9, rng, 0.25), rng, fill="#6E4730", stroke=INK_HEX, stroke_w=1.5, double_ink=False))
-    poncho = wobbly_poly_pts([(15, 33 + bob), (24, 36 + bob), (33, 33 + bob), (30, 21 + bob), (18, 21 + bob)], rng, 2, 0.4)
-    parts.append(sketch_shape(poncho, rng, fill="#9E6F46", stroke=INK_HEX, stroke_w=1.9))
-    parts.append(sketch_line(16.5, 27 + bob, 31.5, 27 + bob, rng, stroke="#C85A32", stroke_w=2.4, wobble=0.2))
-    parts.append(sketch_line(17, 31 + bob, 31, 31 + bob, rng, stroke="#E8C674", stroke_w=2.0, wobble=0.2))
-    # Spiked wooden macuahuitl club
-    club = wobbly_poly_pts([(32, 28 + bob), (41, 13 + bob), (44, 17 + bob), (35, 30 + bob)], rng, 2, 0.35)
-    parts.append(sketch_shape(club, rng, fill="#7A4C2A", stroke=INK_HEX, stroke_w=1.7, double_ink=False))
-    for sx, sy in ((38, 15), (41, 18), (36, 20), (39, 23)):
-        parts.append(f'<circle cx="{sx}" cy="{sy + bob:.1f}" r="1.4" fill="#3B3538"/>')
+    # Brown rebel trousers & boots
+    parts.append(sketch_shape(wobbly_rect_pts(18, 32, 4.8, 9, rng, 0.25), rng, fill="#6B442B", stroke=INK_HEX, stroke_w=1.6, double_ink=False))
+    parts.append(sketch_shape(wobbly_rect_pts(25.2, 32, 4.8, 9, rng, 0.25), rng, fill="#6B442B", stroke=INK_HEX, stroke_w=1.6, double_ink=False))
+    # Striped Mexican serape poncho (terracotta, green, gold, crimson bands)
+    poncho = wobbly_poly_pts([(15, 33 + bob), (24, 36 + bob), (33, 33 + bob), (30, 20.5 + bob), (18, 20.5 + bob)], rng, 2, 0.38)
+    parts.append(sketch_shape(poncho, rng, fill="#B55B34", stroke=INK_HEX, stroke_w=1.9))
+    parts.append(sketch_line(17, 25 + bob, 31, 25 + bob, rng, stroke="#1E8449", stroke_w=2.2, wobble=0.18))
+    parts.append(sketch_line(16.5, 28.5 + bob, 31.5, 28.5 + bob, rng, stroke="#F2C14E", stroke_w=2.1, wobble=0.18))
+    parts.append(sketch_line(16.5, 31.8 + bob, 31.5, 31.8 + bob, rng, stroke="#C93B2B", stroke_w=2.0, wobble=0.18))
+    # Single diagonal leather bandolier studded with golden brass cartridges
+    parts.append(sketch_line(18.5, 21 + bob, 30.5, 32.5 + bob, rng, stroke="#4A2E1B", stroke_w=3.2, wobble=0.15))
+    for t in (0.18, 0.42, 0.66, 0.88):
+        bx = 18.5 + 12.0 * t
+        by = 21 + 11.5 * t + bob
+        parts.append(f'<circle cx="{bx:.1f}" cy="{by:.1f}" r="1.15" fill="{YELLOW_HEX}"/>')
+    # Long gleaming curved steel machete (no spear!)
+    blade = wobbly_poly_pts([(32.5, 25.5 + bob), (41.5, 11.5 + bob), (44.5, 14 + bob), (41.5, 19.5 + bob), (35, 27 + bob)], rng, 2, 0.22)
+    parts.append(sketch_shape(blade, rng, fill="#D4DDE4", stroke=INK_HEX, stroke_w=1.7, double_ink=False))
+    parts.append(sketch_line(34.5, 24.5 + bob, 41.5, 14 + bob, rng, stroke="#FFFFFF", stroke_w=1.0, wobble=0.1))
+    hilt = wobbly_poly_pts([(31, 28 + bob), (33.5, 25 + bob), (35.5, 26.5 + bob), (33, 29.8 + bob)], rng, 1, 0.14)
+    parts.append(sketch_shape(hilt, rng, fill="#6B3E22", stroke=INK_HEX, stroke_w=1.3, double_ink=False))
+    # Skull + iconic wide straw sombrero with crimson hatband
     parts.append(sketch_calavera_skull(24, 15 + bob, 0.72, rng, SUGAR_WHITE_HEX, MARIGOLD_HEX))
-    brim = wobbly_ellipse_pts(24, 10 + bob, 12.0, 3.2, rng, 14, 0.4)
-    crown = wobbly_poly_pts([(18.5, 10 + bob), (29.5, 10 + bob), (27.5, 4 + bob), (20.5, 4 + bob)], rng, 2, 0.3)
-    parts.append(sketch_shape(brim, rng, fill="#DFB658", stroke=INK_HEX, stroke_w=1.7, double_ink=False))
-    parts.append(sketch_shape(crown, rng, fill="#C99E42", stroke=INK_HEX, stroke_w=1.6, double_ink=False))
+    brim = wobbly_ellipse_pts(24, 10 + bob, 12.5, 3.2, rng, 14, 0.35)
+    crown = wobbly_poly_pts([(18.5, 10 + bob), (29.5, 10 + bob), (27.5, 4 + bob), (20.5, 4 + bob)], rng, 2, 0.25)
+    parts.append(sketch_shape(brim, rng, fill="#E3BC60", stroke=INK_HEX, stroke_w=1.7, double_ink=False))
+    parts.append(sketch_shape(crown, rng, fill="#CCA245", stroke=INK_HEX, stroke_w=1.6, double_ink=False))
+    parts.append(sketch_line(19, 9.2 + bob, 29, 9.2 + bob, rng, stroke="#C93B2B", stroke_w=1.8, wobble=0.14))
     return wrap_svg("\n".join(parts), 48, 48)
 
 
 def svg_soldier_cantina_3(seed: int = 0) -> str:
-    """R1C6: Pilgrim T3 — armored skeleton with ochre bandana, round shield & spear."""
+    """Guard T3: Comandante / Dorado — dark officer coat, crossed X bandoliers, charro sombrero, steel skull shield & cavalry saber."""
     f = seed % 2
     rng = random.Random(2813 + f)
     bob = -0.6 if f else 0.6
     parts = [_ground_shadow(24, 42, 12, 3.6, rng)]
-    # Armored greaves & breastplate
-    parts.append(sketch_shape(wobbly_rect_pts(18, 31, 4.5, 10, rng, 0.25), rng, fill="#7A8288", stroke=INK_HEX, stroke_w=1.6, double_ink=False))
-    parts.append(sketch_shape(wobbly_rect_pts(25.5, 31, 4.5, 10, rng, 0.25), rng, fill="#7A8288", stroke=INK_HEX, stroke_w=1.6, double_ink=False))
-    armor = wobbly_poly_pts([(17, 32 + bob), (31, 32 + bob), (30, 20 + bob), (18, 20 + bob)], rng, 2, 0.35)
-    parts.append(sketch_shape(armor, rng, fill="#8A9298", stroke=INK_HEX, stroke_w=1.9))
-    # Round wooden/iron shield on left
-    sh = wobbly_ellipse_pts(12.5, 27 + bob, 7.2, 7.8, rng, 14, 0.35)
-    parts.append(sketch_shape(sh, rng, fill="#8C5B38", stroke="#A6AEB5", stroke_w=2.0, double_ink=False))
+    # Dark officer boots & trousers
+    parts.append(sketch_shape(wobbly_rect_pts(18, 31, 4.8, 10, rng, 0.25), rng, fill="#353D47", stroke=INK_HEX, stroke_w=1.6, double_ink=False))
+    parts.append(sketch_shape(wobbly_rect_pts(25.2, 31, 4.8, 10, rng, 0.25), rng, fill="#353D47", stroke=INK_HEX, stroke_w=1.6, double_ink=False))
+    # Dark revolutionary officer jacket with gold trim & waist belt
+    coat = wobbly_poly_pts([(16.5, 32.5 + bob), (31.5, 32.5 + bob), (30.5, 20 + bob), (17.5, 20 + bob)], rng, 2, 0.35)
+    parts.append(sketch_shape(coat, rng, fill="#454E5A", stroke=INK_HEX, stroke_w=1.9))
+    parts.append(sketch_line(17, 30.5 + bob, 31, 30.5 + bob, rng, stroke="#5C3A22", stroke_w=2.4, wobble=0.15))
+    parts.append(sketch_shape(wobbly_rect_pts(22.2, 29.3 + bob, 3.6, 2.4, rng, 0.1), rng, fill=YELLOW_HEX, stroke=INK_HEX, stroke_w=0.9, double_ink=False))
+    # Crossed X bandoliers loaded with brass cartridges
+    parts.append(sketch_line(18.5, 20.5 + bob, 29.5, 30 + bob, rng, stroke="#4A2E1B", stroke_w=2.8, wobble=0.14))
+    parts.append(sketch_line(29.5, 20.5 + bob, 18.5, 30 + bob, rng, stroke="#4A2E1B", stroke_w=2.8, wobble=0.14))
+    for bx, by in ((20.5, 22.3), (24, 25.2), (27.5, 28.2), (27.5, 22.3), (20.5, 28.2)):
+        parts.append(f'<circle cx="{bx}" cy="{by + bob:.1f}" r="1.05" fill="{YELLOW_HEX}"/>')
+    # Round steel shield on left with gold rim & painted calavera emblem
+    sh = wobbly_ellipse_pts(12, 27 + bob, 7.2, 7.8, rng, 14, 0.32)
+    parts.append(sketch_shape(sh, rng, fill="#5D6874", stroke=YELLOW_HEX, stroke_w=2.1, double_ink=False))
     parts.append(sketch_shape(sh, rng, fill=None, stroke=INK_HEX, stroke_w=1.4, double_ink=False))
-    parts.append(f'<circle cx="12.5" cy="{27 + bob:.1f}" r="2.2" fill="{YELLOW_HEX}" stroke="{INK_HEX}" stroke-width="1.0"/>')
-    # Tall iron-tipped spear on right
-    parts.append(sketch_line(37, 41, 38, 11 + bob, rng, stroke="#7A4C2A", stroke_w=2.3, wobble=0.25))
-    tip = wobbly_poly_pts([(35.5, 12 + bob), (38, 4 + bob), (40.5, 12 + bob)], rng, 1, 0.2)
-    parts.append(sketch_shape(tip, rng, fill="#CFD8DF", stroke=INK_HEX, stroke_w=1.4, double_ink=False))
-    # Skull + ochre headband with trailing knot
-    parts.append(sketch_calavera_skull(24, 14.5 + bob, 0.74, rng, SUGAR_WHITE_HEX, MARIGOLD_HEX))
-    parts.append(sketch_line(17, 10.5 + bob, 31, 10.5 + bob, rng, stroke="#D4A042", stroke_w=3.0, wobble=0.25))
-    parts.append(sketch_line(17, 11 + bob, 11, 14 + bob, rng, stroke="#D4A042", stroke_w=2.2, wobble=0.25))
+    parts.append(sketch_calavera_skull(12, 27 + bob, 0.42, rng, SUGAR_WHITE_HEX, "#C93B2B"))
+    # Curved Mexican cavalry saber (sable revolucionario) on right — ZERO spear!
+    saber = wobbly_poly_pts([(32.5, 26 + bob), (37, 17 + bob), (43.5, 9 + bob), (44.8, 11.5 + bob), (39.5, 19.5 + bob), (34.8, 27.5 + bob)], rng, 2, 0.2)
+    parts.append(sketch_shape(saber, rng, fill="#DCE5EC", stroke=INK_HEX, stroke_w=1.6, double_ink=False))
+    parts.append(sketch_line(35, 24 + bob, 42.5, 11.5 + bob, rng, stroke="#FFFFFF", stroke_w=1.0, wobble=0.1))
+    # Golden knuckle-guard basket hilt
+    parts.append(sketch_shape(wobbly_ellipse_pts(33.2, 27.8 + bob, 2.8, 2.2, rng, 8, 0.16), rng, fill=YELLOW_HEX, stroke=INK_HEX, stroke_w=1.2, double_ink=False))
+    parts.append(sketch_line(31.2, 29.5 + bob, 33.5, 27.2 + bob, rng, stroke="#4A2E1B", stroke_w=2.2, wobble=0.1))
+    # Skull + ornate dark charro sombrero with golden trim
+    parts.append(sketch_calavera_skull(24, 15 + bob, 0.72, rng, SUGAR_WHITE_HEX, MARIGOLD_HEX))
+    brim = wobbly_ellipse_pts(24, 10 + bob, 12.6, 3.2, rng, 14, 0.32)
+    crown = wobbly_poly_pts([(18.5, 10 + bob), (29.5, 10 + bob), (27.5, 4 + bob), (20.5, 4 + bob)], rng, 2, 0.22)
+    parts.append(sketch_shape(brim, rng, fill="#2F343D", stroke=YELLOW_HEX, stroke_w=1.4, double_ink=False))
+    parts.append(sketch_shape(brim, rng, fill=None, stroke=INK_HEX, stroke_w=1.4, double_ink=False))
+    parts.append(sketch_shape(crown, rng, fill="#3D4450", stroke=INK_HEX, stroke_w=1.5, double_ink=False))
+    parts.append(sketch_line(19, 9.2 + bob, 29, 9.2 + bob, rng, stroke=YELLOW_HEX, stroke_w=1.9, wobble=0.14))
     return wrap_svg("\n".join(parts), 48, 48)
 
 

@@ -45,3 +45,16 @@ Dopracowanie geometrii i wyśrodkowania wszystkich 24 wież izometrycznych oraz 
   - *Jaguar Lodge*: ciasne spasowanie 3 poziomów piramidy bez szczelin między kondygnacjami, płynne schody i wbicie obu włóczni bezpośrednio w narożniki podestu.
   - *Rebel Cannon T1–T3*: wyśrodkowanie dział i wózków na cokołach, wypełnienie środka koła w T1 i dodanie stosu kul w przednim rogu, dodanie drewnianej podstawy pod lufę T2 oraz rozszerzenie bunkra z worków z piaskiem, a także uporządkowanie piramidy kul w T3.
 - **Wyraźniejsze kontury Wojownika Jaguara (`art_enemies.py`):** dodanie ciemnego obrysu za kościanymi nogami oraz lewego ramienia trzymającego włócznię, dzięki czemu sprite nie zlewa się z jasnym tłem.
+
+### "Redesign Guard T1-T3 (Mexican Revolution), Archer T1-T3 height progression, and Shrine T1-T2"
+Przebudowa wizualna i spójna progresja trzech bazowych linii wież oraz jednostek blokerów (`art_towers.py`, `art_enemies.py`, `data_towers.py`):
+- **Guard T1–T3 — budynki Rewolucji Meksykańskiej (`art_towers.py`):**
+  - *T1 (Casa de Adobe)*: zwykły parterowy domek z gliny z drewnianymi belkami (*vigas*), drzwiami, oknem, czerwoną chustą rewolucyjną i lampionem.
+  - *T2 (Puesto Rebelde)*: rozbudowany posterunek z gliny z **daszkiem na 4 słupkach**, workami z piaskiem, skrzynią z zaopatrzeniem, nagietkami i czerwoną chorągiewką.
+  - *T3 (Cuartel Revolucionario)*: ufortyfikowana hacjenda z kratą w bramie, tarczą z herbem czaszki, blankami, workami z piaskiem na dachu, dzwonnicą i powiewającą **flagą meksykańską (zieleń–biel–czerwień)**.
+- **Guard T1–T3 — jednostki w Wariancie A bez dzid (`art_enemies.py`):**
+  - *T1 (Campesino)*: biały chłopski strój *manta*, czerwona chusta na szyi i drewniana pałka.
+  - *T2 (Zapatista)*: szerokie słomiane sombrero, pasiate *serape*, pojedynczy pas nabojowy i stalowa maczeta.
+  - *T3 (Comandante / Dorado)*: ciemny mundur oficerski, dwa skrzyżowane pasy nabojowe (X), czarne sombrero ze złotym obszyciem, stalowa tarcza z czaszką i zakrzywiona szabla kawaleryjska.
+- **Archer T1–T3 — spójna terakotowa rodzina rosnąca wysokością (`art_towers.py`):** wszystkie trzy poziomy dzielą styl terakotowej baszty *adobe* i rosną wyraźnie przy każdym ulepszeniu (`h=16` z drewnianą poręczą i 1 łucznikiem → `h=24` z płóciennym baldachimem i 2 łucznikami → `h=32` z blankami, girlandą nagietków i sztandarem).
+- **Shrine T1–T2 (`art_towers.py`):** usunięcie nagietków ze schodków w T1 dla czystego ołtarza; w T2 dodanie lewitującej czaszki w identycznym punkcie co T3 `(32, 43)` oraz 3 świeczek na schodkach (mniej niż 4 w T3).

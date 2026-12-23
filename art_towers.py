@@ -168,58 +168,77 @@ def _op_skeleton(
 # ===========================================================================
 
 def svg_archer_t(tier: int, seed: int = 0) -> str:
+    """Cohesive terracotta-adobe watchtowers growing progressively taller from T1 to T3."""
     f = seed % 2
     rng = random.Random(1000 + tier * 37 + f)
     parts = [_iso_pad(rng)]
     if tier == 1:
-        # R1C1: Centered wooden stilt watchtower + canopy + 1 skeleton archer inside
-        for lx, ly in ((20, 67), (44, 67), (32, 72), (32, 60)):
-            parts.append(sketch_line(lx, ly, lx, ly - 25, rng, stroke=_WOOD_D, stroke_w=3.2, wobble=0.3))
-        parts.append(sketch_line(20, 64, 32, 57, rng, stroke=_WOOD_L, stroke_w=1.8, wobble=0.2))
-        parts.append(sketch_line(44, 64, 32, 57, rng, stroke=_WOOD_L, stroke_w=1.8, wobble=0.2))
-        parts.append(_iso_box(32, 46, 15, 5.8, 4, rng, "#C99663", _WOOD_L, _WOOD_D))
-        parts.append(_op_skeleton(32, 36, rng, body_col=_RUST_RED, weapon="bow", scale=0.92))
-        parts.append(_iso_box(32, 43, 15, 5.4, 6, rng, "none", _WOOD_L, _WOOD_D, stroke_w=1.4))
-        for px, py in ((18.5, 38), (45.5, 38), (32, 43), (32, 32)):
-            parts.append(sketch_line(px, py, px, py - 15, rng, stroke=_WOOD_D, stroke_w=2.1, wobble=0.2))
-        roof = wobbly_poly_pts([(14, 24), (32, 16), (50, 23), (32, 29)], rng, 2, 0.35)
-        parts.append(sketch_shape(roof, rng, fill="#8C5932", stroke=_INK_WARM, stroke_w=1.9))
+        # T1: Low terracotta-adobe watchtower (h=16) + wooden top rail + 1 skeleton archer
+        parts.append(_iso_box(32, 66, 15.5, 6.5, 16, rng, _ADOBE_TOP, _ADOBE_L, _ADOBE_R))
+        # Arched doorway cleanly on right wall face + tiny slit on left face
+        door = wobbly_poly_pts([(36, 70), (42.5, 67.5), (42.5, 59), (39.2, 56.5), (36, 59)], rng, 1, 0.18)
+        parts.append(sketch_shape(door, rng, fill="#4A2B1D", stroke=_INK_WARM, stroke_w=1.3, double_ink=False))
+        parts.append(sketch_shape(wobbly_rect_pts(22, 56, 3.0, 5.2, rng, 0.14), rng, fill="#4A2B1D", stroke=_INK_WARM, stroke_w=1.0, double_ink=False))
+        # Skeleton archer standing on parapet
+        parts.append(_op_skeleton(32, 46, rng, body_col=_RUST_RED, hat="bandana", hat_col=_MARIGOLD, weapon="bow", scale=0.86))
+        # Low wooden front parapet railing
+        parts.append(sketch_line(17.5, 50, 32, 56, rng, stroke=_WOOD_D, stroke_w=2.4, wobble=0.2))
+        parts.append(sketch_line(32, 56, 46.5, 50, rng, stroke=_WOOD_D, stroke_w=2.4, wobble=0.2))
+        for px, py in ((18.5, 50), (32, 56), (45.5, 50)):
+            parts.append(sketch_line(px, py + 1, px, py - 4.5, rng, stroke=_WOOD_D, stroke_w=1.8, wobble=0.15))
+        parts.append(sketch_line(18.5, 45.8, 32, 51.8, rng, stroke=_WOOD_L, stroke_w=1.8, wobble=0.2))
+        parts.append(sketch_line(32, 51.8, 45.5, 45.8, rng, stroke=_WOOD_L, stroke_w=1.8, wobble=0.2))
     elif tier == 2:
-        # R1C2: Centered rounded adobe watchtower + white cloth canopy + 2 skeleton archers
-        body = wobbly_poly_pts([(16, 67), (18.5, 42), (45.5, 42), (48, 67), (32, 73)], rng, 2, 0.45)
-        parts.append(sketch_shape(body, rng, fill=_ADOBE_L, stroke=_INK_WARM, stroke_w=2.0))
-        shade = wobbly_poly_pts([(33, 42), (45.5, 42), (48, 67), (33, 72)], rng, 2, 0.3)
-        parts.append(sketch_shape(shade, rng, fill=_ADOBE_R, fill_opacity=0.65, stroke=None, stroke_w=0, double_ink=False))
-        door = wobbly_poly_pts([(35, 70), (42, 67), (42, 58), (38.5, 55), (35, 58)], rng, 1, 0.2)
+        # T2: Taller terracotta-adobe watchtower (h=24) + twin archers + cloth sun canopy
+        parts.append(_iso_box(32, 66, 16.5, 6.8, 24, rng, _ADOBE_TOP, _ADOBE_L, _ADOBE_R))
+        # Terracotta base plinth band & arched door on right face + twin slits on left
+        parts.append(sketch_line(16.5, 63, 32, 69.5, rng, stroke=_ADOBE_R, stroke_w=2.2, wobble=0.2))
+        parts.append(sketch_line(32, 69.5, 47.5, 63, rng, stroke="#9E623D", stroke_w=2.2, wobble=0.2))
+        door = wobbly_poly_pts([(36, 70), (43, 67), (43, 57), (39.5, 54.5), (36, 57)], rng, 1, 0.18)
         parts.append(sketch_shape(door, rng, fill="#4A2B1D", stroke=_INK_WARM, stroke_w=1.4, double_ink=False))
-        parts.append('<circle cx="24" cy="53" r="2.2" fill="#4A2B1D"/>')
-        parts.append('<circle cx="29" cy="55" r="2.2" fill="#4A2B1D"/>')
-        parts.append(_op_skeleton(26, 38, rng, body_col="#4E5860", weapon="bow", scale=0.84))
-        parts.append(_op_skeleton(38, 38, rng, body_col=_RUST_RED, weapon="bow", scale=0.84))
-        rim = wobbly_ellipse_pts(32, 42, 14.8, 5.2, rng, 14, 0.3)
-        parts.append(sketch_shape(rim, rng, fill="none", stroke=_ADOBE_TOP, stroke_w=3.2, double_ink=False))
-        parts.append(sketch_shape(rim, rng, fill="none", stroke=_INK_WARM, stroke_w=1.6, double_ink=False))
-        for px, py in ((19, 41), (45, 41), (25, 37), (39, 37)):
-            parts.append(sketch_line(px, py, px, py - 15, rng, stroke=_WOOD_D, stroke_w=1.8, wobble=0.2))
-        canopy = wobbly_poly_pts([(16, 25), (32, 18), (48, 25), (32, 30)], rng, 2, 0.4)
+        parts.append(sketch_shape(wobbly_rect_pts(20.5, 50, 2.8, 5.8, rng, 0.14), rng, fill="#4A2B1D", stroke=_INK_WARM, stroke_w=1.0, double_ink=False))
+        parts.append(sketch_shape(wobbly_rect_pts(26, 52.5, 2.8, 5.8, rng, 0.14), rng, fill="#4A2B1D", stroke=_INK_WARM, stroke_w=1.0, double_ink=False))
+        # Subtle terracotta-colored parapet lip + 3 marigolds
+        for mx, my in ((23, 47.5), (32, 51), (41, 47.5)):
+            parts.append(sketch_marigold(mx, my, 2.3, rng, _MARIGOLD))
+        # Rear canopy posts behind archers
+        for px, py in ((18.5, 42), (45.5, 42), (24, 38), (40, 38)):
+            parts.append(sketch_line(px, py, px, py - 15, rng, stroke=_WOOD_D, stroke_w=1.8, wobble=0.18))
+        # Twin skeleton archers
+        parts.append(_op_skeleton(26, 37.5, rng, body_col="#4E5860", hat="bandana", hat_col=_RUST_RED, weapon="bow", scale=0.82))
+        parts.append(_op_skeleton(38, 37.5, rng, body_col=_RUST_RED, hat="bandana", hat_col=_GOLD, weapon="bow", scale=0.82))
+        # Adobe front parapet rim
+        for mx, my in ((19, 43), (25.5, 46), (32, 48), (38.5, 46), (45, 43)):
+            parts.append(sketch_shape(wobbly_rect_pts(mx - 2.3, my - 3.6, 4.6, 3.8, rng, 0.16), rng, fill=_ADOBE_TOP, stroke=_INK_WARM, stroke_w=1.2, double_ink=False))
+        # Taut cream cloth sun canopy on top
+        canopy = wobbly_poly_pts([(15.5, 27), (32, 19), (48.5, 27), (32, 32)], rng, 2, 0.35)
         parts.append(sketch_shape(canopy, rng, fill="#F4EAD4", stroke=_INK_WARM, stroke_w=1.7))
     else:
-        # R1C3: Centered crenellated adobe bastion + pennant + marigold garland + 2 skeleton archers
-        parts.append(_iso_box(32, 65.5, 17, 7.2, 27, rng, _ADOBE_TOP, _ADOBE_L, _ADOBE_R))
-        # Arched door seated cleanly on right face (not splitting front ridge)
-        door = wobbly_poly_pts([(36, 70), (43, 67), (43, 57), (39.5, 54), (36, 57)], rng, 1, 0.2)
-        parts.append(sketch_shape(door, rng, fill="#4A2B1D", stroke=_INK_WARM, stroke_w=1.4, double_ink=False))
-        for mx, my in ((20, 49), (26, 52), (32, 53.5), (38, 51.5), (44, 48.5)):
-            parts.append(sketch_marigold(mx, my, 2.7, rng, _MARIGOLD))
-        parts.append(_op_skeleton(25, 34, rng, body_col=_RUST_RED, hat="bandana", hat_col=_MARIGOLD, weapon="bow", scale=0.82))
-        parts.append(_op_skeleton(39, 34, rng, body_col=_TURQ, hat="bandana", hat_col=_GOLD, weapon="bow", scale=0.82))
-        for mx, my in ((17, 38), (24.5, 41.5), (32, 43.5), (39.5, 41.5), (47, 38)):
-            parts.append(sketch_shape(wobbly_rect_pts(mx - 2.6, my - 5, 5.2, 5.5, rng, 0.2), rng, fill=_ADOBE_TOP, stroke=_INK_WARM, stroke_w=1.3, double_ink=False))
-        parts.append(sketch_line(32, 34, 32, 10, rng, stroke=_WOOD_D, stroke_w=2.0, wobble=0.18))
+        # T3: Tallest fortified terracotta-adobe bastion (h=32) + crenellations + marigold garland + pennant
+        parts.append(_iso_box(32, 66, 17.2, 7.2, 32, rng, _ADOBE_TOP, _ADOBE_L, _ADOBE_R))
+        # Reinforced base trim + arched iron-studded door on right face + twin arrow slits on left
+        parts.append(sketch_line(16, 63, 32, 70, rng, stroke=_ADOBE_R, stroke_w=2.4, wobble=0.2))
+        parts.append(sketch_line(32, 70, 48, 63, rng, stroke="#9E623D", stroke_w=2.4, wobble=0.2))
+        door = wobbly_poly_pts([(36, 70), (43.5, 67), (43.5, 56.5), (39.8, 53.5), (36, 56.5)], rng, 1, 0.18)
+        parts.append(sketch_shape(door, rng, fill="#4A2B1D", stroke=_INK_WARM, stroke_w=1.5, double_ink=False))
+        parts.append(sketch_line(36.5, 62, 43, 59.5, rng, stroke="#8B8D94", stroke_w=1.2, wobble=0.1))
+        parts.append(sketch_shape(wobbly_rect_pts(20, 48, 2.8, 6.2, rng, 0.14), rng, fill="#4A2B1D", stroke=_INK_WARM, stroke_w=1.1, double_ink=False))
+        parts.append(sketch_shape(wobbly_rect_pts(26, 50.8, 2.8, 6.2, rng, 0.14), rng, fill="#4A2B1D", stroke=_INK_WARM, stroke_w=1.1, double_ink=False))
+        # Festive marigold garland draped across upper walls
+        for mx, my in ((19.5, 41.5), (25.5, 44.5), (32, 46.5), (38.5, 44.5), (44.5, 41.5)):
+            parts.append(sketch_marigold(mx, my, 2.6, rng, _MARIGOLD))
+        # Tall flagpole behind archers + waving crimson-trimmed pennant
+        parts.append(sketch_line(32, 33, 32, 7.5, rng, stroke=_WOOD_D, stroke_w=2.0, wobble=0.18))
         wave = 1.2 if f else -0.8
-        flag = wobbly_poly_pts([(32, 11), (42 + wave, 13), (41 + wave, 22), (32, 20)], rng, 1, 0.25)
+        flag = wobbly_poly_pts([(32, 8.5), (43 + wave, 10.5), (42 + wave, 19.5), (32, 17.5)], rng, 1, 0.25)
         parts.append(sketch_shape(flag, rng, fill="#EDE0C2", stroke=_INK_WARM, stroke_w=1.4, double_ink=False))
-        parts.append(sketch_line(35, 15, 39 + wave * 0.5, 17, rng, stroke=_RUST_RED, stroke_w=1.5, wobble=0.12))
+        parts.append(sketch_line(35, 13, 40 + wave * 0.5, 15, rng, stroke=_RUST_RED, stroke_w=1.6, wobble=0.12))
+        # Two elite skeleton archers on high parapet
+        parts.append(_op_skeleton(25, 29.5, rng, body_col=_RUST_RED, hat="bandana", hat_col=_MARIGOLD, weapon="bow", scale=0.82))
+        parts.append(_op_skeleton(39, 29.5, rng, body_col=_TURQ, hat="bandana", hat_col=_GOLD, weapon="bow", scale=0.82))
+        # Heavy adobe crenellation merlons crowning the bastion
+        for mx, my in ((17, 34), (24.5, 37.5), (32, 39.5), (39.5, 37.5), (47, 34)):
+            parts.append(sketch_shape(wobbly_rect_pts(mx - 2.6, my - 5.2, 5.2, 5.6, rng, 0.2), rng, fill=_ADOBE_TOP, stroke=_INK_WARM, stroke_w=1.3, double_ink=False))
     return wrap_svg("\n".join(parts), 64, 80)
 
 
@@ -302,40 +321,111 @@ def svg_archer_papel(seed: int = 0) -> str:
 # ===========================================================================
 
 def svg_barracks_t(tier: int, seed: int = 0) -> str:
-    rng = random.Random(2000 + tier * 41 + seed % 2)
+    """Mexican Revolution adobe buildings: T1 Casa de Adobe -> T2 Puesto Rebelde (canopy on posts) -> T3 Cuartel Revolucionario (tricolor flag)."""
+    f = seed % 2
+    rng = random.Random(2000 + tier * 41 + f)
     parts = [_iso_pad(rng)]
     if tier == 1:
-        # R1C4: Centered circular wooden palisade stockade filling the pad evenly
-        for px, py, h in ((14, 65, 19), (19, 67, 20), (24, 69, 21), (40, 69, 21), (45, 67, 20), (50, 65, 19), (20, 57, 18), (26, 55, 18), (32, 54, 18), (38, 55, 18), (44, 57, 18)):
-            stake = wobbly_poly_pts([(px - 2.4, py), (px + 2.4, py), (px + 2.1, py - h + 4), (px, py - h), (px - 2.1, py - h + 4)], rng, 1, 0.22)
-            parts.append(sketch_shape(stake, rng, fill=_WOOD_L if py > 61 else _WOOD_D, stroke=_INK_WARM, stroke_w=1.3, double_ink=False))
-        gate = wobbly_rect_pts(27, 55, 10, 15, rng, 0.25)
-        parts.append(sketch_shape(gate, rng, fill="#7D4F2B", stroke=_INK_WARM, stroke_w=1.6, double_ink=False))
-        parts.append(sketch_line(32, 55, 32, 70, rng, stroke=_INK_WARM, stroke_w=1.3, wobble=0.12))
-        parts.append(sketch_calavera_skull(32, 51, 0.48, rng, _BONE, _RUST_RED, stroke=_INK_WARM))
+        # T1: Simple Mexican adobe house (Casa de Adobe) with wooden vigas, door, window & red rebel kerchief
+        parts.append(_iso_box(32, 66, 16.5, 6.8, 14, rng, _ADOBE_TOP, _ADOBE_L, _ADOBE_R))
+        # Shallow recessed flat roof
+        roof_in = wobbly_poly_pts([(20, 52), (32, 47.2), (44, 52), (32, 56.8)], rng, 1, 0.2)
+        parts.append(sketch_shape(roof_in, rng, fill="#C4895D", stroke=_INK_WARM, stroke_w=1.2, double_ink=False))
+        # Projecting wooden roof beams (vigas) along left & right eaves
+        for vx, vy in ((19, 55.5), (24, 57.5), (29, 59.5)):
+            parts.append(f'<circle cx="{vx}" cy="{vy}" r="1.4" fill="{_WOOD_D}" stroke="{_INK_WARM}" stroke-width="0.8"/>')
+        for vx, vy in ((36, 59.5), (41, 57.5), (46, 55.5)):
+            parts.append(f'<circle cx="{vx}" cy="{vy}" r="1.4" fill="{_WOOD_D}" stroke="{_INK_WARM}" stroke-width="0.8"/>')
+        # Plain wooden door on right face + small window on left face
+        door = wobbly_rect_pts(36.5, 58, 7.2, 11.5, rng, 0.2)
+        parts.append(sketch_shape(door, rng, fill="#5E3A24", stroke=_INK_WARM, stroke_w=1.4, double_ink=False))
+        parts.append(sketch_line(40.1, 58, 40.1, 69.5, rng, stroke=_INK_WARM, stroke_w=1.0, wobble=0.1))
+        win = wobbly_rect_pts(20.5, 59.5, 5.5, 5.2, rng, 0.16)
+        parts.append(sketch_shape(win, rng, fill="#4A2B1D", stroke=_INK_WARM, stroke_w=1.2, double_ink=False))
+        # Red revolutionary kerchief banner draped beside entrance + warm wall lantern
+        scarf = wobbly_poly_pts([(33.5, 58.5), (36, 59.5), (35.5, 65.5), (33.5, 64)], rng, 1, 0.18)
+        parts.append(sketch_shape(scarf, rng, fill="#C93B2B", stroke=_INK_WARM, stroke_w=1.1, double_ink=False))
+        parts.append(sketch_shape(wobbly_rect_pts(44.5, 59.5, 3.2, 4.2, rng, 0.14), rng, fill=_GOLD_BRIGHT, stroke=_INK_WARM, stroke_w=1.0, double_ink=False))
     elif tier == 2:
-        # R1C5: Centered adobe hut with thatched straw roof & lantern
-        parts.append(_iso_box(32, 65.5, 18, 7.5, 17, rng, _ADOBE_TOP, _ADOBE_L, _ADOBE_R))
-        door = wobbly_rect_pts(35, 56, 8, 14, rng, 0.22)
+        # T2: Upgraded rebel outpost (Puesto Rebelde) — taller adobe building + canopy roof on 4 posts + sandbags + crate
+        parts.append(_iso_box(32, 65.5, 17, 7.0, 18.5, rng, _ADOBE_TOP, _ADOBE_L, _ADOBE_R))
+        # Wooden vigas along eaves
+        for vx, vy in ((19, 50.5), (24.5, 52.8), (30, 55.0)):
+            parts.append(f'<circle cx="{vx}" cy="{vy}" r="1.3" fill="{_WOOD_D}" stroke="{_INK_WARM}" stroke-width="0.8"/>')
+        # Arched reinforced doorway on right face + barred window on left
+        door = wobbly_poly_pts([(36, 70), (43.5, 67), (43.5, 57), (39.8, 54.5), (36, 57)], rng, 1, 0.18)
         parts.append(sketch_shape(door, rng, fill="#4E3120", stroke=_INK_WARM, stroke_w=1.5, double_ink=False))
-        roof = wobbly_poly_pts([(10, 50), (24, 34), (42, 33), (54, 49), (34, 55)], rng, 3, 0.6)
-        parts.append(sketch_shape(roof, rng, fill="#DFB658", stroke=_INK_WARM, stroke_w=1.9))
-        for rx in (19, 27, 35, 43):
-            parts.append(sketch_line(rx, 38, rx - 2, 50, rng, stroke="#B58B34", stroke_w=1.3, wobble=0.3))
-        parts.append(sketch_shape(wobbly_rect_pts(49, 52, 4.5, 6, rng, 0.18), rng, fill=_GOLD_BRIGHT, stroke=_INK_WARM, stroke_w=1.2, double_ink=False))
+        win = wobbly_rect_pts(20.5, 55, 5.8, 5.5, rng, 0.16)
+        parts.append(sketch_shape(win, rng, fill="#3D2418", stroke=_INK_WARM, stroke_w=1.2, double_ink=False))
+        parts.append(sketch_line(23.4, 55, 23.4, 60.5, rng, stroke="#8B8D94", stroke_w=1.1, wobble=0.1))
+        # Marigold trim above doorway
+        for mx, my in ((36.5, 52.5), (40.5, 51), (44.5, 49.5)):
+            parts.append(sketch_marigold(mx, my, 2.2, rng, _MARIGOLD))
+        # Low sandbag barricade along front-left base + wooden supply crate on front-right
+        for sx, sy in ((18, 65.5), (23, 68), (28, 70)):
+            bag = wobbly_ellipse_pts(sx, sy, 3.8, 2.1, rng, 8, 0.2)
+            parts.append(sketch_shape(bag, rng, fill="#DFCAA2", stroke=_INK_WARM, stroke_w=1.1, double_ink=False))
+        crate = wobbly_rect_pts(44.5, 63, 5.5, 5.0, rng, 0.18)
+        parts.append(sketch_shape(crate, rng, fill="#9A683B", stroke=_INK_WARM, stroke_w=1.2, double_ink=False))
+        parts.append(sketch_line(44.5, 65.5, 50, 65.5, rng, stroke=_INK_WARM, stroke_w=0.9, wobble=0.1))
+        # Canopy roof held up on 4 wooden posts (daszek na słupkach)
+        for px, py in ((18, 47.5), (32, 53), (46, 47.5), (32, 41.5)):
+            parts.append(sketch_line(px, py, px, py - 12.5, rng, stroke=_WOOD_D, stroke_w=2.1, wobble=0.18))
+        # Sloped terracotta/ochre revolutionary awning canopy
+        canopy = wobbly_poly_pts([(13.5, 36.5), (32, 28.5), (50.5, 36.5), (32, 42.5)], rng, 2, 0.32)
+        parts.append(sketch_shape(canopy, rng, fill="#C95838", stroke=_INK_WARM, stroke_w=1.8))
+        parts.append(sketch_line(22, 33, 22, 39, rng, stroke="#9E3C22", stroke_w=1.2, wobble=0.15))
+        parts.append(sketch_line(32, 29.5, 32, 42, rng, stroke="#9E3C22", stroke_w=1.2, wobble=0.15))
+        parts.append(sketch_line(42, 33, 42, 39, rng, stroke="#9E3C22", stroke_w=1.2, wobble=0.15))
+        # Small red revolutionary pennant on right roof post
+        wave = 1.0 if f else -0.8
+        parts.append(sketch_line(46, 35, 46, 25, rng, stroke=_WOOD_D, stroke_w=1.5, wobble=0.12))
+        penn = wobbly_poly_pts([(46, 25.5), (54 + wave, 27.5), (46, 30.5)], rng, 1, 0.18)
+        parts.append(sketch_shape(penn, rng, fill="#C93B2B", stroke=_INK_WARM, stroke_w=1.1, double_ink=False))
     else:
-        # R1C6: Centered fortified adobe guardhouse with shield crest, iron barred gate & garland
-        parts.append(_iso_box(32, 65.5, 18, 7.6, 24, rng, _ADOBE_TOP, _ADOBE_L, _ADOBE_R))
-        inner = wobbly_poly_pts([(19, 41.5), (32, 36), (45, 41.5), (32, 46.5)], rng, 1, 0.22)
-        parts.append(sketch_shape(inner, rng, fill="#B87A52", stroke=_INK_WARM, stroke_w=1.4, double_ink=False))
-        gate = wobbly_poly_pts([(36, 70), (46, 66), (46, 55), (41, 52), (36, 55)], rng, 1, 0.18)
+        # T3: Fortified Revolutionary HQ (Cuartel Revolucionario) — tall adobe fortress, iron gate, bell, crest & Mexican tricolor flag
+        parts.append(_iso_box(32, 65.5, 18, 7.6, 25, rng, _ADOBE_TOP, _ADOBE_L, _ADOBE_R))
+        # Recessed inner roof court + roof sandbags
+        inner = wobbly_poly_pts([(19, 40.5), (32, 35), (45, 40.5), (32, 45.5)], rng, 1, 0.22)
+        parts.append(sketch_shape(inner, rng, fill="#B87A52", stroke=_INK_WARM, stroke_w=1.3, double_ink=False))
+        for sx, sy in ((22, 42.5), (27, 44.5), (37, 44.5), (42, 42.5)):
+            bag = wobbly_ellipse_pts(sx, sy, 3.2, 1.8, rng, 8, 0.18)
+            parts.append(sketch_shape(bag, rng, fill="#DFCAA2", stroke=_INK_WARM, stroke_w=1.0, double_ink=False))
+        # Arched wrought-iron barred gateway on right wall face
+        gate = wobbly_poly_pts([(36, 70), (46, 66), (46, 54.5), (41, 51.5), (36, 54.5)], rng, 1, 0.18)
         parts.append(sketch_shape(gate, rng, fill="#3D261C", stroke=_INK_WARM, stroke_w=1.5, double_ink=False))
         for gx in (38.5, 41, 43.5):
-            parts.append(sketch_line(gx, 54, gx, 68, rng, stroke="#8B8D94", stroke_w=1.2, wobble=0.1))
-        shield = wobbly_poly_pts([(19, 52), (26, 54), (25, 62), (22, 65), (19, 61)], rng, 1, 0.18)
-        parts.append(sketch_shape(shield, rng, fill="#A87A50", stroke=_INK_WARM, stroke_w=1.4, double_ink=False))
-        for mx, my in ((37, 48), (41.5, 47), (46, 45)):
+            parts.append(sketch_line(gx, 53.5, gx, 68, rng, stroke="#9AA0A8", stroke_w=1.2, wobble=0.1))
+        parts.append(sketch_line(36.5, 61, 45.5, 58, rng, stroke="#9AA0A8", stroke_w=1.1, wobble=0.1))
+        # Revolutionary skull emblem shield on left wall face
+        shield = wobbly_poly_pts([(18.5, 50.5), (26.5, 53), (25.5, 61.5), (22.5, 65), (19, 60.5)], rng, 1, 0.18)
+        parts.append(sketch_shape(shield, rng, fill="#8C3326", stroke=_GOLD, stroke_w=1.4, double_ink=False))
+        parts.append(sketch_calavera_skull(22.5, 57, 0.34, rng, _BONE, _GOLD, stroke=_INK_WARM))
+        # Marigold garland over iron gate
+        for mx, my in ((36.5, 48.5), (41, 47), (45.5, 45)):
             parts.append(sketch_marigold(mx, my, 2.3, rng, _MARIGOLD))
+        # Fortified roof crenellations
+        for mx, my in ((16.5, 40.5), (24, 43.8), (32, 46), (40, 43.8), (47.5, 40.5)):
+            parts.append(sketch_shape(wobbly_rect_pts(mx - 2.5, my - 4.6, 5.0, 4.8, rng, 0.18), rng, fill=_ADOBE_TOP, stroke=_INK_WARM, stroke_w=1.2, double_ink=False))
+        # Small adobe bell-gable + brass alarm bell on back-left roof
+        gable = wobbly_poly_pts([(19, 36), (19, 26), (23, 23), (27, 26), (27, 36)], rng, 1, 0.18)
+        parts.append(sketch_shape(gable, rng, fill=_ADOBE_L, stroke=_INK_WARM, stroke_w=1.3, double_ink=False))
+        parts.append(sketch_shape(wobbly_ellipse_pts(23, 30.5, 2.2, 2.8, rng, 8, 0.15), rng, fill="#3D261C", stroke=_INK_WARM, stroke_w=0.9, double_ink=False))
+        parts.append(f'<circle cx="23" cy="31" r="1.5" fill="{_GOLD_BRIGHT}"/>')
+        # Tall flagpole with waving Mexican Tricolor flag (Green - White - Red + gold crest)
+        parts.append(sketch_line(33, 37, 33, 8.5, rng, stroke=_WOOD_D, stroke_w=2.0, wobble=0.16))
+        wave = 1.2 if f else -0.8
+        # Green stripe (hoist)
+        f_green = wobbly_poly_pts([(33, 9.5), (38.5, 10.2), (38.5, 19.2), (33, 18.5)], rng, 1, 0.15)
+        # White stripe (center)
+        f_white = wobbly_poly_pts([(38.5, 10.2), (44.0 + wave * 0.5, 10.8), (44.0 + wave * 0.5, 19.8), (38.5, 19.2)], rng, 1, 0.15)
+        # Red stripe (fly)
+        f_red = wobbly_poly_pts([(44.0 + wave * 0.5, 10.8), (49.5 + wave, 11.4), (49.5 + wave, 20.4), (44.0 + wave * 0.5, 19.8)], rng, 1, 0.15)
+        parts.append(sketch_shape(f_green, rng, fill="#1E8449", stroke=_INK_WARM, stroke_w=1.0, double_ink=False))
+        parts.append(sketch_shape(f_white, rng, fill="#FAF3E0", stroke=_INK_WARM, stroke_w=1.0, double_ink=False))
+        parts.append(sketch_shape(f_red, rng, fill="#C93B2B", stroke=_INK_WARM, stroke_w=1.0, double_ink=False))
+        # Tiny golden eagle/emblem dot in center white band
+        parts.append(f'<circle cx="{41.2 + wave * 0.25:.1f}" cy="15.0" r="1.4" fill="{_GOLD}"/>')
     return wrap_svg("\n".join(parts), 64, 80)
 
 
@@ -423,26 +513,25 @@ def svg_mage_t(tier: int, seed: int = 0) -> str:
     parts = [_iso_pad(rng, top_col=_STONE_TOP, side_col=_STONE_SIDE, ink=_INK_STONE)]
     glow_r = 1.15 if f else 0.95
     if tier == 1:
-        # R2C1: Centered stone altar, vigil candle, marigold pile & acolyte firmly on pad
-        parts.append(_iso_box(31, 67, 14, 5.8, 10, rng, "#D4CEC6", "#B6AEA4", "#8E877E", ink=_INK_STONE))
-        for mx, my, col in ((42, 67, _MARIGOLD), (46, 69, "#E86F1C"), (39, 70, _GOLD_BRIGHT), (44, 65, _MARIGOLD)):
-            parts.append(sketch_marigold(mx, my, 2.8, rng, col))
-        parts.append(sketch_shape(wobbly_rect_pts(28.5, 43, 5.5, 13, rng, 0.22), rng, fill=_BONE, stroke=_INK_STONE, stroke_w=1.4, double_ink=False))
-        parts.append(f'<circle cx="31.2" cy="39" r="{5.5 * glow_r:.1f}" fill="{_GOLD_BRIGHT}" fill-opacity="0.35"/>')
-        flame = wobbly_poly_pts([(31.2, 33), (34, 40), (31.2, 43), (28.4, 40)], rng, 1, 0.18)
+        # T1: Clean centered stone altar, single vigil candle & acolyte (clear steps with no clutter)
+        parts.append(_iso_box(32, 67, 14.5, 6.0, 10, rng, "#D4CEC6", "#B6AEA4", "#8E877E", ink=_INK_STONE))
+        parts.append(sketch_shape(wobbly_rect_pts(29.3, 43, 5.5, 13, rng, 0.22), rng, fill=_BONE, stroke=_INK_STONE, stroke_w=1.4, double_ink=False))
+        parts.append(f'<circle cx="32.0" cy="39" r="{5.5 * glow_r:.1f}" fill="{_GOLD_BRIGHT}" fill-opacity="0.35"/>')
+        flame = wobbly_poly_pts([(32.0, 33), (34.8, 40), (32.0, 43), (29.2, 40)], rng, 1, 0.18)
         parts.append(sketch_shape(flame, rng, fill=_MARIGOLD, stroke=_INK_STONE, stroke_w=1.2, double_ink=False))
-        parts.append(_op_skeleton(18, 63, rng, body_col="#7A5A8C", hat="hood", weapon="staff", ink=_INK_STONE, scale=0.76))
+        parts.append(_op_skeleton(17.5, 63, rng, body_col="#7A5A8C", hat="hood", weapon="staff", ink=_INK_STONE, scale=0.76))
     elif tier == 2:
-        # R2C2: Centered 2-tier altar with skull, smoking bowl, offering & acolyte on pad
-        parts.append(_iso_box(33, 67, 17.5, 7.0, 7.5, rng, "#CEC7BE", "#ADA69C", "#878077", ink=_INK_STONE))
-        parts.append(_iso_box(33, 59.5, 13.5, 5.2, 8.0, rng, "#DBD4CB", "#B8B1A7", "#918A81", ink=_INK_STONE))
-        parts.append(sketch_shape(wobbly_rect_pts(34, 58, 7, 4.5, rng, 0.18), rng, fill=_RUST_RED, stroke=_INK_STONE, stroke_w=1.1, double_ink=False))
-        parts.append(sketch_calavera_skull(27, 47.5, 0.52, rng, _BONE, _MARIGOLD, stroke=_INK_STONE))
-        bowl = wobbly_ellipse_pts(39, 47.5, 5.8, 3.0, rng, 10, 0.22)
-        parts.append(sketch_shape(bowl, rng, fill="#7D5233", stroke=_INK_STONE, stroke_w=1.4, double_ink=False))
-        sway = 1.4 if f else -1.0
-        parts.append(sketch_shape([(39, 44.5), (36 + sway, 38.5), (42 - sway, 32.5), (39, 27.5)], rng, fill=None, stroke="#E6DFD2", stroke_w=2.4, closed=False, double_ink=False))
-        parts.append(_op_skeleton(17.5, 62.5, rng, body_col=_PURPLE, hat="hood", weapon="staff", ink=_INK_STONE, scale=0.76))
+        # T2: Centered 2-tier stepped stone altar with floating skull at T3's exact spot (32, 43) & 3 candles on steps (< T3's 4)
+        parts.append(_iso_box(32, 67, 17.5, 7.0, 7.0, rng, "#CEC7BE", "#ADA69C", "#878077", ink=_INK_STONE))
+        parts.append(_iso_box(32, 60, 12.5, 5.0, 6.5, rng, "#DBD4CB", "#B8B1A7", "#918A81", ink=_INK_STONE))
+        # Floating glowing spirit skull in the exact same position as Shrine T3 (32, 43)
+        parts.append(f'<circle cx="32" cy="43" r="{8.0 * glow_r:.1f}" fill="{_GOLD_BRIGHT}" fill-opacity="0.30"/>')
+        parts.append(sketch_calavera_skull(32, 43, 0.64, rng, _BONE, _MARIGOLD, stroke=_INK_STONE, glow_eyes=_GOLD_BRIGHT))
+        # 3 lit vigil candles seated symmetrically on the altar step ledge (fewer than T3's 4 candles)
+        for cx, cy in ((25.5, 64.5), (32.0, 67.0), (38.5, 64.5)):
+            parts.append(sketch_shape(wobbly_rect_pts(cx - 1.5, cy - 7.0, 3.0, 7.0, rng, 0.14), rng, fill=_BONE, stroke=_INK_STONE, stroke_w=1.0, double_ink=False))
+            parts.append(f'<circle cx="{cx}" cy="{cy - 8.3}" r="2.0" fill="{_GOLD_BRIGHT}"/>')
+        parts.append(_op_skeleton(16.5, 63, rng, body_col=_PURPLE, hat="hood", weapon="staff", ink=_INK_STONE, scale=0.76))
     else:
         # R2C3: Centered stone archway shrine, floating skull, candles & priest grounded on pad
         arch = wobbly_poly_pts([(17, 68), (17, 33), (24, 21), (40, 21), (47, 33), (47, 68), (41, 68), (41, 35), (36, 27), (28, 27), (23, 35), (23, 68)], rng, 2, 0.35)
