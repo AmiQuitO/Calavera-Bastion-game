@@ -115,3 +115,14 @@ Zachowane z wcześniejszego researchu elementy, które nadal pasują do nowego r
 4. **Folklorowe mini-eventy na mapie:** *Chaneque / Alux* (drobna ofiara za błogosławieństwo), dropy *Pan de Muerto*, strefy płatków *Cempasúchil* (ujawnianie ukrytych wrogów / oczyszczanie debuffów) oraz *Fiesta Rhythm Surge*.
 5. **Tryb Endless (*Fiesta Freeplay*) oraz opcjonalne Mutatory przed bitwą.**
 6. **Automatyzacja wydań (`build_exe.ps1` + `.spec` w repo) i UI Glyph Guard** (automatyczny test pilnujący, by żaden napis UI nie używał znaków brakujących w `Segoe Print`).
+7. **Muzyka z Lyria 4 (AI Studio) — folder `tracks/` + crossfade w `sound.py`:**
+   - **Gotowe (6/16 utworów, ~20 MB MP3):**
+     - `Lantern Plaza - M.mp3` (Menu / Mapa — *Calm*)
+     - `Marigold Oasis - C1.mp3`, `Desert Ambush - T1.mp3`, `Desert Showdown - B1.mp3` (*Marigold Desert* — Biom I)
+     - `Midnight Crypt - C2.mp3`, `Phantom Watch - T2.mp3` (*Panteón Night* — w nowej kolejności **Biom III**)
+   - **Do dogenerowania później (10 utworów):**
+     - *Panteón Night* (nowy Biom III): `Boss`
+     - *Aztec Temples* (nowy Biom II): `Calm`, `Tense`, `Boss`
+     - *Cenote de Xibalbá* (nowy Biom IV): `Calm`, `Tense`, `Boss`
+     - *Ciudad de los Muertos* (nowy Biom V): `Calm`, `Tense`, `Boss`
+   - **Integracja po zebraniu paczki:** konwersja do lekkiego `.ogg` (~128 kbps), normalizacja głośności, przycięcie ciszy pod pętlę oraz **2-kanałowy crossfade (`1.0–1.5s`)** w `sound.py` zamiast twardego cięcia.

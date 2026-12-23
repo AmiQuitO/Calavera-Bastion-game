@@ -74,3 +74,6 @@ Domknięcie spójnej ewolucji architektonicznej **Shrine T1 → T2 → T3** (`ar
 
 ### "Save 5-biome L1-L30 roadmap, Cenote de Xibalba, and Tortuga de Mosaico boss plan to whatnext"
 Zapisanie ogólnego planu rozwoju gry w `whatnext.md`: nowa kolejność 5 biomów × 6 poziomów (`Marigold Desert → Aztec Temples → Panteón Night → Cenote de Xibalbá → Ciudad de los Muertos`), pełna rozpiska odblokowań wież L1–L30, projekt nowego biomu IV (*Cenote de Xibalbá*, hazardy `cenote_tide` i `xibalba_mist`, boss *Señor del Cenote*) oraz dwufazowy projekt nowego bossa Biomu I (*Tortuga de Mosaico*, zastępujący *Xolo-Gusano*).
+
+### "Add initial 6 Lyria 4 music tracks and track checklist"
+Dodanie pierwszych 6 utworów muzycznych wygenerowanych w Lyria 4 (AI Studio) do folderu `tracks/` (`Menu`, komplet 3 utworów dla *Marigold Desert* oraz `Calm`/`Tense` dla *Panteón Night*) i zapisanie w `whatnext.md` listy pozostałych 10 utworów do dogenerowania oraz planu integracji z crossfade'em `.ogg` w `sound.py`.
