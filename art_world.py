@@ -927,22 +927,17 @@ def svg_icon_up_mage(seed: int = 0) -> str:
 
 
 def _parts_tw_artillery(rng: random.Random) -> list[str]:
-    """Festive striped Mexican cohete firework rocket & golden spark burst."""
-    burst = wobbly_poly_pts(_star_corners(36, 13, 10.5, 4.5, 6), rng, 1, 0.3)
-    body = wobbly_poly_pts([(15, 29), (29, 15), (35, 21), (21, 35)], rng, 2, 0.35)
-    stripe = wobbly_poly_pts([(21, 23), (26, 18), (30, 22), (25, 27)], rng, 1, 0.25)
-    nose = wobbly_poly_pts([(29, 15), (39, 9), (35, 21)], rng, 1, 0.3)
-    fin1 = wobbly_poly_pts([(15, 29), (9, 27), (14, 35)], rng, 1, 0.25)
-    fin2 = wobbly_poly_pts([(21, 35), (21, 41), (13, 36)], rng, 1, 0.25)
+    """Cast-iron revolutionary cannonball bomb with blazing yellow fuse spark."""
+    spark = wobbly_poly_pts(_star_corners(36, 11, 8.5, 3.6, 6), rng, 1, 0.25)
+    body = wobbly_ellipse_pts(22, 27, 13.5, 13.5, rng, 18, 0.45)
+    cap = wobbly_rect_pts(24, 12, 7.5, 5.5, rng, 0.25)
     return [
-        sketch_line(17, 33, 8, 42, rng, stroke="#9e6230", stroke_w=2.8, wobble=0.35),
-        sketch_shape(burst, rng, fill=YELLOW_HEX, stroke=MARIGOLD_HEX, stroke_w=1.5, double_ink=False),
-        sketch_shape(fin1, rng, fill=TEAL_HEX, stroke=INK_HEX, stroke_w=1.7, double_ink=False),
-        sketch_shape(fin2, rng, fill=TEAL_HEX, stroke=INK_HEX, stroke_w=1.7, double_ink=False),
-        sketch_shape(body, rng, fill=MAGENTA_HEX, stroke=INK_HEX, stroke_w=2.2),
-        sketch_shape(stripe, rng, fill=SUGAR_WHITE_HEX, stroke=INK_HEX, stroke_w=1.2, double_ink=False),
-        sketch_shape(nose, rng, fill=MARIGOLD_HEX, stroke=INK_HEX, stroke_w=2.0, double_ink=False),
-        sketch_marigold(10, 39, 3.6, rng, fill=YELLOW_HEX),
+        sketch_line(29, 13, 35, 11, rng, stroke="#D4B584", stroke_w=2.6, wobble=0.35),
+        sketch_shape(spark, rng, fill=YELLOW_HEX, stroke=MARIGOLD_HEX, stroke_w=1.4, double_ink=False),
+        sketch_shape(cap, rng, fill="#58565E", stroke=INK_HEX, stroke_w=1.7, double_ink=False),
+        sketch_shape(body, rng, fill="#3A383E", stroke=INK_HEX, stroke_w=2.3),
+        f'<ellipse cx="17.5" cy="22" rx="4.2" ry="2.8" transform="rotate(-35 17.5 22)" fill="#7A7882"/>',
+        sketch_line(13, 33, 31, 33, rng, stroke=_CRIMSON_HEX, stroke_w=2.8, wobble=0.25),
     ]
 
 
@@ -956,212 +951,166 @@ def svg_icon_up_artillery(seed: int = 0) -> str:
     return wrap_svg("\n".join(_parts_tw_artillery(rng) + _upgrade_chevron_overlay(rng)), 48, 48)
 
 
-# --- 12 Specialization Icons ---
+# --- 12 Specialization Icons (aligned 1-to-1 with Calavera Bastion Reference Sheet) ---
 
 def svg_icon_spec_musketeers(seed: int = 0) -> str:
-    """Crossed marigold muskets with golden emblem (48x48)."""
+    """R3C1 Sniper Watch — gleaming brass rifle bullet with marigold speed streaks (48x48)."""
     rng = random.Random(7201 + seed)
-    r1 = wobbly_poly_pts([(7, 37), (14, 30), (37, 10), (40, 13), (17, 33), (10, 41)], rng, 1, 0.3)
-    r2 = wobbly_poly_pts([(41, 37), (34, 30), (11, 10), (8, 13), (31, 33), (38, 41)], rng, 1, 0.3)
+    bullet = wobbly_poly_pts([(15, 19), (32, 19), (42, 24), (32, 29), (15, 29)], rng, 1, 0.25)
     return wrap_svg("\n".join([
-        sketch_shape(r1, rng, fill="#8b542a", stroke=INK_HEX, stroke_w=2.0, double_ink=False),
-        sketch_shape(r2, rng, fill="#8b542a", stroke=INK_HEX, stroke_w=2.0, double_ink=False),
-        sketch_line(27, 19, 38, 11, rng, stroke=_STONE_LIGHT, stroke_w=3.2, wobble=0.25),
-        sketch_line(21, 19, 10, 11, rng, stroke=_STONE_LIGHT, stroke_w=3.2, wobble=0.25),
-        sketch_marigold(24, 24, 6.2, rng, fill=MARIGOLD_HEX),
-        f'<circle cx="24" cy="24" r="2.8" fill="{YELLOW_HEX}"/>',
+        sketch_line(4, 21, 13, 21, rng, stroke=YELLOW_HEX, stroke_w=2.6, wobble=0.2),
+        sketch_line(6, 24, 14, 24, rng, stroke=MARIGOLD_HEX, stroke_w=2.8, wobble=0.2),
+        sketch_line(4, 27, 13, 27, rng, stroke=YELLOW_HEX, stroke_w=2.6, wobble=0.2),
+        sketch_shape(bullet, rng, fill=_GOLD_HEX, stroke=INK_HEX, stroke_w=2.2),
+        sketch_line(29, 19.5, 29, 28.5, rng, stroke=INK_HEX, stroke_w=1.6, wobble=0.1),
+        sketch_marigold(21, 24, 3.2, rng, fill=MARIGOLD_HEX),
     ]), 48, 48)
 
 
 def svg_icon_spec_mariachi(seed: int = 0) -> str:
-    """Gleaming brass mariachi trumpet with musical note & ribbon (48x48)."""
+    """R4C1 Lantern Bolt — iron bolt tipped with blazing amber lantern (48x48)."""
     rng = random.Random(7202 + seed)
-    tube = wobbly_poly_pts([(8, 33), (30, 19), (34, 24), (11, 37)], rng, 1, 0.3)
-    bell = wobbly_poly_pts([(28, 19), (39, 8), (43, 21), (32, 26)], rng, 2, 0.35)
-    rib = wobbly_poly_pts([(19, 30), (18, 41), (24, 37), (26, 43), (24, 29)], rng, 1, 0.3)
+    flame = wobbly_poly_pts([(26, 7), (39, 10), (35, 22), (25, 17)], rng, 2, 0.35)
+    lamp = wobbly_poly_pts([(26, 15), (34, 10), (41, 17), (33, 25)], rng, 1, 0.25)
     return wrap_svg("\n".join([
-        sketch_shape(rib, rng, fill=MAGENTA_HEX, stroke=INK_HEX, stroke_w=1.6, double_ink=False),
-        sketch_shape(tube, rng, fill=_GOLD_HEX, stroke=INK_HEX, stroke_w=2.1),
-        sketch_shape(bell, rng, fill=YELLOW_HEX, stroke=INK_HEX, stroke_w=2.2),
-        f'<ellipse cx="40.5" cy="14.5" rx="2.6" ry="5.5" transform="rotate(-35 40.5 14.5)" fill="#8d5a08" stroke="{INK_HEX}" stroke-width="1.4"/>',
-        # Floating turquoise musical note
-        f'<circle cx="15" cy="17" r="3.4" fill="{TURQUOISE_HEX}" stroke="{INK_HEX}" stroke-width="1.4"/>',
-        sketch_line(18, 17, 18, 8, rng, stroke=INK_HEX, stroke_w=2.2, wobble=0.2),
-        sketch_line(18, 8, 24, 10, rng, stroke=TURQUOISE_HEX, stroke_w=2.6, wobble=0.2),
-        sketch_line(18, 8, 24, 10, rng, stroke=INK_HEX, stroke_w=1.3, wobble=0.15),
+        sketch_shape(flame, rng, fill=MARIGOLD_HEX, stroke=YELLOW_HEX, stroke_w=1.4, double_ink=False),
+        sketch_line(9, 39, 32, 18, rng, stroke="#4A4E5C", stroke_w=3.8, wobble=0.25),
+        sketch_line(9, 39, 32, 18, rng, stroke=INK_HEX, stroke_w=1.5, wobble=0.2),
+        sketch_shape(wobbly_poly_pts([(7, 36), (13, 35), (12, 41)], rng, 1, 0.2), rng, fill=_STONE_MID, stroke=INK_HEX, stroke_w=1.3, double_ink=False),
+        sketch_shape(lamp, rng, fill=YELLOW_HEX, stroke=INK_HEX, stroke_w=2.1),
+        f'<circle cx="33" cy="17.5" r="3.2" fill="{SUGAR_WHITE_HEX}"/>',
     ]), 48, 48)
 
 
 def svg_icon_spec_papel(seed: int = 0) -> str:
-    """Papel picado festive cut banner & crossed turquoise scissors (48x48)."""
+    """R4C5 Disc Spinner — vibrant 4-blade fiesta pinwheel blade disc (48x48)."""
     rng = random.Random(7203 + seed)
-    flag = wobbly_poly_pts([(9, 10), (39, 10), (39, 28), (33, 24), (27, 29), (21, 24), (15, 29), (9, 24)], rng, 1, 0.35)
-    b1 = wobbly_line_pts(15, 42, 31, 20, rng, 3, 0.3)
-    b2 = wobbly_line_pts(33, 42, 17, 20, rng, 3, 0.3)
-    return wrap_svg("\n".join([
-        sketch_shape(flag, rng, fill=MAGENTA_HEX, stroke=INK_HEX, stroke_w=2.1),
-        f'<circle cx="24" cy="18" r="3.5" fill="{SUGAR_WHITE_HEX}"/>',
-        f'<circle cx="15.5" cy="17.5" r="2.0" fill="{YELLOW_HEX}"/>',
-        f'<circle cx="32.5" cy="17.5" r="2.0" fill="{YELLOW_HEX}"/>',
-        sketch_shape(b1, rng, fill=None, stroke=_STONE_LIGHT, stroke_w=3.8, closed=False, double_ink=False),
-        sketch_shape(b2, rng, fill=None, stroke=_STONE_LIGHT, stroke_w=3.8, closed=False, double_ink=False),
-        sketch_shape(b1, rng, fill=None, stroke=INK_HEX, stroke_w=1.5, closed=False, double_ink=False),
-        sketch_shape(b2, rng, fill=None, stroke=INK_HEX, stroke_w=1.5, closed=False, double_ink=False),
-        f'<circle cx="15" cy="40" r="4.5" fill="none" stroke="{TURQUOISE_HEX}" stroke-width="3.0"/>',
-        f'<circle cx="15" cy="40" r="4.5" fill="none" stroke="{INK_HEX}" stroke-width="1.3"/>',
-        f'<circle cx="33" cy="40" r="4.5" fill="none" stroke="{TURQUOISE_HEX}" stroke-width="3.0"/>',
-        f'<circle cx="33" cy="40" r="4.5" fill="none" stroke="{INK_HEX}" stroke-width="1.3"/>',
-    ]), 48, 48)
+    parts = []
+    cols = (MAGENTA_HEX, TURQUOISE_HEX, YELLOW_HEX, _EMERALD_HEX)
+    for i, col in enumerate(cols):
+        a = i * (math.pi * 0.5) + 0.2
+        blade = [
+            (24, 24),
+            (24 + math.cos(a) * 18.0, 24 + math.sin(a) * 18.0),
+            (24 + math.cos(a + 0.85) * 15.5, 24 + math.sin(a + 0.85) * 15.5),
+        ]
+        parts.append(sketch_shape(blade, rng, fill=col, stroke=INK_HEX, stroke_w=1.9, double_ink=False))
+    parts.append(sketch_shape(wobbly_ellipse_pts(24, 24, 5.2, 5.2, rng, 10, 0.2), rng, fill=SUGAR_WHITE_HEX, stroke=INK_HEX, stroke_w=1.7, double_ink=False))
+    return wrap_svg("\n".join(parts), 48, 48)
 
 
 def svg_icon_spec_luchador(seed: int = 0) -> str:
-    """Bold magenta & turquoise Mexican Luchador wrestling mask (48x48)."""
+    """R3C6 Jaguar Lodge — golden Aztec jaguar helm with turquoise feather plume (48x48)."""
     rng = random.Random(7204 + seed)
-    mask = wobbly_ellipse_pts(24, 25, 14.5, 16.5, rng, 18, 0.5)
-    stripe = wobbly_poly_pts([(24, 9), (30, 14), (27, 25), (21, 25), (18, 14)], rng, 1, 0.3)
-    eye_l = wobbly_poly_pts([(13.5, 22), (21, 21), (20, 27), (13, 27)], rng, 1, 0.25)
-    eye_r = wobbly_poly_pts([(34.5, 22), (27, 21), (28, 27), (35, 27)], rng, 1, 0.25)
-    mouth = wobbly_ellipse_pts(24, 34, 5.2, 3.0, rng, 10, 0.25)
-    star = wobbly_poly_pts(_star_corners(24, 15.5, 4.8, 2.2, 5), rng, 1, 0.2)
-    return wrap_svg("\n".join([
-        sketch_shape(mask, rng, fill=MAGENTA_HEX, stroke=INK_HEX, stroke_w=2.4),
-        sketch_shape(stripe, rng, fill=TURQUOISE_HEX, stroke=INK_HEX, stroke_w=1.5, double_ink=False),
-        sketch_shape(star, rng, fill=_GOLD_HEX, stroke=INK_HEX, stroke_w=1.1, double_ink=False),
-        sketch_shape(eye_l, rng, fill=SUGAR_WHITE_HEX, stroke=INK_HEX, stroke_w=1.7, double_ink=False),
-        sketch_shape(eye_r, rng, fill=SUGAR_WHITE_HEX, stroke=INK_HEX, stroke_w=1.7, double_ink=False),
-        f'<circle cx="17.2" cy="24.2" r="2.0" fill="{INK_HEX}"/>',
-        f'<circle cx="30.8" cy="24.2" r="2.0" fill="{INK_HEX}"/>',
-        sketch_shape(mouth, rng, fill="#e8b896", stroke=INK_HEX, stroke_w=1.6, double_ink=False),
-    ]), 48, 48)
+    parts = []
+    for ang, col in ((-0.65, TEAL_HEX), (-0.25, TURQUOISE_HEX), (0.25, TURQUOISE_HEX), (0.65, TEAL_HEX)):
+        parts.append(sketch_line(24, 17, 24 + math.sin(ang) * 16, 17 - math.cos(ang) * 14, rng, stroke=col, stroke_w=5.0, wobble=0.3))
+        parts.append(sketch_line(24, 17, 24 + math.sin(ang) * 16, 17 - math.cos(ang) * 14, rng, stroke=INK_HEX, stroke_w=1.5, wobble=0.25))
+    head = wobbly_ellipse_pts(24, 29, 13.5, 11.5, rng, 16, 0.45)
+    parts.append(sketch_shape(head, rng, fill=_GOLD_HEX, stroke=INK_HEX, stroke_w=2.2))
+    parts.append(sketch_calavera_skull(24, 30, 0.92, rng, fill=SUGAR_WHITE_HEX, accent=TEAL_HEX))
+    return wrap_svg("\n".join(parts), 48, 48)
 
 
 def svg_icon_spec_charro(seed: int = 0) -> str:
-    """Charro sombrero with golden band & coiled lasso rope (48x48)."""
+    """R3C2 Lasso Corral — golden vaquero lasso loop & desert headband (48x48)."""
     rng = random.Random(7205 + seed)
-    brim = wobbly_ellipse_pts(24, 21, 19.0, 6.8, rng, 18, 0.45)
-    crown = wobbly_poly_pts([(15, 20), (18, 8), (30, 8), (33, 20)], rng, 2, 0.35)
-    lasso = wobbly_ellipse_pts(24, 34.5, 13.5, 6.2, rng, 16, 0.4)
+    loop = wobbly_ellipse_pts(26, 20, 14.5, 10.5, rng, 16, 0.45)
     return wrap_svg("\n".join([
-        sketch_shape(lasso, rng, fill=None, stroke=MARIGOLD_HEX, stroke_w=5.0, double_ink=False),
-        sketch_shape(lasso, rng, fill=None, stroke=INK_HEX, stroke_w=1.6, double_ink=False),
-        sketch_line(35, 36, 42, 42, rng, stroke=MARIGOLD_HEX, stroke_w=4.2, wobble=0.35),
-        sketch_line(35, 36, 42, 42, rng, stroke=INK_HEX, stroke_w=1.5, wobble=0.25),
-        sketch_shape(brim, rng, fill="#2f2433", stroke=INK_HEX, stroke_w=2.2),
-        f'<ellipse cx="24" cy="21" rx="15.5" ry="4.2" fill="none" stroke="{_GOLD_HEX}" stroke-width="1.8" stroke-dasharray="3,2"/>',
-        sketch_shape(crown, rng, fill="#2f2433", stroke=INK_HEX, stroke_w=2.1),
-        sketch_line(16.5, 17, 31.5, 17, rng, stroke=_GOLD_HEX, stroke_w=2.8, wobble=0.2),
+        sketch_shape(loop, rng, fill=None, stroke=MARIGOLD_HEX, stroke_w=5.8, double_ink=False),
+        sketch_shape(loop, rng, fill=None, stroke=INK_HEX, stroke_w=1.8, double_ink=False),
+        sketch_line(19, 29, 10, 42, rng, stroke=MARIGOLD_HEX, stroke_w=4.8, wobble=0.4),
+        sketch_line(19, 29, 10, 42, rng, stroke=INK_HEX, stroke_w=1.6, wobble=0.3),
+        sketch_shape(wobbly_ellipse_pts(20, 29, 4.2, 3.0, rng, 8, 0.2), rng, fill=_CRIMSON_HEX, stroke=INK_HEX, stroke_w=1.5, double_ink=False),
     ]), 48, 48)
 
 
 def svg_icon_spec_xolo(seed: int = 0) -> str:
-    """Aztec Xoloitzcuintli spirit dog head with marigold tufts (48x48)."""
+    """R4C3 Tidewarden Dock — sailor harpoon spear piercing turquoise cenote wave (48x48)."""
     rng = random.Random(7206 + seed)
-    ear_l = wobbly_poly_pts([(14, 21), (10, 6), (21, 15)], rng, 1, 0.3)
-    ear_r = wobbly_poly_pts([(34, 21), (38, 6), (27, 15)], rng, 1, 0.3)
-    head = wobbly_poly_pts([(13, 19), (24, 13), (35, 19), (33, 33), (24, 41), (15, 33)], rng, 2, 0.45)
+    wave = wobbly_poly_pts([(6, 36), (16, 29), (25, 34), (34, 28), (42, 35), (42, 42), (6, 42)], rng, 2, 0.4)
+    tip = wobbly_poly_pts([(30, 12), (42, 7), (37, 20), (33, 16)], rng, 1, 0.25)
     return wrap_svg("\n".join([
-        sketch_shape(ear_l, rng, fill="#352b3c", stroke=INK_HEX, stroke_w=2.1),
-        sketch_shape(ear_r, rng, fill="#352b3c", stroke=INK_HEX, stroke_w=2.1),
-        sketch_shape(wobbly_poly_pts([(14.5, 18), (12.5, 10), (19, 15.5)], rng, 1, 0.2), rng, fill=TURQUOISE_HEX, stroke=None, stroke_w=0, double_ink=False),
-        sketch_shape(wobbly_poly_pts([(33.5, 18), (35.5, 10), (29, 15.5)], rng, 1, 0.2), rng, fill=TURQUOISE_HEX, stroke=None, stroke_w=0, double_ink=False),
-        sketch_shape(head, rng, fill="#352b3c", stroke=INK_HEX, stroke_w=2.3),
-        sketch_marigold(24, 15, 3.8, rng, fill=MARIGOLD_HEX),
-        f'<circle cx="19" cy="24" r="2.8" fill="{TURQUOISE_HEX}"/>',
-        f'<circle cx="29" cy="24" r="2.8" fill="{TURQUOISE_HEX}"/>',
-        f'<circle cx="19" cy="24" r="1.1" fill="{YELLOW_HEX}"/>',
-        f'<circle cx="29" cy="24" r="1.1" fill="{YELLOW_HEX}"/>',
-        sketch_shape(wobbly_ellipse_pts(24, 34, 3.4, 2.3, rng, 8, 0.2), rng, fill=MAGENTA_HEX, stroke=INK_HEX, stroke_w=1.3, double_ink=False),
+        sketch_shape(wave, rng, fill=TURQUOISE_HEX, stroke=INK_HEX, stroke_w=1.9),
+        sketch_line(9, 36, 36, 13, rng, stroke="#7A4C2A", stroke_w=4.0, wobble=0.25),
+        sketch_line(9, 36, 36, 13, rng, stroke=INK_HEX, stroke_w=1.4, wobble=0.2),
+        sketch_shape(tip, rng, fill="#CFE8EE", stroke=INK_HEX, stroke_w=2.0),
     ]), 48, 48)
 
 
 def svg_icon_spec_catrina(seed: int = 0) -> str:
-    """La Catrina ornate feathered wide hat above calavera face (48x48)."""
+    """R4C6 Soul Guillotine — heavy purple-gold diamond energy shard (48x48)."""
     rng = random.Random(7207 + seed)
-    brim = wobbly_ellipse_pts(24, 18, 19.5, 6.2, rng, 18, 0.45)
-    crown = wobbly_ellipse_pts(24, 13, 10.5, 6.5, rng, 14, 0.35)
+    outer = wobbly_poly_pts([(24, 5), (38, 24), (24, 43), (10, 24)], rng, 2, 0.35)
+    inner = wobbly_poly_pts([(24, 12), (31, 24), (24, 36), (17, 24)], rng, 1, 0.2)
     return wrap_svg("\n".join([
-        sketch_shape(brim, rng, fill=PURPLE_HEX, stroke=INK_HEX, stroke_w=2.2),
-        sketch_shape(crown, rng, fill=MAGENTA_HEX, stroke=INK_HEX, stroke_w=2.0),
-        sketch_marigold(15, 16, 4.0, rng, fill=MARIGOLD_HEX),
-        sketch_marigold(24, 13.5, 4.4, rng, fill=YELLOW_HEX),
-        sketch_marigold(33, 16, 4.0, rng, fill=TURQUOISE_HEX),
-        sketch_calavera_skull(24, 32, 1.15, rng, fill=SUGAR_WHITE_HEX, accent=MAGENTA_HEX, glow_eyes=TURQUOISE_HEX),
+        sketch_shape(outer, rng, fill=PURPLE_HEX, stroke=_GOLD_HEX, stroke_w=2.8),
+        sketch_shape(outer, rng, fill=None, stroke=INK_HEX, stroke_w=1.4, double_ink=False),
+        sketch_shape(inner, rng, fill=MAGENTA_HEX, stroke=SUGAR_WHITE_HEX, stroke_w=1.2, double_ink=False),
+        f'<circle cx="24" cy="24" r="3.0" fill="{YELLOW_HEX}"/>',
     ]), 48, 48)
 
 
 def svg_icon_spec_copal(seed: int = 0) -> str:
-    """Traditional clay copalera incense chalice with jade spirit smoke (48x48)."""
+    """R3C5 Spirit Prism — jagged jade-turquoise spirit crystal bolt (48x48)."""
     rng = random.Random(7208 + seed)
-    bowl = wobbly_poly_pts([(11, 25), (37, 25), (33, 35), (15, 35)], rng, 2, 0.4)
-    stem = wobbly_poly_pts([(21, 34), (27, 34), (31, 42), (17, 42)], rng, 1, 0.3)
-    s1 = wobbly_poly_pts([(19, 22), (14, 15), (21, 10), (18, 5)], rng, 2, 0.5, closed=False)
-    s2 = wobbly_poly_pts([(28, 22), (33, 15), (27, 10), (30, 5)], rng, 2, 0.5, closed=False)
+    bolt = wobbly_poly_pts([(38, 8), (22, 19), (28, 23), (10, 39), (26, 29), (21, 24)], rng, 1, 0.3)
     return wrap_svg("\n".join([
-        sketch_shape(s1, rng, fill=None, stroke=TURQUOISE_HEX, stroke_w=4.4, closed=False, double_ink=False),
-        sketch_shape(s2, rng, fill=None, stroke=TEAL_HEX, stroke_w=4.0, closed=False, double_ink=False),
-        sketch_shape(wobbly_ellipse_pts(24, 24, 10.5, 3.6, rng, 12, 0.3), rng, fill=MARIGOLD_HEX, stroke=INK_HEX, stroke_w=1.6, double_ink=False),
-        sketch_shape(stem, rng, fill="#b46338", stroke=INK_HEX, stroke_w=2.0),
-        sketch_shape(bowl, rng, fill="#c97442", stroke=INK_HEX, stroke_w=2.2),
-        sketch_line(14, 30, 34, 30, rng, stroke=YELLOW_HEX, stroke_w=1.8, wobble=0.3),
+        sketch_shape(wobbly_ellipse_pts(24, 24, 15, 15, rng, 14, 0.5), rng, fill=TEAL_HEX, fill_opacity=0.26, stroke=None, stroke_w=0, double_ink=False),
+        sketch_shape(bolt, rng, fill="#4FD1A5", stroke=INK_HEX, stroke_w=2.1),
+        sketch_line(34, 12, 16, 33, rng, stroke=SUGAR_WHITE_HEX, stroke_w=2.0, wobble=0.35),
     ]), 48, 48)
 
 
 def svg_icon_spec_candle(seed: int = 0) -> str:
-    """Trio of glowing ofrenda veladoras (Candle Choir) (48x48)."""
+    """R3C3 Helio Spire — blazing golden sun orb shooting radiant star beam (48x48)."""
     rng = random.Random(7209 + seed)
-    parts = [sketch_shape(wobbly_ellipse_pts(24, 19, 18, 12, rng, 16, 0.5), rng, fill=YELLOW_HEX, fill_opacity=0.25, stroke=None, stroke_w=0, double_ink=False)]
-    for cx, cy, h, col in ((12.5, 25, 16, TEAL_HEX), (35.5, 25, 16, MAGENTA_HEX), (24, 19, 22, MARIGOLD_HEX)):
-        parts.append(sketch_shape(wobbly_rect_pts(cx - 4.2, cy, 8.4, h, rng, 0.3), rng, fill=col, stroke=INK_HEX, stroke_w=1.8, double_ink=False))
-        flame = wobbly_poly_pts([(cx, cy - 11.5), (cx + 4.0, cy - 3.5), (cx, cy + 0.5), (cx - 4.0, cy - 3.5)], rng, 1, 0.25)
-        parts.append(sketch_shape(flame, rng, fill=YELLOW_HEX, stroke=INK_HEX, stroke_w=1.4, double_ink=False))
-        parts.append(f'<circle cx="{cx:.1f}" cy="{cy - 4.2:.1f}" r="1.4" fill="{SUGAR_WHITE_HEX}"/>')
-    return wrap_svg("\n".join(parts), 48, 48)
+    star = wobbly_poly_pts(_star_corners(24, 24, 18.5, 9.0, 8), rng, 1, 0.3)
+    return wrap_svg("\n".join([
+        sketch_shape(star, rng, fill=MARIGOLD_HEX, stroke=INK_HEX, stroke_w=1.8),
+        sketch_shape(wobbly_ellipse_pts(24, 24, 9.5, 9.5, rng, 14, 0.3), rng, fill=YELLOW_HEX, stroke=INK_HEX, stroke_w=1.7, double_ink=False),
+        f'<circle cx="24" cy="24" r="4.8" fill="{SUGAR_WHITE_HEX}"/>',
+    ]), 48, 48)
 
 
 def svg_icon_spec_castillo(seed: int = 0) -> str:
-    """Spinning multicolor Castillo firework sunburst wheel (48x48)."""
+    """R3C4 Volcano Cauldron — glowing cracked volcanic magma boulder (48x48)."""
     rng = random.Random(7210 + seed)
-    parts = []
-    cols = (MARIGOLD_HEX, MAGENTA_HEX, TURQUOISE_HEX, YELLOW_HEX, PURPLE_HEX, TEAL_HEX)
-    for i in range(6):
-        a = i * (math.tau / 6.0)
-        x2 = 24 + math.cos(a) * 18.5
-        y2 = 24 + math.sin(a) * 18.5
-        parts.append(sketch_line(24, 24, x2, y2, rng, stroke=cols[i], stroke_w=5.0, wobble=0.4))
-        parts.append(f'<circle cx="{x2:.1f}" cy="{y2:.1f}" r="3.4" fill="{YELLOW_HEX if i % 2 == 0 else SUGAR_WHITE_HEX}" stroke="{INK_HEX}" stroke-width="1.3"/>')
-    parts.append(sketch_shape(wobbly_ellipse_pts(24, 24, 8.2, 8.2, rng, 14, 0.35), rng, fill=PURPLE_HEX, stroke=INK_HEX, stroke_w=2.1))
-    parts.append(sketch_shape(wobbly_ellipse_pts(24, 24, 4.2, 4.2, rng, 10, 0.2), rng, fill=YELLOW_HEX, stroke=INK_HEX, stroke_w=1.2, double_ink=False))
-    return wrap_svg("\n".join(parts), 48, 48)
+    rock = wobbly_ellipse_pts(24, 24, 15.5, 14.5, rng, 14, 1.3)
+    return wrap_svg("\n".join([
+        sketch_shape(rock, rng, fill="#3D3136", stroke=INK_HEX, stroke_w=2.3),
+        sketch_line(14, 19, 24, 25, rng, stroke=MARIGOLD_HEX, stroke_w=3.2, wobble=0.4),
+        sketch_line(24, 25, 34, 18, rng, stroke="#F26419", stroke_w=3.0, wobble=0.4),
+        sketch_line(24, 25, 22, 35, rng, stroke=YELLOW_HEX, stroke_w=2.8, wobble=0.4),
+        f'<circle cx="24" cy="25" r="3.4" fill="{YELLOW_HEX}"/>',
+    ]), 48, 48)
 
 
 def svg_icon_spec_pinata(seed: int = 0) -> str:
-    """Festive 7-point Mexican star pinata with streamers (48x48)."""
+    """R4C4 Steam Mortar — swirling pressurized turquoise water/steam orb (48x48)."""
     rng = random.Random(7211 + seed)
-    star = wobbly_poly_pts(_star_corners(24, 21, 16.5, 8.0, 6), rng, 1, 0.35)
-    parts = [
-        sketch_line(14, 30, 10, 43, rng, stroke=MAGENTA_HEX, stroke_w=3.0, wobble=0.5),
-        sketch_line(24, 34, 24, 45, rng, stroke=TURQUOISE_HEX, stroke_w=3.0, wobble=0.5),
-        sketch_line(34, 30, 38, 43, rng, stroke=MARIGOLD_HEX, stroke_w=3.0, wobble=0.5),
-        sketch_shape(star, rng, fill=MAGENTA_HEX, stroke=INK_HEX, stroke_w=2.1),
-        sketch_shape(wobbly_ellipse_pts(24, 21, 7.6, 7.6, rng, 12, 0.3), rng, fill=YELLOW_HEX, stroke=INK_HEX, stroke_w=1.6, double_ink=False),
-        sketch_shape(wobbly_ellipse_pts(24, 21, 4.2, 4.2, rng, 10, 0.2), rng, fill=TURQUOISE_HEX, stroke=INK_HEX, stroke_w=1.2, double_ink=False),
-    ]
-    return wrap_svg("\n".join(parts), 48, 48)
+    orb = wobbly_ellipse_pts(24, 24, 15.0, 15.0, rng, 18, 0.5)
+    swirl = wobbly_poly_pts([(14, 24), (20, 15), (31, 18), (33, 28), (22, 33)], rng, 2, 0.4, closed=False)
+    return wrap_svg("\n".join([
+        sketch_shape(orb, rng, fill="#22A7C9", stroke=INK_HEX, stroke_w=2.2),
+        sketch_shape(wobbly_ellipse_pts(24, 24, 10.5, 10.5, rng, 14, 0.35), rng, fill="#5CE1E6", stroke=None, stroke_w=0, double_ink=False),
+        sketch_shape(swirl, rng, fill=None, stroke=SUGAR_WHITE_HEX, stroke_w=2.6, closed=False, double_ink=False),
+        f'<circle cx="18" cy="18" r="2.6" fill="{SUGAR_WHITE_HEX}"/>',
+    ]), 48, 48)
 
 
 def svg_icon_spec_campana(seed: int = 0) -> str:
-    """Golden Campana de los Muertos bell with turquoise soundwaves (48x48)."""
+    """R4C2 Tolling Arch — gothic bronze bell with blue sonic shockwave rings (48x48)."""
     rng = random.Random(7212 + seed)
     bell = wobbly_poly_pts([(24, 10), (32, 14), (35, 29), (39, 35), (9, 35), (13, 29), (16, 14)], rng, 2, 0.4)
     w_l = wobbly_poly_pts([(6, 17), (3.5, 24), (6, 31)], rng, 2, 0.35, closed=False)
     w_r = wobbly_poly_pts([(42, 17), (44.5, 24), (42, 31)], rng, 2, 0.35, closed=False)
     return wrap_svg("\n".join([
-        sketch_shape(w_l, rng, fill=None, stroke=TURQUOISE_HEX, stroke_w=2.8, closed=False, double_ink=False),
-        sketch_shape(w_r, rng, fill=None, stroke=TURQUOISE_HEX, stroke_w=2.8, closed=False, double_ink=False),
-        sketch_shape(wobbly_ellipse_pts(24, 37, 4.2, 3.8, rng, 10, 0.25), rng, fill=MARIGOLD_HEX, stroke=INK_HEX, stroke_w=1.7, double_ink=False),
-        sketch_shape(bell, rng, fill=_GOLD_HEX, stroke=INK_HEX, stroke_w=2.3),
-        sketch_calavera_skull(24, 24.5, 0.72, rng, fill=SUGAR_WHITE_HEX, accent=PURPLE_HEX, glow_eyes=TURQUOISE_HEX),
-        sketch_shape(wobbly_ellipse_pts(24, 8.5, 3.5, 2.8, rng, 8, 0.2), rng, fill=MAGENTA_HEX, stroke=INK_HEX, stroke_w=1.5, double_ink=False),
+        sketch_shape(w_l, rng, fill=None, stroke=TURQUOISE_HEX, stroke_w=3.0, closed=False, double_ink=False),
+        sketch_shape(w_r, rng, fill=None, stroke=TURQUOISE_HEX, stroke_w=3.0, closed=False, double_ink=False),
+        sketch_shape(wobbly_ellipse_pts(24, 37, 4.2, 3.8, rng, 10, 0.25), rng, fill="#595238", stroke=INK_HEX, stroke_w=1.7, double_ink=False),
+        sketch_shape(bell, rng, fill="#A69C68", stroke=INK_HEX, stroke_w=2.3),
+        sketch_line(17, 30, 31, 30, rng, stroke=YELLOW_HEX, stroke_w=1.8, wobble=0.2),
     ]), 48, 48)
 
 

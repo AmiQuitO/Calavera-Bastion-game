@@ -274,31 +274,43 @@ class BattleRenderer:
                 if sound:
                     if pkind == "mariachi":
                         sound.play("shoot")
-                    elif pkind in ("magic", "incense"):
+                    elif pkind.startswith("magic") or pkind in ("incense", "catrina"):
                         sound.play("zap")
-                    elif pkind == "artillery":
-                        sound.play("firework")
+                    elif pkind.startswith("artillery") or pkind in ("castillo", "pinata"):
+                        sound.play("boom")
                     else:
                         sound.play("shoot")
             elif kind == "chain":
                 _, spec, pts = ev
                 px_pts = [tile_to_px(x, y) for (x, y) in pts]
                 col = YELLOW if spec == "candle" else TURQUOISE
-                self.chains.append(ChainFx(px_pts, col, 0.22))
+                self.chains.append(ChainFx(px_pts, col, 0.24))
+                if spec == "campana" and px_pts:
+                    ox_c, oy_c = px_pts[0]
+                    self.particles.append(VisualParticle(ox_c, oy_c, 0, 0, TURQUOISE, 68.0, 0.32, 0.32, "ring"))
+                    self.particles.append(VisualParticle(ox_c, oy_c, 0, 0, SUGAR_WHITE, 46.0, 0.24, 0.24, "ring"))
+                elif spec == "candle" and len(px_pts) >= 2:
+                    tx_c, ty_c = px_pts[-1]
+                    self.particles.append(VisualParticle(tx_c, ty_c, 0, 0, YELLOW, 22.0, 0.22, 0.22, "ring"))
                 if sound:
                     sound.play("bell" if spec == "campana" else "zap")
             elif kind == "impact":
                 _, pkind, (tx, ty), rad = ev
                 px, py = tile_to_px(tx, ty)
-                col = MAGENTA if "pinata" in pkind else MARIGOLD
+                col = TURQUOISE if "pinata" in pkind else (DANGER if "castillo" in pkind else MARIGOLD)
                 self.particles.append(VisualParticle(px, py, 0, 0, col, rad * TILE, 0.28, 0.28, "ring"))
                 for _ in range(10):
                     ang = random.uniform(0, math.tau)
                     spd = random.uniform(40, 120)
-                    scol = random.choice([MARIGOLD, MAGENTA, TURQUOISE, YELLOW]) if "pinata" in pkind else random.choice([MARIGOLD, YELLOW, SUGAR_WHITE])
+                    if "pinata" in pkind:
+                        scol = random.choice([TURQUOISE, (194, 232, 240), SUGAR_WHITE, TEAL])
+                    elif "castillo" in pkind:
+                        scol = random.choice([MARIGOLD, DANGER, YELLOW, (64, 52, 56)])
+                    else:
+                        scol = random.choice([MARIGOLD, YELLOW, DANGER, (214, 190, 152)])
                     self.particles.append(VisualParticle(px, py, math.cos(ang) * spd, math.sin(ang) * spd, scol, 4.0, 0.42, 0.42, "spark"))
                 if sound:
-                    sound.play("pinata" if "pinata" in pkind else "boom")
+                    sound.play("boom")
             elif kind == "melee_hit":
                 _, (mx, my) = ev
                 px, py = tile_to_px(mx, my)
@@ -541,12 +553,13 @@ class BattleRenderer:
             elif z.kind == "caltrops":
                 r = int(z.radius * TILE)
                 zs = pygame.Surface((r * 2, r * 2), pygame.SRCALPHA)
-                pygame.draw.circle(zs, (*MAGENTA, 65), (r, r), r)
+                pygame.draw.circle(zs, (46, 178, 206, 78), (r, r), r)
+                pygame.draw.circle(zs, (176, 238, 246, 150), (r, r), r, 2)
                 canvas.blit(zs, (int(zx - r), int(zy - r)))
                 for ang in (0.4, 1.8, 3.1, 4.5, 5.6):
-                    cx_d = zx + math.cos(ang) * (r * 0.55)
-                    cy_d = zy + math.sin(ang) * (r * 0.55)
-                    pygame.draw.circle(canvas, MAGENTA if int(ang * 2) % 2 == 0 else YELLOW, (int(cx_d), int(cy_d)), 4)
+                    cx_d = zx + math.cos(ang) * (r * 0.52)
+                    cy_d = zy + math.sin(ang) * (r * 0.52)
+                    pygame.draw.circle(canvas, (194, 242, 248) if int(ang * 2) % 2 == 0 else TURQUOISE, (int(cx_d), int(cy_d)), 4)
                     pygame.draw.circle(canvas, INK, (int(cx_d), int(cy_d)), 4, 1)
             elif z.kind == "toro":
                 bull = self.sprites.get("icon_bull", frame, 44, 44)
@@ -578,50 +591,135 @@ class BattleRenderer:
             if e.flying_effective:
                 self._draw_enemy(canvas, e, frame)
 
-        # Projectiles
+        # Projectiles (matching Calavera Bastion reference sheet visuals)
         for p in battle.projectiles:
             px, py = tile_to_px(p.x, p.y)
+            ang = math.atan2(p.ty - p.y, p.tx - p.x)
+            ca, sa = math.cos(ang), math.sin(ang)
             if p.is_ballistic:
                 prog = min(1.0, p.elapsed / max(0.05, p.flight_time))
                 arc = math.sin(prog * math.pi) * (72.0 if p.kind != "meteor" else 0.0)
                 tx, ty = tile_to_px(p.tx, p.ty)
                 pygame.draw.ellipse(canvas, (30, 22, 18), (int(tx - 9), int(ty - 4), 18, 8), 1)
                 draw_y = py - arc
+                ix, iy = int(px), int(draw_y)
                 if p.kind == "meteor":
-                    pygame.draw.circle(canvas, MARIGOLD, (int(px), int(draw_y)), 12)
-                    pygame.draw.circle(canvas, YELLOW, (int(px), int(draw_y)), 7)
-                    pygame.draw.circle(canvas, INK, (int(px), int(draw_y)), 12, 2)
+                    pygame.draw.circle(canvas, MARIGOLD, (ix, iy), 12)
+                    pygame.draw.circle(canvas, YELLOW, (ix, iy), 7)
+                    pygame.draw.circle(canvas, INK, (ix, iy), 12, 2)
                 elif "pinata" in p.kind:
-                    draw_star_poly(canvas, MAGENTA, px, draw_y, 9, 4.5)
+                    # Steam Mortar: swirling turquoise pressurized water/steam orb
+                    pygame.draw.circle(canvas, (34, 166, 200), (ix, iy), 8)
+                    pygame.draw.circle(canvas, (112, 228, 236), (ix - 1, iy - 1), 5)
+                    pygame.draw.circle(canvas, SUGAR_WHITE, (ix - 3, iy - 3), 2)
+                    pygame.draw.circle(canvas, INK, (ix, iy), 8, 2)
+                elif "castillo" in p.kind:
+                    # Volcano Cauldron: cracked dark magma boulder glowing orange-gold
+                    pygame.draw.circle(canvas, (62, 48, 52), (ix, iy), 8)
+                    pygame.draw.line(canvas, MARIGOLD, (ix - 5, iy - 2), (ix + 4, iy + 2), 2)
+                    pygame.draw.line(canvas, YELLOW, (ix + 1, iy - 5), (ix - 2, iy + 5), 2)
+                    pygame.draw.circle(canvas, INK, (ix, iy), 8, 2)
+                elif p.kind == "artillery_2":
+                    # Rebel Cannon T2: red dynamite bundle with spark
+                    pygame.draw.rect(canvas, (188, 52, 44), (ix - 6, iy - 4, 12, 8), border_radius=2)
+                    pygame.draw.rect(canvas, INK, (ix - 6, iy - 4, 12, 8), 1, border_radius=2)
+                    pygame.draw.circle(canvas, YELLOW, (ix + 7, iy - 5), 3)
+                elif p.kind == "artillery_3":
+                    # Rebel Cannon T3: heavy brass-banded mortar shell
+                    pygame.draw.circle(canvas, (58, 54, 62), (ix, iy), 7)
+                    pygame.draw.line(canvas, GOLD_COL, (ix - 6, iy), (ix + 6, iy), 2)
+                    pygame.draw.circle(canvas, YELLOW, (ix + 5, iy - 6), 3)
+                    pygame.draw.circle(canvas, INK, (ix, iy), 7, 2)
                 else:
-                    pygame.draw.circle(canvas, MARIGOLD, (int(px), int(draw_y)), 6)
-                    pygame.draw.circle(canvas, YELLOW, (int(px), int(draw_y)), 3)
-                    pygame.draw.circle(canvas, INK, (int(px), int(draw_y)), 6, 2)
-            elif p.kind == "magic" or p.kind == "incense":
-                col = TEAL if p.kind == "incense" else PURPLE
-                pygame.draw.circle(canvas, col, (int(px), int(py)), 6)
-                pygame.draw.circle(canvas, TURQUOISE, (int(px), int(py)), 3)
-                pygame.draw.circle(canvas, INK, (int(px), int(py)), 6, 1)
+                    # Rebel Cannon T1: cast-iron black bomb with lit yellow fuse
+                    pygame.draw.circle(canvas, (54, 52, 58), (ix, iy), 6)
+                    pygame.draw.circle(canvas, (124, 122, 130), (ix - 2, iy - 2), 2)
+                    pygame.draw.circle(canvas, YELLOW, (ix + 5, iy - 5), 3)
+                    pygame.draw.circle(canvas, INK, (ix, iy), 6, 2)
+            elif p.kind == "catrina":
+                # Soul Guillotine: heavy purple-gold faceted diamond shard
+                pts = [
+                    (px + ca * 9, py + sa * 9),
+                    (px - sa * 5, py + ca * 5),
+                    (px - ca * 9, py - sa * 9),
+                    (px + sa * 5, py - ca * 5),
+                ]
+                pygame.draw.polygon(canvas, PURPLE, pts)
+                pygame.draw.polygon(canvas, GOLD_COL, pts, 2)
+                pygame.draw.circle(canvas, MAGENTA, (int(px), int(py)), 3)
+            elif p.kind == "incense":
+                # Spirit Prism: jagged turquoise-jade spirit crystal bolt
+                pts = [
+                    (px + ca * 9, py + sa * 9),
+                    (px - sa * 4.5, py + ca * 4.5),
+                    (px - ca * 7, py - sa * 7),
+                    (px + sa * 4.5, py - ca * 4.5),
+                ]
+                pygame.draw.polygon(canvas, (64, 212, 168), pts)
+                pygame.draw.polygon(canvas, INK, pts, 1)
+                pygame.draw.line(canvas, SUGAR_WHITE, (int(px - ca * 4), int(py - sa * 4)), (int(px + ca * 5), int(py + sa * 5)), 2)
+            elif p.kind.startswith("magic"):
+                # Incense Shrine T1 flame / T2 swirling incense / T3 flaming spirit skull orb
+                ix, iy = int(px), int(py)
+                if p.kind == "magic_3":
+                    pygame.draw.circle(canvas, MARIGOLD, (ix, iy), 8)
+                    pygame.draw.circle(canvas, YELLOW, (ix, iy), 6)
+                    pygame.draw.circle(canvas, SUGAR_WHITE, (ix, iy), 4)
+                    pygame.draw.circle(canvas, INK, (ix - 1, iy - 1), 1)
+                    pygame.draw.circle(canvas, INK, (ix + 2, iy - 1), 1)
+                elif p.kind == "magic_2":
+                    pygame.draw.circle(canvas, (238, 194, 114), (int(px - ca * 5), int(py - sa * 5)), 4)
+                    pygame.draw.circle(canvas, MARIGOLD, (ix, iy), 6)
+                    pygame.draw.circle(canvas, YELLOW, (ix, iy), 3)
+                    pygame.draw.circle(canvas, INK, (ix, iy), 6, 1)
+                else:
+                    pygame.draw.circle(canvas, MARIGOLD, (ix, iy), 6)
+                    pygame.draw.circle(canvas, YELLOW, (ix, iy), 3)
+                    pygame.draw.circle(canvas, SUGAR_WHITE, (ix, iy - 1), 1)
             elif p.kind == "papel":
-                pygame.draw.rect(canvas, MAGENTA, (int(px - 4), int(py - 4), 8, 8))
-                pygame.draw.rect(canvas, INK, (int(px - 4), int(py - 4), 8, 8), 1)
+                # Disc Spinner: spinning 4-blade colorful pinwheel disc
+                rot = self.anim_time * 16.0
+                for bi, bcol in enumerate((MAGENTA, TURQUOISE, YELLOW, TEAL)):
+                    ba = rot + bi * (math.pi * 0.5)
+                    bpts = [
+                        (px, py),
+                        (px + math.cos(ba) * 7.5, py + math.sin(ba) * 7.5),
+                        (px + math.cos(ba + 0.75) * 6.0, py + math.sin(ba + 0.75) * 6.0),
+                    ]
+                    pygame.draw.polygon(canvas, bcol, bpts)
+                pygame.draw.circle(canvas, INK, (int(px), int(py)), 7, 1)
+                pygame.draw.circle(canvas, SUGAR_WHITE, (int(px), int(py)), 2)
             elif p.kind == "mariachi":
-                pygame.draw.circle(canvas, TURQUOISE, (int(px), int(py)), 4)
-                pygame.draw.line(canvas, INK, (int(px + 3), int(py)), (int(px + 3), int(py - 8)), 2)
+                # Lantern Bolt: iron bolt tipped with blazing amber lantern flame
+                bx, by = px - ca * 11, py - sa * 11
+                pygame.draw.line(canvas, (56, 60, 74), (int(bx), int(by)), (int(px), int(py)), 3)
+                pygame.draw.circle(canvas, MARIGOLD, (int(px), int(py)), 5)
+                pygame.draw.circle(canvas, YELLOW, (int(px), int(py)), 3)
+                pygame.draw.circle(canvas, INK, (int(px), int(py)), 5, 1)
+            elif p.kind == "musketeers":
+                # Sniper Watch: gleaming brass rifle bullet with golden speed streaks
+                bx, by = px - ca * 13, py - sa * 13
+                pygame.draw.line(canvas, YELLOW, (int(bx), int(by)), (int(px - ca * 3), int(py - sa * 3)), 2)
+                pygame.draw.line(canvas, INK, (int(px - ca * 5), int(py - sa * 5)), (int(px + ca * 4), int(py + sa * 4)), 5)
+                pygame.draw.line(canvas, GOLD_COL, (int(px - ca * 4), int(py - sa * 4)), (int(px + ca * 3), int(py + sa * 3)), 3)
             else:
-                # Arrow / Musket tracer
-                ang = math.atan2(p.ty - p.y, p.tx - p.x)
-                bx = px - math.cos(ang) * 10
-                by = py - math.sin(ang) * 10
-                col = MARIGOLD if p.kind == "musketeers" else SUGAR_WHITE
+                # Bone Archer Watch: wooden shaft, orange fletching & bright bone tip
+                bx, by = px - ca * 12, py - sa * 12
                 pygame.draw.line(canvas, INK, (int(bx), int(by)), (int(px), int(py)), 4)
-                pygame.draw.line(canvas, col, (int(bx), int(by)), (int(px), int(py)), 2)
+                pygame.draw.line(canvas, (150, 96, 54), (int(bx), int(by)), (int(px - ca * 3), int(py - sa * 3)), 2)
+                pygame.draw.circle(canvas, MARIGOLD, (int(bx), int(by)), 2)
+                pygame.draw.circle(canvas, SUGAR_WHITE, (int(px), int(py)), 2)
 
-        # Chain lightning / bell shockwaves
+        # Chain lightning / Helio solar beams / Tolling shockwaves
         for c in self.chains:
             if len(c.pts) >= 2:
-                pygame.draw.lines(canvas, INK, False, c.pts, 5)
-                pygame.draw.lines(canvas, c.col, False, c.pts, 3)
+                if c.col == YELLOW:
+                    pygame.draw.lines(canvas, MARIGOLD, False, c.pts, 6)
+                    pygame.draw.lines(canvas, YELLOW, False, c.pts, 4)
+                    pygame.draw.lines(canvas, SUGAR_WHITE, False, c.pts, 2)
+                else:
+                    pygame.draw.lines(canvas, INK, False, c.pts, 5)
+                    pygame.draw.lines(canvas, c.col, False, c.pts, 3)
 
         # Particles
         for pt in self.particles:

@@ -483,7 +483,7 @@ class Battle:
         rx, ry = t.rally
 
         if t.ttype == "barracks":
-            kind = t.spec if t.spec else "cantina"
+            kind = t.spec if t.spec else f"cantina_{t.tier}"
             count = int(cfg["count"])
             hp = float(cfg["hp"])
             pm = self._pad_mult(t.spot_idx)
@@ -1559,25 +1559,31 @@ class Battle:
                     slow += sk1["slow_bonus"][t.skill_ranks[1] - 1]
                     dur += sk1["dur_bonus"][t.skill_ranks[1] - 1]
                 caltrop_cfg = {"radius": float(cfg["caltrop_radius"]), "dur": dur, "slow": slow, "dps": float(cfg["caltrop_dps"])}
+            art_kind = "pinata" if t.spec == "pinata" else ("castillo" if t.spec == "castillo" else f"artillery_{t.tier}")
             self.projectiles.append(ProjectileState(
-                uid=self._uid(), kind="pinata" if t.spec == "pinata" else "artillery",
+                uid=self._uid(), kind=art_kind,
                 x=t.x, y=t.y - 0.35, sx=t.x, sy=t.y - 0.35,
                 tx=tx, ty=ty, target_id=None, speed=0.0,
                 dmg=self.rng.uniform(dmg_lo, dmg_hi), damage_type="phys",
                 splash=float(cfg["splash"]), is_ballistic=True, flight_time=0.90,
                 spawn_caltrops=caltrop_cfg,
             ))
-            self._emit("shoot", "artillery", (t.x, t.y))
+            self._emit("shoot", art_kind, (t.x, t.y))
             return
 
-        # Standard Archer / Musketeer / Mariachi / Mage homing bolts
+        # Standard Archer / Sniper / Lantern / Mage / Spirit / Guillotine homing bolts
         dmg = self.rng.uniform(dmg_lo, dmg_hi)
         if t.ttype == "archer":
             speed = 9.0
             pkind = t.spec if t.spec in ("musketeers", "mariachi") else "arrow"
         else:
             speed = 7.0
-            pkind = "incense" if t.spec == "copal" else "magic"
+            if t.spec == "copal":
+                pkind = "incense"
+            elif t.spec == "catrina":
+                pkind = "catrina"
+            else:
+                pkind = f"magic_{t.tier}"
 
         p_dps, p_dur = 0.0, 0.0
         if t.spec == "mariachi" and t.skill_ranks[0] > 0:

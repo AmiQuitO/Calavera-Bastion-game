@@ -872,109 +872,156 @@ def svg_boss_charro_negro_foot(seed: int = 0) -> str:
 # SOLDIERS & SUMMONS (48x48)
 # ===========================================================================
 
-def svg_soldier_cantina(seed: int = 0) -> str:
+def svg_soldier_cantina_1(seed: int = 0) -> str:
+    """R1C4: Pilgrim T1 — skeleton in rust-red poncho wielding wooden club."""
     f = seed % 2
     rng = random.Random(2801 + f)
     bob = -0.7 if f else 0.7
-    parts = [_ground_shadow(24, 42, 11, 3.5, rng)]
-    # Legs & boots
-    parts.append(sketch_line(20, 32, 19, 41, rng, stroke=INK_HEX, stroke_w=2.6, wobble=0.25))
-    parts.append(sketch_line(28, 32, 29, 41, rng, stroke=INK_HEX, stroke_w=2.6, wobble=0.25))
-    # Poncho / vest
-    body = wobbly_poly_pts([(16, 33 + bob), (32, 33 + bob), (30, 21 + bob), (18, 21 + bob)], rng, 2, 0.45)
-    parts.append(sketch_shape(body, rng, fill=MARIGOLD_HEX, stroke=INK_HEX, stroke_w=2.0))
-    parts.append(sketch_line(17, 29 + bob, 31, 29 + bob, rng, stroke=MAGENTA_HEX, stroke_w=2.2, wobble=0.25))
-    # Machete held high on right
-    blade = wobbly_poly_pts([(32, 27 + bob), (41, 13 + bob), (43, 17 + bob), (35, 29 + bob)], rng, 2, 0.3)
-    parts.append(sketch_shape(blade, rng, fill="#dce6ed", stroke=INK_HEX, stroke_w=1.8, double_ink=False))
-    parts.append(sketch_line(31, 29 + bob, 35, 27 + bob, rng, stroke="#7a4826", stroke_w=2.4, wobble=0.2))
-    # Calaca head & straw sombrero
-    parts.append(sketch_calavera_skull(24, 15 + bob, 0.72, rng, SUGAR_WHITE_HEX, TEAL_HEX))
-    brim = wobbly_ellipse_pts(24, 10 + bob, 11.5, 3.2, rng, 14, 0.45)
-    crown = wobbly_poly_pts([(19, 10 + bob), (29, 10 + bob), (27, 4 + bob), (21, 4 + bob)], rng, 2, 0.3)
-    parts.append(sketch_shape(brim, rng, fill="#e8c266", stroke=INK_HEX, stroke_w=1.7, double_ink=False))
-    parts.append(sketch_shape(crown, rng, fill="#d9ad4e", stroke=INK_HEX, stroke_w=1.6, double_ink=False))
+    parts = [_ground_shadow(24, 42, 10, 3.3, rng)]
+    # Skeletal legs
+    parts.append(sketch_line(20, 31, 19, 41, rng, stroke=SUGAR_WHITE_HEX, stroke_w=3.2, wobble=0.2))
+    parts.append(sketch_line(28, 31, 29, 41, rng, stroke=SUGAR_WHITE_HEX, stroke_w=3.2, wobble=0.2))
+    parts.append(sketch_line(20, 31, 19, 41, rng, stroke=INK_HEX, stroke_w=1.4, wobble=0.2))
+    parts.append(sketch_line(28, 31, 29, 41, rng, stroke=INK_HEX, stroke_w=1.4, wobble=0.2))
+    # Rust-red poncho
+    poncho = wobbly_poly_pts([(15, 33 + bob), (24, 36 + bob), (33, 33 + bob), (30, 21 + bob), (18, 21 + bob)], rng, 2, 0.4)
+    parts.append(sketch_shape(poncho, rng, fill="#C85A32", stroke=INK_HEX, stroke_w=1.9))
+    parts.append(sketch_line(17, 30 + bob, 31, 30 + bob, rng, stroke="#E8B872", stroke_w=1.8, wobble=0.2))
+    # Wooden club held on right
+    club = wobbly_poly_pts([(33, 28 + bob), (40, 15 + bob), (43, 18 + bob), (35, 30 + bob)], rng, 2, 0.35)
+    parts.append(sketch_shape(club, rng, fill="#8C5832", stroke=INK_HEX, stroke_w=1.8, double_ink=False))
+    # Clean calaca skull
+    parts.append(sketch_calavera_skull(24, 14.5 + bob, 0.80, rng, SUGAR_WHITE_HEX, "#C85A32"))
     return wrap_svg("\n".join(parts), 48, 48)
 
 
+def svg_soldier_cantina_2(seed: int = 0) -> str:
+    """R1C5: Pilgrim T2 — skeleton in straw hat & striped poncho wielding spiked wooden club."""
+    f = seed % 2
+    rng = random.Random(2812 + f)
+    bob = -0.7 if f else 0.7
+    parts = [_ground_shadow(24, 42, 11, 3.5, rng)]
+    parts.append(sketch_shape(wobbly_rect_pts(18, 32, 4.5, 9, rng, 0.25), rng, fill="#6E4730", stroke=INK_HEX, stroke_w=1.5, double_ink=False))
+    parts.append(sketch_shape(wobbly_rect_pts(25.5, 32, 4.5, 9, rng, 0.25), rng, fill="#6E4730", stroke=INK_HEX, stroke_w=1.5, double_ink=False))
+    poncho = wobbly_poly_pts([(15, 33 + bob), (24, 36 + bob), (33, 33 + bob), (30, 21 + bob), (18, 21 + bob)], rng, 2, 0.4)
+    parts.append(sketch_shape(poncho, rng, fill="#9E6F46", stroke=INK_HEX, stroke_w=1.9))
+    parts.append(sketch_line(16.5, 27 + bob, 31.5, 27 + bob, rng, stroke="#C85A32", stroke_w=2.4, wobble=0.2))
+    parts.append(sketch_line(17, 31 + bob, 31, 31 + bob, rng, stroke="#E8C674", stroke_w=2.0, wobble=0.2))
+    # Spiked wooden macuahuitl club
+    club = wobbly_poly_pts([(32, 28 + bob), (41, 13 + bob), (44, 17 + bob), (35, 30 + bob)], rng, 2, 0.35)
+    parts.append(sketch_shape(club, rng, fill="#7A4C2A", stroke=INK_HEX, stroke_w=1.7, double_ink=False))
+    for sx, sy in ((38, 15), (41, 18), (36, 20), (39, 23)):
+        parts.append(f'<circle cx="{sx}" cy="{sy + bob:.1f}" r="1.4" fill="#3B3538"/>')
+    parts.append(sketch_calavera_skull(24, 15 + bob, 0.72, rng, SUGAR_WHITE_HEX, MARIGOLD_HEX))
+    brim = wobbly_ellipse_pts(24, 10 + bob, 12.0, 3.2, rng, 14, 0.4)
+    crown = wobbly_poly_pts([(18.5, 10 + bob), (29.5, 10 + bob), (27.5, 4 + bob), (20.5, 4 + bob)], rng, 2, 0.3)
+    parts.append(sketch_shape(brim, rng, fill="#DFB658", stroke=INK_HEX, stroke_w=1.7, double_ink=False))
+    parts.append(sketch_shape(crown, rng, fill="#C99E42", stroke=INK_HEX, stroke_w=1.6, double_ink=False))
+    return wrap_svg("\n".join(parts), 48, 48)
+
+
+def svg_soldier_cantina_3(seed: int = 0) -> str:
+    """R1C6: Pilgrim T3 — armored skeleton with ochre bandana, round shield & spear."""
+    f = seed % 2
+    rng = random.Random(2813 + f)
+    bob = -0.6 if f else 0.6
+    parts = [_ground_shadow(24, 42, 12, 3.6, rng)]
+    # Armored greaves & breastplate
+    parts.append(sketch_shape(wobbly_rect_pts(18, 31, 4.5, 10, rng, 0.25), rng, fill="#7A8288", stroke=INK_HEX, stroke_w=1.6, double_ink=False))
+    parts.append(sketch_shape(wobbly_rect_pts(25.5, 31, 4.5, 10, rng, 0.25), rng, fill="#7A8288", stroke=INK_HEX, stroke_w=1.6, double_ink=False))
+    armor = wobbly_poly_pts([(17, 32 + bob), (31, 32 + bob), (30, 20 + bob), (18, 20 + bob)], rng, 2, 0.35)
+    parts.append(sketch_shape(armor, rng, fill="#8A9298", stroke=INK_HEX, stroke_w=1.9))
+    # Round wooden/iron shield on left
+    sh = wobbly_ellipse_pts(12.5, 27 + bob, 7.2, 7.8, rng, 14, 0.35)
+    parts.append(sketch_shape(sh, rng, fill="#8C5B38", stroke="#A6AEB5", stroke_w=2.0, double_ink=False))
+    parts.append(sketch_shape(sh, rng, fill=None, stroke=INK_HEX, stroke_w=1.4, double_ink=False))
+    parts.append(f'<circle cx="12.5" cy="{27 + bob:.1f}" r="2.2" fill="{YELLOW_HEX}" stroke="{INK_HEX}" stroke-width="1.0"/>')
+    # Tall iron-tipped spear on right
+    parts.append(sketch_line(37, 41, 38, 11 + bob, rng, stroke="#7A4C2A", stroke_w=2.3, wobble=0.25))
+    tip = wobbly_poly_pts([(35.5, 12 + bob), (38, 4 + bob), (40.5, 12 + bob)], rng, 1, 0.2)
+    parts.append(sketch_shape(tip, rng, fill="#CFD8DF", stroke=INK_HEX, stroke_w=1.4, double_ink=False))
+    # Skull + ochre headband with trailing knot
+    parts.append(sketch_calavera_skull(24, 14.5 + bob, 0.74, rng, SUGAR_WHITE_HEX, MARIGOLD_HEX))
+    parts.append(sketch_line(17, 10.5 + bob, 31, 10.5 + bob, rng, stroke="#D4A042", stroke_w=3.0, wobble=0.25))
+    parts.append(sketch_line(17, 11 + bob, 11, 14 + bob, rng, stroke="#D4A042", stroke_w=2.2, wobble=0.25))
+    return wrap_svg("\n".join(parts), 48, 48)
+
+
+svg_soldier_cantina = svg_soldier_cantina_1
+
+
 def svg_soldier_luchador(seed: int = 0) -> str:
+    """R3C6: Jaguar Lodge — Aztec feathered jaguar skeleton warrior with cape & spear."""
     f = seed % 2
     rng = random.Random(2802 + f)
-    flex = -1.2 if f else 0.8
+    bob = -0.8 if f else 0.7
     parts = [_ground_shadow(24, 42, 12, 3.8, rng)]
-    # Boots & trunks
-    parts.append(sketch_shape(wobbly_rect_pts(17, 32, 5, 9, rng, 0.3), rng, fill=TURQUOISE_HEX, stroke=INK_HEX, stroke_w=1.7, double_ink=False))
-    parts.append(sketch_shape(wobbly_rect_pts(26, 32, 5, 9, rng, 0.3), rng, fill=TURQUOISE_HEX, stroke=INK_HEX, stroke_w=1.7, double_ink=False))
-    trunks = wobbly_rect_pts(16, 28, 16, 6, rng, 0.35)
-    parts.append(sketch_shape(trunks, rng, fill=MAGENTA_HEX, stroke=INK_HEX, stroke_w=1.8, double_ink=False))
-    # Muscular skeletal chest + flexed arms
-    chest = wobbly_poly_pts([(14, 29), (34, 29), (36, 18), (12, 18)], rng, 2, 0.45)
-    parts.append(sketch_shape(chest, rng, fill=SUGAR_WHITE_HEX, stroke=INK_HEX, stroke_w=2.0))
-    parts.append(sketch_shape(wobbly_poly_pts([(12, 22), (6, 18 + flex), (8, 12 + flex), (12, 16 + flex)], rng, 2, 0.35), rng, fill=SUGAR_WHITE_HEX, stroke=INK_HEX, stroke_w=1.8, double_ink=False))
-    parts.append(sketch_shape(wobbly_poly_pts([(36, 22), (42, 18 + flex), (40, 12 + flex), (36, 16 + flex)], rng, 2, 0.35), rng, fill=SUGAR_WHITE_HEX, stroke=INK_HEX, stroke_w=1.8, double_ink=False))
-    # Championship belt
-    parts.append(sketch_shape(wobbly_rect_pts(16, 26, 16, 3.5, rng, 0.25), rng, fill=YELLOW_HEX, stroke=INK_HEX, stroke_w=1.3, double_ink=False))
-    # Vivid magenta/turquoise luchador mask
-    mask = wobbly_ellipse_pts(24, 12.5, 6.8, 6.5, rng, 14, 0.45)
-    parts.append(sketch_shape(mask, rng, fill=MAGENTA_HEX, stroke=INK_HEX, stroke_w=2.0))
-    stripe = wobbly_poly_pts([(21, 6.5), (27, 6.5), (25.5, 16), (22.5, 16)], rng, 1, 0.2)
-    parts.append(sketch_shape(stripe, rng, fill=TURQUOISE_HEX, stroke=INK_HEX, stroke_w=1.2, double_ink=False))
-    parts.append(sketch_eyes(24, 12.5, 5.4, 1.8, rng, angry=True, glow=YELLOW_HEX))
+    # Flowing golden-ochre warrior cape behind
+    cape = wobbly_poly_pts([(15, 22 + bob), (35, 22 + bob), (41, 39 + bob), (27, 36 + bob)], rng, 2, 0.4)
+    parts.append(sketch_shape(cape, rng, fill="#D9A84E", stroke=INK_HEX, stroke_w=1.6, double_ink=False))
+    # Turquoise-trimmed warrior kilt & legs
+    parts.append(sketch_line(20, 32, 19, 41, rng, stroke=SUGAR_WHITE_HEX, stroke_w=3.0, wobble=0.2))
+    parts.append(sketch_line(28, 32, 29, 41, rng, stroke=SUGAR_WHITE_HEX, stroke_w=3.0, wobble=0.2))
+    kilt = wobbly_poly_pts([(17, 34 + bob), (31, 34 + bob), (30, 21 + bob), (18, 21 + bob)], rng, 2, 0.35)
+    parts.append(sketch_shape(kilt, rng, fill=TEAL_HEX, stroke=INK_HEX, stroke_w=1.8))
+    parts.append(sketch_shape(wobbly_rect_pts(18, 25 + bob, 12, 3.5, rng, 0.2), rng, fill=YELLOW_HEX, stroke=INK_HEX, stroke_w=1.2, double_ink=False))
+    # Tall Aztec ceremonial spear on left
+    parts.append(sketch_line(11, 41, 10, 12 + bob, rng, stroke="#7A4C2A", stroke_w=2.4, wobble=0.25))
+    tip = wobbly_poly_pts([(7.5, 13 + bob), (10, 4 + bob), (12.5, 13 + bob)], rng, 1, 0.2)
+    parts.append(sketch_shape(tip, rng, fill="#638088", stroke=INK_HEX, stroke_w=1.4, double_ink=False))
+    # Turquoise feather headdress + golden jaguar helm framing skull
+    for ang, col in ((-0.55, TEAL_HEX), (-0.2, TURQUOISE_HEX), (0.2, TURQUOISE_HEX), (0.55, TEAL_HEX)):
+        parts.append(sketch_line(24, 12 + bob, 24 + math.sin(ang) * 13, 12 + bob - math.cos(ang) * 11, rng, stroke=col, stroke_w=3.4, wobble=0.25))
+    helm = wobbly_ellipse_pts(24, 15 + bob, 7.6, 6.4, rng, 12, 0.35)
+    parts.append(sketch_shape(helm, rng, fill="#DFAD42", stroke=INK_HEX, stroke_w=1.8, double_ink=False))
+    parts.append(sketch_calavera_skull(24, 16 + bob, 0.62, rng, SUGAR_WHITE_HEX, TEAL_HEX))
     return wrap_svg("\n".join(parts), 48, 48)
 
 
 def svg_soldier_charro(seed: int = 0) -> str:
+    """R3C2: Lasso Corral — skeleton vaquero in ochre bandana & vest spinning golden lasso."""
     f = seed % 2
     rng = random.Random(2803 + f)
-    spin = 1.5 if f else -1.5
+    spin = 1.6 if f else -1.6
     parts = [_ground_shadow(24, 42, 11, 3.5, rng)]
-    # Silver-black charro trousers & jacket
-    parts.append(sketch_shape(wobbly_rect_pts(18, 30, 5, 11, rng, 0.3), rng, fill="#221e29", stroke=INK_HEX, stroke_w=1.7, double_ink=False))
-    parts.append(sketch_shape(wobbly_rect_pts(25, 30, 5, 11, rng, 0.3), rng, fill="#221e29", stroke=INK_HEX, stroke_w=1.7, double_ink=False))
-    jacket = wobbly_poly_pts([(16, 30), (32, 30), (30, 20), (18, 20)], rng, 2, 0.4)
-    parts.append(sketch_shape(jacket, rng, fill="#2b2633", stroke=INK_HEX, stroke_w=1.9))
-    for cy in (23, 27):
-        parts.append(f'<circle cx="24" cy="{cy}" r="1.4" fill="#e6edf5"/>')
-    # Coiled rope lasso spun on right
-    lasso = wobbly_ellipse_pts(37 + spin * 0.4, 19, 5.8, 4.5, rng, 14, 0.5)
-    parts.append(sketch_shape(lasso, rng, fill=None, stroke="#d9b268", stroke_w=2.0, double_ink=False))
-    parts.append(sketch_line(30, 24, 34, 22, rng, stroke="#d9b268", stroke_w=1.8, wobble=0.3))
-    # Skull + silver-trimmed black charro sombrero
-    parts.append(sketch_calavera_skull(24, 15, 0.68, rng, SUGAR_WHITE_HEX, MARIGOLD_HEX))
-    brim = wobbly_ellipse_pts(24, 10, 11, 3.0, rng, 14, 0.4)
-    crown = wobbly_poly_pts([(19.5, 10), (28.5, 10), (27, 4.5), (21, 4.5)], rng, 2, 0.3)
-    parts.append(sketch_shape(brim, rng, fill="#1f1b24", stroke="#e6edf5", stroke_w=1.5, double_ink=False))
-    parts.append(sketch_shape(crown, rng, fill="#1f1b24", stroke=INK_HEX, stroke_w=1.5, double_ink=False))
+    parts.append(sketch_shape(wobbly_rect_pts(17.5, 30, 5, 11, rng, 0.3), rng, fill="#6B442A", stroke=INK_HEX, stroke_w=1.6, double_ink=False))
+    parts.append(sketch_shape(wobbly_rect_pts(25.5, 30, 5, 11, rng, 0.3), rng, fill="#6B442A", stroke=INK_HEX, stroke_w=1.6, double_ink=False))
+    vest = wobbly_poly_pts([(16, 30), (32, 30), (30, 20), (18, 20)], rng, 2, 0.4)
+    parts.append(sketch_shape(vest, rng, fill="#8F5A34", stroke=INK_HEX, stroke_w=1.8))
+    parts.append(sketch_shape(wobbly_rect_pts(21, 21, 6, 9, rng, 0.2), rng, fill=SUGAR_WHITE_HEX, stroke=INK_HEX, stroke_w=1.1, double_ink=False))
+    # Spare coil on left hip + spinning lasso overhead right
+    parts.append(f'<ellipse cx="14" cy="29" rx="4.0" ry="4.5" fill="none" stroke="#E0B660" stroke-width="2.1"/>')
+    lasso = wobbly_ellipse_pts(37 + spin * 0.35, 13, 7.2, 4.6, rng, 14, 0.45)
+    parts.append(sketch_shape(lasso, rng, fill=None, stroke="#E0B660", stroke_w=2.4, double_ink=False))
+    parts.append(sketch_line(31, 22, 36, 17, rng, stroke="#E0B660", stroke_w=2.0, wobble=0.25))
+    # Skull + ochre vaquero headband
+    parts.append(sketch_calavera_skull(24, 15, 0.72, rng, SUGAR_WHITE_HEX, MARIGOLD_HEX))
+    parts.append(sketch_line(17, 11, 31, 11, rng, stroke="#C98A3E", stroke_w=3.2, wobble=0.25))
+    parts.append(sketch_line(17, 11.5, 11, 15, rng, stroke="#C98A3E", stroke_w=2.2, wobble=0.25))
     return wrap_svg("\n".join(parts), 48, 48)
 
 
 def svg_soldier_xolo(seed: int = 0) -> str:
+    """R4C3: Tidewarden Dock — agile skeleton sailor in dark vest wielding wooden harpoon spear."""
     f = seed % 2
     rng = random.Random(2804 + f)
-    stride = 2.0 if f else -2.0
-    parts = [_ground_shadow(24, 41, 14, 3.8, rng)]
-    # Curved hairless tail
-    tail = wobbly_poly_pts([(12, 26), (6, 19 - stride * 0.4), (9, 25), (14, 28)], rng, 2, 0.4)
-    parts.append(sketch_shape(tail, rng, fill="#382d3b", stroke=INK_HEX, stroke_w=1.8, double_ink=False))
-    # Trotting legs
-    for lx, dx in ((15, -stride), (20, stride), (27, -stride), (31, stride)):
-        parts.append(sketch_line(lx, 30, lx + dx, 40, rng, stroke="#382d3b", stroke_w=2.8, wobble=0.3))
-        parts.append(sketch_line(lx, 30, lx + dx, 40, rng, stroke=INK_HEX, stroke_w=1.4, wobble=0.25))
-    # Sleek dark Xolo body with bright glowing marigold spirit stripes
-    body = wobbly_ellipse_pts(22, 26, 10.5, 6.2, rng, 16, 0.55)
-    parts.append(sketch_shape(body, rng, fill="#3d3042", stroke=INK_HEX, stroke_w=2.0))
-    for sx in (17, 22, 27):
-        parts.append(sketch_line(sx, 21.5, sx - 1, 30.5, rng, stroke=MARIGOLD_HEX, stroke_w=2.0, wobble=0.3))
-    # Big bat-like Xolo ears & snout
-    ear1 = wobbly_poly_pts([(28, 15), (27, 6), (32, 13)], rng, 2, 0.3)
-    ear2 = wobbly_poly_pts([(33, 15), (36, 6), (37, 14)], rng, 2, 0.3)
-    parts.append(sketch_shape(ear1, rng, fill="#3d3042", stroke=INK_HEX, stroke_w=1.7, double_ink=False))
-    parts.append(sketch_shape(ear2, rng, fill="#3d3042", stroke=INK_HEX, stroke_w=1.7, double_ink=False))
-    head = wobbly_poly_pts([(27, 15), (36, 13), (43, 18), (41, 22), (31, 23)], rng, 2, 0.4)
-    parts.append(sketch_shape(head, rng, fill="#47384d", stroke=INK_HEX, stroke_w=1.9))
-    # Mohawk tuft & glowing marigold eyes
-    parts.append(sketch_line(31, 13, 33, 9, rng, stroke=MARIGOLD_HEX, stroke_w=2.2, wobble=0.2))
-    parts.append(f'<circle cx="35.5" cy="17" r="1.8" fill="{YELLOW_HEX}" stroke="{INK_HEX}" stroke-width="0.9"/>')
+    bob = -0.6 if f else 0.7
+    parts = [_ground_shadow(24, 42, 11, 3.4, rng, "#2A6B78")]
+    # Skeletal legs in water-splashed stance
+    parts.append(sketch_line(20, 31, 17, 41, rng, stroke=SUGAR_WHITE_HEX, stroke_w=3.0, wobble=0.2))
+    parts.append(sketch_line(27, 31, 30, 41, rng, stroke=SUGAR_WHITE_HEX, stroke_w=3.0, wobble=0.2))
+    parts.append(sketch_line(20, 31, 17, 41, rng, stroke=INK_HEX, stroke_w=1.3, wobble=0.2))
+    parts.append(sketch_line(27, 31, 30, 41, rng, stroke=INK_HEX, stroke_w=1.3, wobble=0.2))
+    # Sleeveless sailor vest & shorts
+    vest = wobbly_poly_pts([(17, 31 + bob), (30, 31 + bob), (29, 20 + bob), (18, 20 + bob)], rng, 2, 0.35)
+    parts.append(sketch_shape(vest, rng, fill="#455661", stroke=INK_HEX, stroke_w=1.8))
+    parts.append(sketch_line(18, 29 + bob, 29, 29 + bob, rng, stroke=TURQUOISE_HEX, stroke_w=2.2, wobble=0.2))
+    # Diagonal wooden harpoon spear held across body
+    parts.append(sketch_line(11, 35 + bob, 39, 17 + bob, rng, stroke="#6B4C38", stroke_w=2.5, wobble=0.25))
+    tip = wobbly_poly_pts([(36, 16 + bob), (45, 13 + bob), (40, 21 + bob)], rng, 1, 0.25)
+    parts.append(sketch_shape(tip, rng, fill="#8FC8D6", stroke=INK_HEX, stroke_w=1.5, double_ink=False))
+    # Clean calaca skull + subtle turquoise kerchief
+    parts.append(sketch_calavera_skull(23.5, 14 + bob, 0.78, rng, SUGAR_WHITE_HEX, TURQUOISE_HEX))
     return wrap_svg("\n".join(parts), 48, 48)
 
 
@@ -1089,7 +1136,10 @@ ENEMY_ART_FNS: dict[str, Callable[[int], str]] = {
     "boss_charro_negro_foot": svg_boss_charro_negro_foot,
 
     # Soldiers & Summons
-    "soldier_cantina": svg_soldier_cantina,
+    "soldier_cantina": svg_soldier_cantina_1,
+    "soldier_cantina_1": svg_soldier_cantina_1,
+    "soldier_cantina_2": svg_soldier_cantina_2,
+    "soldier_cantina_3": svg_soldier_cantina_3,
     "soldier_luchador": svg_soldier_luchador,
     "soldier_charro": svg_soldier_charro,
     "soldier_xolo": svg_soldier_xolo,

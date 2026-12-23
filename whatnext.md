@@ -36,15 +36,12 @@ W płatnym planie **Google AI Pro** wszystkie modele korzystają ze **wspólnej 
 
 ## 2. Główny Plan Rozwoju — Nowy Rozdział *Calavera Bastion*
 
-### Etap 1: Całkowita aktualizacja wież, pocisków i jednostek *(TERAZ — oczekuje na wzory i opisy)*
-- Odbiór grafik referencyjnych oraz opisów nowych wież, ich pocisków i jednostek od użytkownika.
-- Rozpisanie planu implementacji przed edycją kodu.
-- Przeprojektowanie generatorów SVG wież (`T1–T3` + specjalizacje), jednostek oraz dopasowanych ikonek menu radialnego (`art_towers.py`, `art_world.py`).
-- Wdrożenie nowych wyglądów pocisków, animacji lotu i efektów trafień (`render.py`).
-- Aktualizacja nazw, opisów i parametrów w `data_towers.py` oraz `Ofrenda Codex` (`scenes.py`) na bazie istniejących mechanik.
-- Wyodrębnienie wszystkich **zupełnie nowych mechanik** do Sekcji 3 poniżej na dedykowany etap implementacji w `sim.py`.
+### Etap 1: Całkowita aktualizacja wież, pocisków i jednostek — [DONE]
+- Odbiór grafik referencyjnych (24 wieże izometryczne + pociski/jednostki) oraz specyfikacji v2.
+- Przeprojektowanie wszystkich 24 wież SVG (`art_towers.py`) z dodaną obsługą szkieletów, 6 jednostek blokerów (`art_enemies.py`), 20 ikonek radialnych (`art_world.py`), pocisków i efektów trafień (`render.py`) oraz nazw/opisów (`data_towers.py`, `progress.py`).
+- Wszystkie zupełnie nowe mechaniki v2 zapisane czysto w Sekcji 3 poniżej na etap przebudowy `sim.py`.
 
-### Etap 2: Nowe grafiki ekranu głównego i mapy świata
+### Etap 2: Nowe grafiki ekranu głównego i mapy świata *(NASTĘPNY)*
 - Nowa ilustrowana oprawa ekranu tytułowego (*TitleScene*) dopasowana do odświeżonego stylu artystycznego **Calavera Bastion**.
 - Nowa oprawa wizualna mapy kampanii (*MapScene*) zaprojektowana od zera pod **5 zróżnicowanych biomów**.
 
@@ -65,9 +62,32 @@ W płatnym planie **Google AI Pro** wszystkie modele korzystają ze **wspólnej 
 
 ## 3. Kolejka Nowych Mechanik do Wdrożenia Później (Backlog z Opisów Wież / Biomów)
 
-*(Tutaj dopisujemy wszystkie zupełnie nowe mechaniki wynikające z przesyłanych opisów wież, pocisków, jednostek, hazardów i wrogów, zanim zaczniemy przebudowywać `sim.py`.)*
+*(Zupełnie nowe mechaniki wyodrębnione z projektu „Nowe Wieże v2” — zapisane tutaj zamiast natychmiastowej implementacji w `sim.py`, do wdrożenia w dedykowanym etapie przebudowy symulacji.)*
 
-- *(Oczekuje na pierwszą paczkę opisów wież i jednostek od użytkownika.)*
+### 3A. Globalne limity kumulacji (Anti-OP w `sim.py`)
+1. **Limit redukcji pancerza i MR:** łączna redukcja pancerza fizycznego lub odporności magicznej na jednym celu maks. **40%**.
+2. **System podatności (`vuln_mult`, `vuln_timer`):** łączny mnożnik zwiększonych obrażeń na jednym celu maks. **×1,35** (wykorzystywany przez *Znak Łowcy* +15% fiz. i *Świetlisty Ślad* +15% all).
+3. **Diminishing Returns na ogłuszenie (Stun DR):** każde kolejne ogłuszenie w oknie `6s` trwa o `50%` krócej; po 3. ogłuszeniu cel zyskuje `3s` pełnej odporności.
+4. **Kolejność liczenia obrażeń:** bonusy mapowe (np. przyszły *Ołtarz Krwawej Wagi* `2× DMG`) naliczane po limitach podatności.
+
+### 3B. Nowe mechaniki wież i specjalizacji (v2)
+5. **Ciągła wiązka narastająca (*Soczewka Słońca / Helio Spire*):** promień magiczny na jednym celu zwiększa obrażenia w ciągu `3,0s` (`2,2s` z S1) do maks. `×1,8` i resetuje się po zmianie celu; co `10s` puls odsłaniający ukrytych/podkopanych wokół podstawy (S2).
+6. **Inteligentny priorytet i przerywanie stanów (*Wieża Sokołów*):** priorytet `latające -> najszybsze -> niskie HP`, rozrywanie lekkich osłon i przerywanie stanów specjalnych wroga (podkopanie, rzucanie tarcz, regeneracja, bęben — S1) + *Znak Łowcy* (+15% fiz. na `4s`, S2).
+7. **Redukcja MR i oczyszczanie buffów/tarcz (*Latarnia Duchów*, *Kocioł Dynamitowy*):** status `mr_shred` (`-15% MR` na `3s`), zdejmowanie losowych buffów/tarcz z maks. 3 celów co `9s` (*Oczyszczenie*) oraz skracanie aur prędkości/leczenia (*Rozbłysk Prochu*).
+8. **Nowe mechaniki blokerów:**
+   - *Strażnica Tarczowników:* negacja pierwszej szarży/odepchnięcia + unieruchomienie tarczą `1,5s` co `8s` (S1); `-40%` obrażeń od trucizn/DoT i lepsza przeżywalność w wodzie (S2).
+   - *Krąg Łowców:* 2 silnych wojowników, ignorowanie `30%` pancerza + krwawienie wręcz (S1), leczenie `20%` brakującego HP za każde zabójstwo (S2).
+   - *Przystań Włóczników:* rzut harpunem z krótkiego dystansu przed zwarciem, przyciągnięcie/zatrzymanie `1,5s` + **blokada regeneracji HP na `3s`** (S1), odporność na wodę/błoto i `+15%` pancerza przy wodzie/strefach spowolnienia (S2).
+9. **Zdejmowanie uników, obrażenia mieszane i interakcja z *Zniczami Veladora* (*Bateria Iglic*):** zdejmowanie uniku z mroku/zwinności na `3s`, mieszane obrażenia fiz.+mag., magiczne podpalenie DoT `3s` (S1), pasywna aura światła zwalniająca wygasanie pobliskich *Zniczy Veladora* o `40%` i odkrywająca ukrytych (S2).
+10. **Licznik co N-tego strzału:**
+    - *Armata Powstańcza:* co 3. strzał spowolnienie `30%` (`2s`) + stun `0,6s` podlegający DR (S2) + strefa krwawiących odłamków (`3s`) ze szczerbieniem pancerza `-20%` (S1).
+    - *Kocioł Dynamitowy:* kołowa fala uderzeniowa wokół wieży trafiająca także cele latające; co 3. wybuch slow `25%` (`2,5s`, S1).
+    - *Wagonowy Moździerz:* co 2. strzał odrzut o `1` kafelek + przerwanie ładowanych akcji (S1), mniejsza kara na zalanych padach (`-10%` zamiast `-25%`), zdjęcie eteryczności + `+15%` podatności (S2).
+    - *Wiatrak Ostrzy:* fizyczne rykoszety dysku na 1–2 dodatkowe cele (`70%` / `45%` DMG, S1) + co 6. strzał wachlarz spowalniający `20%` na `2s` (S2).
+11. **Egzekucja progowa + zwrot CD i uciszenie aur (*Ołtarz Egzekucji*):**
+    - S1 *Wyrok:* co `12s` natychmiastowe zabicie zwykłego wroga poniżej `30%` HP (lub wysoki cios w bossa/mini-bossa) + skrócenie CD o `4s` przy udanej egzekucji.
+    - S2 *Cisza Aury:* co `14s` pieczęć wyłączająca aury leczenia i prędkości u elit/wsparcia na `4s`.
+12. **Harmonogram odblokowań na 30 poziomów (5 biomów, L1–L30):** rozciągnięcie odblokowań specjalizacji na L4–L28 i natychmiastowy pełny dostęp do ulepszeń S1/S2 po odblokowaniu danej specjalizacji.
 
 ---
 
