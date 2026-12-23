@@ -71,3 +71,6 @@ Dalsze dopracowanie szczegółów i przebudowa wybranych wież izometrycznych (`
 Domknięcie spójnej ewolucji architektonicznej **Shrine T1 → T2 → T3** (`art_towers.py`):
 - **Shrine T1:** obniżenie kamiennego stopnia do wysokości dolnego stopnia T2 (`h=4.5`) i wyrównanie lewitującej czaszki dokładnie do punktu `(32, 41)` wspólnego dla T1, T2 i T3.
 - **Shrine T2:** dodanie po obu bokach schodków dwóch kamiennych filarów z lekko zagiętymi do środka zwieńczeniami, stojących w osi kolumn łuku z T3 — wyraźnie zapowiadających zamknięcie pełnego kamiennego łuku na 3. poziomie.
+
+### "Save 5-biome L1-L30 roadmap, Cenote de Xibalba, and Tortuga de Mosaico boss plan to whatnext"
+Zapisanie ogólnego planu rozwoju gry w `whatnext.md`: nowa kolejność 5 biomów × 6 poziomów (`Marigold Desert → Aztec Temples → Panteón Night → Cenote de Xibalbá → Ciudad de los Muertos`), pełna rozpiska odblokowań wież L1–L30, projekt nowego biomu IV (*Cenote de Xibalbá*, hazardy `cenote_tide` i `xibalba_mist`, boss *Señor del Cenote*) oraz dwufazowy projekt nowego bossa Biomu I (*Tortuga de Mosaico*, zastępujący *Xolo-Gusano*).

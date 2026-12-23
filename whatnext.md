@@ -45,16 +45,31 @@ W płatnym planie **Google AI Pro** wszystkie modele korzystają ze **wspólnej 
 - Nowa ilustrowana oprawa ekranu tytułowego (*TitleScene*) dopasowana do odświeżonego stylu artystycznego **Calavera Bastion**.
 - Nowa oprawa wizualna mapy kampanii (*MapScene*) zaprojektowana od zera pod **5 zróżnicowanych biomów**.
 
-### Etap 3: Nowa kampania — 5 biomów, nowe hazardy i autorskie mapy
-- Rozszerzenie struktury gry z 4 do **5 biomów** o wyraźnie odmiennych motywach rozgrywki i paletach (`settings.py`, `render.py`, `scenes.py`, `sound.py`).
-- Zaprojektowanie i wdrożenie **nowych hazardów środowiskowych** dedykowanych poszczególnym biomom.
-- Wdrażanie **własnoręcznie projektowanych przez użytkownika map** — recenzja każdego układu przez agenta i konkretne propozycje ulepszeń (czytelność ścieżek, chokepointy, rozmieszczenie pól pod wieże, kompozycja dekoracji).
+### Etap 3: Nowa kampania — 5 biomów × 6 poziomów (L1–L30), nowe hazardy i autorskie mapy
+- **Nowa kolejność biomów (5 × 6 = 30 poziomów):**
+  1. **Biom I (L1–L6): Marigold Desert** — pustynne kaniony, aksamitki *cempasúchil*; Boss **L6: *Tortuga de Mosaico*** (zastępuje *Xolo-Gusano*).
+  2. **Biom II (L7–L12): Aztec Temples** — przeniesiony z 3. miejsca (jadeit, obsydian, złoto, Mictlan); Boss **L12: *Mictlantecuhtli***.
+  3. **Biom III (L13–L18): Panteón Night** — nocny cmentarz, świece, folklor *El Charro Negro*; Boss **L18: *El Charro Negro***.
+  4. **Biom IV (L19–L24): Cenote de Xibalbá (NOWY)** — podziemne jaskinie Majów, woda, mostki linowe, pływające świece *veladoras*, turkus/indygo/złoto; hazardy `cenote_tide` (woda zalewająca najniższe odcinki trasy) i `xibalba_mist` (mgła/echa utrudniające namierzanie lub spowalniające umiejętności); Boss **L24: *Señor del Cenote*** (Faza 1: gasi pochodnie wzdłuż trasy; Faza 2: rozbija taflę wody i przyzywa efemeryczne echa wrogów z poprzednich fal).
+  5. **Biom V (L25–L30): Ciudad de los Muertos** — finał kampanii (fiesta, lampiony, *La Catrina*, *alebrije*); Boss **L30: *Reina Catrina***.
+- **Harmonogram odblokowań wież (L1–L30, styl Kingdom Rush, pełny dostęp do S1/S2 po odblokowaniu specjalizacji):**
+  - *Biom I (Desert):* L1 `T1 + moc 1`, L2 `T2 + moc 2`, L3 `T3`, L4 `Dystans (A)`, L5 `Blokery (A)`, L6 `Magia (A)`.
+  - *Biom II (Aztec):* L7 `—`, L8 `Artyleria (A)`, L9 `—`, L10 `Magia (B)`, L11 `—`, L12 `Blokery (B)`.
+  - *Biom III (Panteón):* L13 `—`, L14 `Dystans (B)`, L15 `—`, L16 `Artyleria (B)`, L17 `—`, L18 `—`.
+  - *Biom IV (Cenote):* L19 `Blokery (C)`, L20 `—`, L21 `—`, L22 `Artyleria (C)`, L23 `—`, L24 `—`.
+  - *Biom V (Ciudad):* L25 `Dystans (C)`, L26 `—`, L27 `—`, L28 `Magia (C)`, L29 `—`, L30 `—`.
+- **Rozszerzenie silnika i muzyki (`settings.py`, `render.py`, `scenes.py`, `sound.py`):** dodanie 5. biomu, aktualizacja kolejności oraz nowych hazardów środowiskowych.
+- **Własnoręcznie projektowane mapy użytkownika:** recenzja każdego układu przez agenta i konkretne propozycje ulepszeń (czytelność ścieżek, chokepointy, rozmieszczenie pól pod wieże, kompozycja dekoracji).
 - **Poprawka renderowania skrzyżowań i dekoracji mapowych (`render.py`, `levels.py`):**
   - Rysowanie dróg w **3 globalnych przebiegach** (najpierw obrys `INK` wszystkich ścieżek, potem krawędź `path_edge` wszystkich ścieżek, na końcu wypełnienie `path` wszystkich ścieżek), aby na złączeniach i skrzyżowaniach drogi zlewały się gładko zamiast nachodzić obrysami jedna na drugą.
   - Pilnowanie (w walidatorze i przy projektowaniu scenerii, np. aren/koloseum), aby wielkie obiekty scenerii nigdy nie nachodziły na pola budowy wież (`spots`).
 
 ### Etap 4: Całkiem nowi przeciwnicy i ich grafiki
-- Nowy zestaw przeciwników i bossów dopasowany do 5 nowych biomów i ich unikalnych mechanik (`data_enemies.py`, `sim.py`).
+- Nowy zestaw przeciwników i bossów dopasowany do 5 biomów i ich unikalnych mechanik (`data_enemies.py`, `sim.py`).
+- **Nowy Boss Biomu I (L6): *Tortuga de Mosaico*** (pustynny żółw ze skorupą z mozaiki/obsydianu, świecami i aksamitkami — zastępuje *Xolo-Gusano*):
+  - *Faza 1 (ze skorupą):* bardzo wolny, wysoki pancerz (kontra: świeżo odblokowana Magia A na L6); co `3s` stawia jajko, które po `2s` wykluwa `3` szybkie małe żółwiki o niskim HP (tapnięcie w jajko przed `2s` rozbija je).
+  - *Przejście do Fazy 2:* po utracie skorupy jej odłamki lecą po mapie i stawiają ok. `5` jajek na różnych odcinkach ścieżek.
+  - *Faza 2 (bez skorupy):* wyraźnie szybszy (biegnie), jajka rzadziej — co `6s` (również `2s` do wyklucia, `3` żółwiki, tapowalne). Okresowo zatrzymuje się na wyraźną regenerację pancerza — `3` kliknięcia w bossa w ciągu `2s` przerywają ją; w przeciwnym razie odzyskuje `10% HP` i wraca do Fazy 1.
 - Nowe proceduralne grafiki SVG wszystkich wrogów i bossów (`art_enemies.py`, `art_city.py`) spójne z nowym kierunkiem artystycznym.
 - Dopiero po zamknięciu nowych wież, map i wrogów — docelowe strojenie balansu całej kampanii.
 
