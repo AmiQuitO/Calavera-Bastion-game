@@ -951,28 +951,32 @@ svg_soldier_cantina = svg_soldier_cantina_1
 
 
 def svg_soldier_luchador(seed: int = 0) -> str:
-    """R3C6: Jaguar Lodge — Aztec feathered jaguar skeleton warrior with cape & spear."""
+    """R3C6: Jaguar Lodge — Aztec feathered jaguar skeleton warrior with cape, outlined legs & spear."""
     f = seed % 2
     rng = random.Random(2802 + f)
     bob = -0.8 if f else 0.7
     parts = [_ground_shadow(24, 42, 12, 3.8, rng)]
-    # Flowing golden-ochre warrior cape behind
-    cape = wobbly_poly_pts([(15, 22 + bob), (35, 22 + bob), (41, 39 + bob), (27, 36 + bob)], rng, 2, 0.4)
+    # Flowing golden-ochre warrior cape cleanly tucked behind shoulders
+    cape = wobbly_poly_pts([(17, 21 + bob), (32, 21 + bob), (39, 38 + bob), (27, 36 + bob)], rng, 2, 0.35)
     parts.append(sketch_shape(cape, rng, fill="#D9A84E", stroke=INK_HEX, stroke_w=1.6, double_ink=False))
-    # Turquoise-trimmed warrior kilt & legs
-    parts.append(sketch_line(20, 32, 19, 41, rng, stroke=SUGAR_WHITE_HEX, stroke_w=3.0, wobble=0.2))
-    parts.append(sketch_line(28, 32, 29, 41, rng, stroke=SUGAR_WHITE_HEX, stroke_w=3.0, wobble=0.2))
-    kilt = wobbly_poly_pts([(17, 34 + bob), (31, 34 + bob), (30, 21 + bob), (18, 21 + bob)], rng, 2, 0.35)
+    # Crisp outlined skeletal legs & sandals (readable on light & dark terrain!)
+    parts.append(sketch_line(20.5, 32, 19.5, 41, rng, stroke=INK_HEX, stroke_w=4.4, wobble=0.18))
+    parts.append(sketch_line(27.5, 32, 28.5, 41, rng, stroke=INK_HEX, stroke_w=4.4, wobble=0.18))
+    parts.append(sketch_line(20.5, 32, 19.5, 41, rng, stroke=SUGAR_WHITE_HEX, stroke_w=2.0, wobble=0.18))
+    parts.append(sketch_line(27.5, 32, 28.5, 41, rng, stroke=SUGAR_WHITE_HEX, stroke_w=2.0, wobble=0.18))
+    kilt = wobbly_poly_pts([(17, 34 + bob), (31, 34 + bob), (30, 21 + bob), (18, 21 + bob)], rng, 2, 0.3)
     parts.append(sketch_shape(kilt, rng, fill=TEAL_HEX, stroke=INK_HEX, stroke_w=1.8))
-    parts.append(sketch_shape(wobbly_rect_pts(18, 25 + bob, 12, 3.5, rng, 0.2), rng, fill=YELLOW_HEX, stroke=INK_HEX, stroke_w=1.2, double_ink=False))
-    # Tall Aztec ceremonial spear on left
-    parts.append(sketch_line(11, 41, 10, 12 + bob, rng, stroke="#7A4C2A", stroke_w=2.4, wobble=0.25))
-    tip = wobbly_poly_pts([(7.5, 13 + bob), (10, 4 + bob), (12.5, 13 + bob)], rng, 1, 0.2)
-    parts.append(sketch_shape(tip, rng, fill="#638088", stroke=INK_HEX, stroke_w=1.4, double_ink=False))
+    parts.append(sketch_shape(wobbly_rect_pts(18, 25 + bob, 12, 3.5, rng, 0.18), rng, fill=YELLOW_HEX, stroke=INK_HEX, stroke_w=1.2, double_ink=False))
+    # Tall Aztec ceremonial spear held cleanly by left arm
+    parts.append(sketch_line(18, 25 + bob, 12, 26 + bob, rng, stroke=INK_HEX, stroke_w=3.2, wobble=0.12))
+    parts.append(sketch_line(18, 25 + bob, 12, 26 + bob, rng, stroke=SUGAR_WHITE_HEX, stroke_w=1.4, wobble=0.12))
+    parts.append(sketch_line(11.5, 41, 10.5, 12 + bob, rng, stroke="#7A4C2A", stroke_w=2.4, wobble=0.2))
+    tip = wobbly_poly_pts([(8, 13 + bob), (10.5, 4 + bob), (13, 13 + bob)], rng, 1, 0.18)
+    parts.append(sketch_shape(tip, rng, fill="#8BA4AD", stroke=INK_HEX, stroke_w=1.4, double_ink=False))
     # Turquoise feather headdress + golden jaguar helm framing skull
     for ang, col in ((-0.55, TEAL_HEX), (-0.2, TURQUOISE_HEX), (0.2, TURQUOISE_HEX), (0.55, TEAL_HEX)):
-        parts.append(sketch_line(24, 12 + bob, 24 + math.sin(ang) * 13, 12 + bob - math.cos(ang) * 11, rng, stroke=col, stroke_w=3.4, wobble=0.25))
-    helm = wobbly_ellipse_pts(24, 15 + bob, 7.6, 6.4, rng, 12, 0.35)
+        parts.append(sketch_line(24, 12 + bob, 24 + math.sin(ang) * 13, 12 + bob - math.cos(ang) * 11, rng, stroke=col, stroke_w=3.4, wobble=0.2))
+    helm = wobbly_ellipse_pts(24, 15 + bob, 7.6, 6.4, rng, 12, 0.3)
     parts.append(sketch_shape(helm, rng, fill="#DFAD42", stroke=INK_HEX, stroke_w=1.8, double_ink=False))
     parts.append(sketch_calavera_skull(24, 16 + bob, 0.62, rng, SUGAR_WHITE_HEX, TEAL_HEX))
     return wrap_svg("\n".join(parts), 48, 48)

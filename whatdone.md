@@ -36,3 +36,12 @@ Pełne wdrożenie **Etapu 1** nowego rozdziału rozwoju gry na podstawie planszy
 - **Nowe pociski i efekty trafień (`render.py`, `sim.py`):** indywidualne wizualizacje pocisków dla każdej wieży i poziomu (strzały z kościanym grotem, pociski karabinowe, płonące bełty-latarenki, wirujące 4-ramienne dyski, kule ognia/kadzidła/płonące czaszki, złoty promień słońca, turkusowe groty jadeitu, fioletowo-złote romby, bomby z lontem, pęki dynamitu, granaty moździerzowe, głazy magmy, niebieskie pierścienie dźwiękowe i kule pary/wody zostawiające kałuże).
 - **Odświeżone 20 ikonek menu radialnego i opisy (`art_world.py`, `data_towers.py`, `progress.py`):** pełna spójność nazw, opisów, odblokowań i *Ofrenda Codex*.
 - **Nowe mechaniki v2 zapisane w `whatnext.md` (Sekcja 3):** limity Anti-OP (40% shred, ×1,35 podatność, Stun DR) i unikalne mechaniki 12 specjalizacji odłożone czysto na etap przebudowy `sim.py`.
+
+### "Center isometric towers on pedestals and fix sprite gaps"
+Dopracowanie geometrii i wyśrodkowania wszystkich 24 wież izometrycznych oraz sprite'ów jednostek na podstawie szczegółowej kontroli wizualnej:
+- **Wyśrodkowanie brył na izometrycznych cokołach (`art_towers.py`):** wyrównanie podstaw wszystkich wież względem środka cokołu (`_iso_pad`), usunięcie pustych marginesów z przodu platform i pewne osadzenie obsługujących je szkieletów wewnątrz obrysu podestu.
+- **Poprawki szczegółowe dla kluczowych wież (`art_towers.py`):**
+  - *Sniper Watch*: wyśrodkowanie baszty, przeniesienie łukowych drzwi na prawą ścianę (z dala od krawędzi narożnika), dodanie szczeliny okiennej na lewej ścianie oraz czyste osadzenie słupków baldachimu na blankach.
+  - *Jaguar Lodge*: ciasne spasowanie 3 poziomów piramidy bez szczelin między kondygnacjami, płynne schody i wbicie obu włóczni bezpośrednio w narożniki podestu.
+  - *Rebel Cannon T1–T3*: wyśrodkowanie dział i wózków na cokołach, wypełnienie środka koła w T1 i dodanie stosu kul w przednim rogu, dodanie drewnianej podstawy pod lufę T2 oraz rozszerzenie bunkra z worków z piaskiem, a także uporządkowanie piramidy kul w T3.
+- **Wyraźniejsze kontury Wojownika Jaguara (`art_enemies.py`):** dodanie ciemnego obrysu za kościanymi nogami oraz lewego ramienia trzymającego włócznię, dzięki czemu sprite nie zlewa się z jasnym tłem.
