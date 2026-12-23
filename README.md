@@ -30,7 +30,7 @@ A hand-drawn **Kingdom Rush**-inspired tactical Tower Defence campaign set durin
 Requires Python 3.10+ with `pygame-ce` and `numpy`:
 
 ```powershell
-cd "Oasis Defence 2.0"
+cd "Calavera Bastion"
 python main.py
 ```
 
