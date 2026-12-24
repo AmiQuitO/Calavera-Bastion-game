@@ -77,3 +77,6 @@ Zapisanie ogólnego planu rozwoju gry w `whatnext.md`: nowa kolejność 5 biomó
 
 ### "Add initial 6 Lyria 4 music tracks and track checklist"
 Dodanie pierwszych 6 utworów muzycznych wygenerowanych w Lyria 4 (AI Studio) do folderu `tracks/` (`Menu`, komplet 3 utworów dla *Marigold Desert* oraz `Calm`/`Tense` dla *Panteón Night*) i zapisanie w `whatnext.md` listy pozostałych 10 utworów do dogenerowania oraz planu integracji z crossfade'em `.ogg` w `sound.py`.
+
+### "Save revised mature Lyria 4 prompts for remaining 10 music tracks"
+Zapisanie w `whatnext.md` dopracowanych promptów do Lyria 4 dla pozostałych 10 brakujących utworów (*Panteón Night* Boss, *Aztec Temples*, *Cenote de Xibalbá* oraz *Ciudad de los Muertos* Calm/Tense/Boss) — spokojniejsze, poważniejsze i bardziej filmowe `Calm` (bez „dziecięcego” nastroju) oraz znacznie bardziej dramatyczne, mroczno-orkiestrowe `Boss`.

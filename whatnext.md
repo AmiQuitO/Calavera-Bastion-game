@@ -126,3 +126,24 @@ Zachowane z wcześniejszego researchu elementy, które nadal pasują do nowego r
      - *Cenote de Xibalbá* (nowy Biom IV): `Calm`, `Tense`, `Boss`
      - *Ciudad de los Muertos* (nowy Biom V): `Calm`, `Tense`, `Boss`
    - **Integracja po zebraniu paczki:** konwersja do lekkiego `.ogg` (~128 kbps), normalizacja głośności, przycięcie ciszy pod pętlę oraz **2-kanałowy crossfade (`1.0–1.5s`)** w `sound.py` zamiast twardego cięcia.
+   - **Gotowe prompty do Lyria 4 na brakujące 10 utworów** *(dojrzalszy, nastrojowy i spokojniejszy klimat dla `Calm` — bez „dziecięcego” brzmienia — oraz mocno dramatyczne, filmowe `Boss`)*:
+     - **Panteón Night (nowy Biom III) — `Boss`:**
+       `Dark cinematic orchestral boss battle music, gothic Mexican Dia de los Muertos tragedy, 6/8 time, E minor Phrygian, 102 BPM, thunderous low war drums and timpani, ominous pipe organ chords, soaring mournful cathedral bells, menacing low brass stabs and dramatic string ostinato, intense dread and mythic confrontation, mature dark fantasy tone, no vocals, seamless loop.`
+     - **Aztec Temples (nowy Biom II) — `Calm`:**
+       `Atmospheric dark ambient folk music, ancient ruined Aztec temple at dusk, slow solitary wooden marimba and breathy clay flute in 6/8 time, D minor Dorian, 78 BPM, deep warm cello drone, subtle echoing stone cavern reverb, solemn mysterious and reflective mood, mature cinematic soundtrack, no playful melodies, no vocals, seamless loop.`
+     - **Aztec Temples (nowy Biom II) — `Tense`:**
+       `Suspenseful cinematic combat soundtrack, ancient Aztec temple awakening under threat, steady brooding wooden marimba ostinato and low breathy bone flute in 6/8 time, D minor Dorian, 98 BPM, muted tribal frame drums, dry seed shakers, tight dark string tension, serious ominous atmosphere, no vocals, seamless loop.`
+     - **Aztec Temples (nowy Biom II) — `Boss`:**
+       `Colossal epic dark orchestral boss theme, ancient Aztec god of the underworld rising from obsidian stone, 6/8 time, D minor harmonic, 108 BPM, pounding ritual war drums and massive taiko impacts, roaring low brass and menacing trombones, frantic jagged marimba and bone-flute accents, relentless apocalyptic tension, dark cinematic fantasy, no vocals, seamless loop.`
+     - **Cenote de Xibalbá (nowy Biom IV) — `Calm`:**
+       `Minimalist dark atmospheric soundtrack, deep subterranean Mayan cenote cave lit by lone floating candles, 6/8 time, C minor Dorian, 72 BPM, slow sparse nylon guitar and reverberant harp notes, distant water drips, deep brooding bass pad, tranquil melancholic and hauntingly sacred stillness, mature cinematic score, no playful tones, no vocals, seamless loop.`
+     - **Cenote de Xibalbá (nowy Biom IV) — `Tense`:**
+       `Tense moody cinematic soundtrack, rising dark tide inside an ancient flooded Mayan cavern, 6/8 time, C minor Dorian, 95 BPM, pulsing low strings and urgent sparse harp ripples, hollow echoing percussion, subtle shaker rhythm, creeping claustrophobic suspense, serious dark fantasy mood, no vocals, seamless loop.`
+     - **Cenote de Xibalbá (nowy Biom IV) — `Boss`:**
+       `Massive dramatic orchestral boss battle music, Lord of the Underworld awakening beneath dark cenote waters, 6/8 time, C minor harmonic, 106 BPM, cavernous booming timpani and crashing metal swells, furious low brass blasts, chilling choir-less organ and dark string tremolos, sharp metallic bell hits, desperate terrifying climax, no vocals, seamless loop.`
+     - **Ciudad de los Muertos (nowy Biom V) — `Calm`:**
+       `Melancholic intimate twilight soundtrack, quiet lantern-lit colonial Mexican courtyard after midnight during Dia de los Muertos, 6/8 time, G minor, 76 BPM, slow expressive solo nylon-string guitar, warm mourning cello harmony, soft distant acoustic bass, dignified nostalgic and bittersweet nocturnal calm, mature cinematic tone, no cheerful carnival vibes, no vocals, seamless loop.`
+     - **Ciudad de los Muertos (nowy Biom V) — `Tense`:**
+       `Dramatic suspenseful action score, shadowy midnight siege through candlelit Mexican cobblestone streets, 6/8 time, G minor harmonic, 102 BPM, tight driving acoustic guitar strums, brooding viola and cello ostinato, sharp muted trumpet stabs, crisp dry percussion and shakers, serious urgent momentum, no vocals, seamless loop.`
+     - **Ciudad de los Muertos (nowy Biom V) — `Boss`:**
+       `Grand tragic epic final boss battle music, ultimate Dia de los Muertos showdown beneath a burning night sky, 6/8 time, G minor harmonic, 114 BPM, thunderous orchestral war drums and pounding timpani, blazing tragic dual trumpets soaring over heavy low brass and ferocious strings, frantic dark flamenco-style guitar rasgueados, colossal dramatic finale, no cheerful vibes, no vocals, seamless loop.`
