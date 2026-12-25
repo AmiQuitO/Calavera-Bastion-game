@@ -126,24 +126,36 @@ Zachowane z wcześniejszego researchu elementy, które nadal pasują do nowego r
      - *Cenote de Xibalbá* (nowy Biom IV): `Calm`, `Tense`, `Boss`
      - *Ciudad de los Muertos* (nowy Biom V): `Calm`, `Tense`, `Boss`
    - **Integracja po zebraniu paczki:** konwersja do lekkiego `.ogg` (~128 kbps), normalizacja głośności, przycięcie ciszy pod pętlę oraz **2-kanałowy crossfade (`1.0–1.5s`)** w `sound.py` zamiast twardego cięcia.
-   - **Gotowe prompty do Lyria 4 na brakujące 10 utworów** *(dojrzalszy, nastrojowy i spokojniejszy klimat dla `Calm` — bez „dziecięcego” brzmienia — oraz mocno dramatyczne, filmowe `Boss`)*:
-     - **Panteón Night (nowy Biom III) — `Boss`:**
-       `Dark cinematic orchestral boss battle music, gothic Mexican Dia de los Muertos tragedy, 6/8 time, E minor Phrygian, 102 BPM, thunderous low war drums and timpani, ominous pipe organ chords, soaring mournful cathedral bells, menacing low brass stabs and dramatic string ostinato, intense dread and mythic confrontation, mature dark fantasy tone, no vocals, seamless loop.`
-     - **Aztec Temples (nowy Biom II) — `Calm`:**
+   - **Gotowe prompty do Lyria 4 — PEŁNY ZESTAW 16 UTWORÓW (od nowa, spójny poważniejszy styl)** *(spokojniejsze, melancholijne i filmowe `Calm` — bez „dziecięcego” nastroju — napięte `Tense` oraz mocno dramatyczne, mroczno-orkiestrowe `Boss`)*:
+     - **0. Menu & Campaign Map — `Calm`:**
+       `Intimate melancholic acoustic soundtrack, quiet candlelit Mexican plaza at dusk during Dia de los Muertos, 6/8 time, A minor, 74 BPM, slow expressive solo nylon-string guitar, soft warm cello drone, subtle deep guitarron bass, nostalgic dignified and calm atmosphere, mature cinematic game menu music, no cheerful vibes, no vocals, seamless loop.`
+     - **Biom I: Marigold Desert — `Calm`:**
+       `Minimalist atmospheric desert folk soundtrack, vast sunlit Mexican canyon lined with marigold flowers in late afternoon shadow, 6/8 time, A harmonic minor, 76 BPM, slow sparse nylon-string guitar arpeggios, warm low acoustic bass, subtle wind-like bowed strings, calm solemn and contemplative mood, mature cinematic tone, no playful melodies, no vocals, seamless loop.`
+     - **Biom I: Marigold Desert — `Tense`:**
+       `Suspenseful cinematic desert combat music, ambush approaching through dusty marigold canyons, 6/8 time, A harmonic minor, 98 BPM, urgent rhythmic nylon-string guitar ostinato, brooding low cello pulse, dry wooden percussion and muted shakers, serious rising tension, mature dark western folk atmosphere, no vocals, seamless loop.`
+     - **Biom I: Marigold Desert — `Boss`:**
+       `Massive dramatic orchestral desert boss battle music, colossal stone-shelled guardian awakening in a scorching canyon, 6/8 time, A harmonic minor, 108 BPM, thunderous low war drums and heavy timpani, roaring dark brass and tragic heroic trumpet motifs, ferocious flamenco-style guitar strums, aggressive string ostinato, intense mythic confrontation, no vocals, seamless loop.`
+     - **Biom II: Aztec Temples — `Calm`:**
        `Atmospheric dark ambient folk music, ancient ruined Aztec temple at dusk, slow solitary wooden marimba and breathy clay flute in 6/8 time, D minor Dorian, 78 BPM, deep warm cello drone, subtle echoing stone cavern reverb, solemn mysterious and reflective mood, mature cinematic soundtrack, no playful melodies, no vocals, seamless loop.`
-     - **Aztec Temples (nowy Biom II) — `Tense`:**
+     - **Biom II: Aztec Temples — `Tense`:**
        `Suspenseful cinematic combat soundtrack, ancient Aztec temple awakening under threat, steady brooding wooden marimba ostinato and low breathy bone flute in 6/8 time, D minor Dorian, 98 BPM, muted tribal frame drums, dry seed shakers, tight dark string tension, serious ominous atmosphere, no vocals, seamless loop.`
-     - **Aztec Temples (nowy Biom II) — `Boss`:**
+     - **Biom II: Aztec Temples — `Boss`:**
        `Colossal epic dark orchestral boss theme, ancient Aztec god of the underworld rising from obsidian stone, 6/8 time, D minor harmonic, 108 BPM, pounding ritual war drums and massive taiko impacts, roaring low brass and menacing trombones, frantic jagged marimba and bone-flute accents, relentless apocalyptic tension, dark cinematic fantasy, no vocals, seamless loop.`
-     - **Cenote de Xibalbá (nowy Biom IV) — `Calm`:**
+     - **Biom III: Panteón Night — `Calm`:**
+       `Somber atmospheric nocturnal soundtrack, silent candlelit Mexican cemetery at midnight in heavy fog, 6/8 time, E minor Phrygian, 72 BPM, slow distant church organ pad, delicate mournful nylon guitar and sparse deep bell resonance, melancholic sacred stillness, mature gothic Dia de los Muertos mood, no cute music-box vibes, no vocals, seamless loop.`
+     - **Biom III: Panteón Night — `Tense`:**
+       `Eerie suspenseful combat soundtrack, restless spirits marching through a misty midnight graveyard, 6/8 time, E minor Phrygian, 96 BPM, tense tremolo low strings, somber organ ostinato, stark distant bell tolls, dry ticking percussion and muted shakers, serious creeping dread, dark gothic folk tone, no vocals, seamless loop.`
+     - **Biom III: Panteón Night — `Boss`:**
+       `Dark cinematic orchestral boss battle music, gothic Mexican Dia de los Muertos tragedy, 6/8 time, E minor Phrygian, 102 BPM, thunderous low war drums and timpani, ominous pipe organ chords, soaring mournful cathedral bells, menacing low brass stabs and dramatic string ostinato, intense dread and mythic confrontation, mature dark fantasy tone, no vocals, seamless loop.`
+     - **Biom IV: Cenote de Xibalbá — `Calm`:**
        `Minimalist dark atmospheric soundtrack, deep subterranean Mayan cenote cave lit by lone floating candles, 6/8 time, C minor Dorian, 72 BPM, slow sparse nylon guitar and reverberant harp notes, distant water drips, deep brooding bass pad, tranquil melancholic and hauntingly sacred stillness, mature cinematic score, no playful tones, no vocals, seamless loop.`
-     - **Cenote de Xibalbá (nowy Biom IV) — `Tense`:**
+     - **Biom IV: Cenote de Xibalbá — `Tense`:**
        `Tense moody cinematic soundtrack, rising dark tide inside an ancient flooded Mayan cavern, 6/8 time, C minor Dorian, 95 BPM, pulsing low strings and urgent sparse harp ripples, hollow echoing percussion, subtle shaker rhythm, creeping claustrophobic suspense, serious dark fantasy mood, no vocals, seamless loop.`
-     - **Cenote de Xibalbá (nowy Biom IV) — `Boss`:**
+     - **Biom IV: Cenote de Xibalbá — `Boss`:**
        `Massive dramatic orchestral boss battle music, Lord of the Underworld awakening beneath dark cenote waters, 6/8 time, C minor harmonic, 106 BPM, cavernous booming timpani and crashing metal swells, furious low brass blasts, chilling choir-less organ and dark string tremolos, sharp metallic bell hits, desperate terrifying climax, no vocals, seamless loop.`
-     - **Ciudad de los Muertos (nowy Biom V) — `Calm`:**
+     - **Biom V: Ciudad de los Muertos — `Calm`:**
        `Melancholic intimate twilight soundtrack, quiet lantern-lit colonial Mexican courtyard after midnight during Dia de los Muertos, 6/8 time, G minor, 76 BPM, slow expressive solo nylon-string guitar, warm mourning cello harmony, soft distant acoustic bass, dignified nostalgic and bittersweet nocturnal calm, mature cinematic tone, no cheerful carnival vibes, no vocals, seamless loop.`
-     - **Ciudad de los Muertos (nowy Biom V) — `Tense`:**
+     - **Biom V: Ciudad de los Muertos — `Tense`:**
        `Dramatic suspenseful action score, shadowy midnight siege through candlelit Mexican cobblestone streets, 6/8 time, G minor harmonic, 102 BPM, tight driving acoustic guitar strums, brooding viola and cello ostinato, sharp muted trumpet stabs, crisp dry percussion and shakers, serious urgent momentum, no vocals, seamless loop.`
-     - **Ciudad de los Muertos (nowy Biom V) — `Boss`:**
+     - **Biom V: Ciudad de los Muertos — `Boss`:**
        `Grand tragic epic final boss battle music, ultimate Dia de los Muertos showdown beneath a burning night sky, 6/8 time, G minor harmonic, 114 BPM, thunderous orchestral war drums and pounding timpani, blazing tragic dual trumpets soaring over heavy low brass and ferocious strings, frantic dark flamenco-style guitar rasgueados, colossal dramatic finale, no cheerful vibes, no vocals, seamless loop.`

@@ -80,3 +80,6 @@ Dodanie pierwszych 6 utworów muzycznych wygenerowanych w Lyria 4 (AI Studio) do
 
 ### "Save revised mature Lyria 4 prompts for remaining 10 music tracks"
 Zapisanie w `whatnext.md` dopracowanych promptów do Lyria 4 dla pozostałych 10 brakujących utworów (*Panteón Night* Boss, *Aztec Temples*, *Cenote de Xibalbá* oraz *Ciudad de los Muertos* Calm/Tense/Boss) — spokojniejsze, poważniejsze i bardziej filmowe `Calm` (bez „dziecięcego” nastroju) oraz znacznie bardziej dramatyczne, mroczno-orkiestrowe `Boss`.
+
+### "Expand mature Lyria 4 prompt sheet to all 16 music tracks"
+Rozszerzenie listy promptów w `whatnext.md` do pełnego, spójnego zestawu **16 utworów** (Menu/Mapa + 5 biomów × `Calm`/`Tense`/`Boss`) do wygenerowania całej ścieżki dźwiękowej od nowa w jednolitej, poważnej i dramatycznej estetyce.
